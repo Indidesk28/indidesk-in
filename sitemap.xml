@@ -2,6 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://indidesk.in/</loc><priority>1.0</priority></url>
   <url><loc>https://indidesk.in/calculators/</loc><priority>0.95</priority></url>
+  <url><loc>https://indidesk.in/ppf-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/sip-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/emi-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/home-loan-emi-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/income-tax-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/gst-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/fd-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/rd-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/ssy-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/scss-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/nsc-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/hra-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/gratuity-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/in-hand-salary-calculator/</loc><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/age-calculator/</loc><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/category/?label=India</loc><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/category/?label=News</loc><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/category/?label=Finance</loc><priority>0.8</priority></url>

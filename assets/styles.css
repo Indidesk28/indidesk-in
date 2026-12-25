@@ -331,3 +331,37 @@ button { font-family: inherit; cursor: pointer; }
   .brand-tagline, .brand-rule { display: none; }
   .quick-desk-grid { grid-template-columns: 1fr; }
 }
+
+/* Dedicated SEO Calculator Pages */
+.seo-calc-box { margin: 8px 0 26px; padding: 18px; border: 1px solid var(--border-strong); border-radius: 10px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(15,23,42,0.05); }
+.sc-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; align-items: start; }
+.sc-inputs { background: var(--bg-band); border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sc-field { min-width: 0; }
+.sc-field.full { grid-column: 1 / -1; }
+.sc-field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.sc-field input, .sc-field select { width: 100%; height: 40px; border: 1px solid var(--border-strong); border-radius: 6px; padding: 0 11px; font-size: 14.5px; font-family: inherit; background: #FFFFFF; color: var(--ink); }
+.sc-field input:focus, .sc-field select:focus { outline: none; border-color: var(--finance); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+.sc-result { background: #FFFFFF; border: 1px solid var(--border-strong); border-radius: 8px; padding: 16px; }
+.sc-res-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--schemes); }
+.sc-res-val { font-size: clamp(24px, 3vw, 31px); font-weight: 800; color: var(--ink); margin: 4px 0 12px; line-height: 1.15; }
+.sc-stat { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13.5px; }
+.sc-stat span { color: var(--ink-2); }
+.sc-stat strong { color: var(--ink); text-align: right; }
+.sc-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--border); margin: 12px 0 6px; }
+.sc-bar-a { background: var(--schemes); height: 100%; }
+.sc-bar-b { background: var(--news); height: 100%; }
+.sc-leg { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); }
+.sc-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.seo-faq { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; overflow: hidden; background: #FFFFFF; }
+.seo-faq summary { padding: 12px 15px; font-weight: 700; font-size: 15px; color: var(--ink); cursor: pointer; background: var(--bg-band); }
+.seo-faq p { margin: 0; padding: 12px 15px; font-size: 14.5px; color: var(--ink-2); line-height: 1.65; }
+.seo-rel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.seo-rel-link { display: block; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); background: var(--bg-band); text-decoration: none !important; }
+.seo-rel-link:hover { border-color: var(--schemes); color: var(--schemes); background: #F0FDFA; }
+@media (max-width: 780px) {
+  .sc-grid, .sc-inputs { grid-template-columns: 1fr; }
+  .seo-rel-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .seo-rel-grid { grid-template-columns: 1fr; }
+}

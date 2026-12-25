@@ -158,15 +158,15 @@
         '<div class="col-head"><h2 data-i18n="qd_title">Quick Desk — Everyday India Utilities</h2></div>' +
         '<div class="quick-desk-grid">' +
           '<a href="/category/?label=Finance" data-i18n="qd_gold">Gold &amp; Fuel Guides</a>' +
-          '<a href="/calculators/#income-tax" data-i18n="qd_tax">Income Tax FY 26-27</a>' +
-          '<a href="/calculators/#ppf" data-i18n="qd_ppf">PPF Calculator (7.1%)</a>' +
-          '<a href="/calculators/#ssy" data-i18n="qd_ssy">SSY Calculator (8.2%)</a>' +
-          '<a href="/calculators/#scss" data-i18n="qd_scss">SCSS Calculator (8.2%)</a>' +
-          '<a href="/calculators/#nsc" data-i18n="qd_nsc">NSC Calculator (7.7%)</a>' +
+          '<a href="/income-tax-calculator/" data-i18n="qd_tax">Income Tax FY 26-27</a>' +
+          '<a href="/ppf-calculator/" data-i18n="qd_ppf">PPF Calculator (7.1%)</a>' +
+          '<a href="/ssy-calculator/" data-i18n="qd_ssy">SSY Calculator (8.2%)</a>' +
+          '<a href="/scss-calculator/" data-i18n="qd_scss">SCSS Calculator (8.2%)</a>' +
+          '<a href="/nsc-calculator/" data-i18n="qd_nsc">NSC Calculator (7.7%)</a>' +
           '<a href="/calculators/#kvp" data-i18n="qd_kvp">KVP Calculator (7.5%)</a>' +
-          '<a href="/calculators/#hra" data-i18n="qd_hra">HRA Calculator</a>' +
-          '<a href="/calculators/#gratuity" data-i18n="qd_grat">Gratuity Calculator</a>' +
-          '<a href="/calculators/#home-loan-emi" data-i18n="qd_emi">Home Loan EMI</a>' +
+          '<a href="/hra-calculator/" data-i18n="qd_hra">HRA Calculator</a>' +
+          '<a href="/gratuity-calculator/" data-i18n="qd_grat">Gratuity Calculator</a>' +
+          '<a href="/home-loan-emi-calculator/" data-i18n="qd_emi">Home Loan EMI</a>' +
           '<a href="/article/?slug=how-to-verify-govt-job-notifications-safely" data-i18n="qd_jobs">Govt Job Verification Guide</a>' +
           '<a href="/article/?slug=pm-kisan-samman-nidhi-eligibility-status-guide" data-i18n="qd_pmk">PM-KISAN Guide</a>' +
         '</div>' +
@@ -182,9 +182,9 @@
           '<li><a href="/category/?label=Jobs" data-i18n="nav_jobs">Jobs</a></li><li><a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch">Govt Schemes</a></li>' +
         '</ul></div>' +
         '<div class="footer-col"><h4 data-i18n="nav_calc">Calculators</h4><ul class="footer-links">' +
-          '<li><a href="/calculators/#emi" data-i18n="calc_emi">EMI Loan Calculator</a></li><li><a href="/calculators/#sip" data-i18n="calc_sip">SIP Return Calculator</a></li>' +
-          '<li><a href="/calculators/#income-tax" data-i18n="calc_tax">Income Tax FY 26-27</a></li><li><a href="/calculators/#gst" data-i18n="calc_gst">GST Calculator</a></li>' +
-          '<li><a href="/calculators/#ppf" data-i18n="calc_ppf">PPF Calculator</a></li><li><a href="/calculators/#in-hand-salary" data-i18n="calc_sal">In-Hand Salary Calculator</a></li>' +
+          '<li><a href="/emi-calculator/" data-i18n="calc_emi">EMI Loan Calculator</a></li><li><a href="/sip-calculator/" data-i18n="calc_sip">SIP Return Calculator</a></li>' +
+          '<li><a href="/income-tax-calculator/" data-i18n="calc_tax">Income Tax FY 26-27</a></li><li><a href="/gst-calculator/" data-i18n="calc_gst">GST Calculator</a></li>' +
+          '<li><a href="/ppf-calculator/" data-i18n="calc_ppf">PPF Calculator</a></li><li><a href="/in-hand-salary-calculator/" data-i18n="calc_sal">In-Hand Salary Calculator</a></li>' +
         '</ul></div>' +
         '<div class="footer-col"><h4 data-i18n="footer_info">Trust &amp; Legal</h4><ul class="footer-links">' +
           '<li><a href="/about/" data-i18n="about_us">About Us</a></li><li><a href="/contact/" data-i18n="contact_us">Contact Us</a></li>' +
