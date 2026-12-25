@@ -1,6 +1,6 @@
 # IndiDesk.in — News, Finance, Calculators, Jobs & Govt Schemes
 
-Static bilingual (English & Hindi) website for **https://www.indidesk.in**, ready for free automatic deployment on **Cloudflare Pages**.
+Static bilingual (English & Hindi) website for **https://indidesk.in**, ready for free automatic deployment on **Cloudflare Pages**.
 
 ## Structure
 - `/` — Broadsheet homepage (`Breaking` ticker, Lead Story, Top Headlines, 4 color-coded bands, `In Focus`, `Quick Desk`)
