@@ -38,7 +38,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* Utility Bar */
 .utility-bar { background: var(--bg-navy); color: #CBD5E1; font-size: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.utility-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; padding: 4px 0; }
+.utility-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
 .utility-left, .utility-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .utility-date { color: #F8FAFC; font-weight: 600; white-space: nowrap; }
 .utility-meta { color: #94A3B8; white-space: nowrap; }
@@ -84,7 +84,7 @@ button { font-family: inherit; cursor: pointer; }
 /* Breaking Ticker */
 .ticker-bar { background: var(--bg-band); border-bottom: 1px solid var(--border); display: none; }
 .ticker-bar.active { display: block; }
-.ticker-inner { display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 4px 0; overflow: hidden; }
+.ticker-inner { display: flex; align-items: center; gap: 12px; min-height: 38px; padding-top: 4px; padding-bottom: 4px; overflow: hidden; }
 .ticker-badge { background: var(--news); color: #FFFFFF; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; flex-shrink: 0; white-space: nowrap; }
 .ticker-track { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
 .ticker-link { display: inline-block; font-size: 13.5px; font-weight: 600; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
@@ -375,7 +375,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* Trending Topics Horizontal Scroll Strip */
 .trending-bar { background: #FFFFFF; border-bottom: 1px solid var(--border); }
-.trending-inner { display: flex; align-items: center; gap: 10px; padding: 9px 0; overflow: hidden; }
+.trending-inner { display: flex; align-items: center; gap: 10px; padding-top: 9px; padding-bottom: 9px; overflow: hidden; }
 .trending-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--news); white-space: nowrap; flex-shrink: 0; }
 .trending-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--news); display: inline-block; }
 .trending-track { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; flex: 1; min-width: 0; }

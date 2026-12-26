@@ -1,7 +1,7 @@
 (function () {
   var dict = {
     en: {
-      edition: 'IST · English & Hindi',
+      edition: 'English & Hindi',
       tagline: 'FAST. VERIFIED. FEARLESS NEWS.',
       nav_home: 'Home', nav_india: 'India', nav_news: 'News',
       nav_fin: 'Business & Finance', nav_fin_short: 'Finance',
@@ -40,7 +40,7 @@
       verify_short: 'Not a government website · Always verify deadlines on official .gov.in portals.'
     },
     hi: {
-      edition: 'IST · अंग्रेज़ी और हिंदी',
+      edition: 'अंग्रेज़ी और हिंदी',
       tagline: 'तेज़। सत्यापित। निष्पक्ष ख़बरें।',
       nav_home: 'होम', nav_india: 'भारत', nav_news: 'ख़बरें',
       nav_fin: 'बिज़नेस व फ़ाइनेंस', nav_fin_short: 'फ़ाइनेंस',
@@ -97,7 +97,7 @@
   if (headerMount) {
     headerMount.innerHTML =
       '<div class="utility-bar"><div class="container utility-inner">' +
-        '<div class="utility-left"><span class="utility-date" id="id-live-date">India Edition</span><span class="utility-time" id="id-live-time"></span><span class="utility-meta" data-i18n="edition">IST · English &amp; Hindi</span></div>' +
+        '<div class="utility-left"><span class="utility-date" id="id-live-date">India Edition</span><span class="utility-time" id="id-live-time"></span><span class="utility-meta" data-i18n="edition">English &amp; Hindi</span></div>' +
         '<div class="utility-right"><a class="utility-email" href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>' +
           '<div class="lang-switcher" role="group" aria-label="Language switcher">' +
             '<button class="lang-btn active" data-lang-btn="en" type="button">EN</button>' +
