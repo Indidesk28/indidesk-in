@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build static article pages, v3 editorial homepage, sitemap.xml, and feed.xml from data/posts.json."""
+"""Build static article pages, v4 editorial homepage, sitemap.xml, news-sitemap.xml, and feed.xml from data/posts.json."""
 import datetime
 import html
 import json
@@ -46,7 +46,6 @@ ONESIGNAL_SNIPPET = '''  <script src="https://cdn.onesignal.com/sdks/web/v16/One
   </script>'''
 
 SIDEBAR_HTML = '''        <aside class="sidebar">
-          <!-- AD SLOT: Sidebar Responsive -->
           <div class="ad-slot-reserve" data-ad-slot="sidebar" aria-hidden="true"></div>
           <div class="side-card">
             <div class="col-head teal"><h3 data-i18n="side_calc_title">Popular Calculators</h3></div>
@@ -56,6 +55,8 @@ SIDEBAR_HTML = '''        <aside class="sidebar">
               <a class="calc-item" href="/income-tax-calculator/"><span data-i18n="calc_tax">Income Tax FY 26-27</span><span>→</span></a>
               <a class="calc-item" href="/gst-calculator/"><span data-i18n="calc_gst">GST Calculator</span><span>→</span></a>
               <a class="calc-item" href="/ppf-calculator/"><span data-i18n="calc_ppf">PPF Calculator</span><span>→</span></a>
+              <a class="calc-item" href="/compound-interest-calculator/"><span>Compound Interest</span><span>→</span></a>
+              <a class="calc-item" href="/inflation-calculator/"><span>Inflation Calculator</span><span>→</span></a>
               <a class="calc-item" href="/in-hand-salary-calculator/"><span data-i18n="calc_sal">In-Hand Salary Calculator</span><span>→</span></a>
             </div>
           </div>
@@ -90,6 +91,8 @@ CALC_SLUGS = [
     "gratuity-calculator",
     "in-hand-salary-calculator",
     "age-calculator",
+    "compound-interest-calculator",
+    "inflation-calculator",
 ]
 
 TRUST_SLUGS = [
@@ -97,6 +100,7 @@ TRUST_SLUGS = [
     ("about", "0.6"),
     ("contact", "0.6"),
     ("editorial-policy", "0.6"),
+    ("fact-checking-policy", "0.6"),
     ("corrections-policy", "0.5"),
     ("advertise", "0.5"),
     ("privacy-policy", "0.5"),
@@ -105,31 +109,16 @@ TRUST_SLUGS = [
 ]
 
 TOP_10_CALCS = [
-    ("EMI Calculator", "Loan monthly payment", "/emi-calculator/"),
+    ("EMI Calculator", "Loan monthly EMI", "/emi-calculator/"),
     ("SIP Calculator", "Mutual fund wealth", "/sip-calculator/"),
-    ("Income Tax 26-27", "New vs Old Regime", "/income-tax-calculator/"),
-    ("GST Calculator", "Add or remove GST", "/gst-calculator/"),
     ("FD Calculator", "Bank fixed deposit", "/fd-calculator/"),
     ("RD Calculator", "Recurring deposit", "/rd-calculator/"),
+    ("PPF Calculator", "7.1% tax-free fund", "/ppf-calculator/"),
+    ("Income Tax 26-27", "New vs Old Regime", "/income-tax-calculator/"),
     ("Salary Calculator", "CTC to in-hand pay", "/in-hand-salary-calculator/"),
-    ("Home Loan EMI", "Interest & tenure", "/home-loan-emi-calculator/"),
-    ("Inflation Tool", "Future cost impact", "/calculators/#inflation"),
-    ("Percentage Tool", "Quick % math", "/calculators/#percentage"),
-]
-
-TRENDING_TOPICS = [
-    ("RBI ₹100/Day Rule", "/article/rbi-100-daily-compensation-failed-upi-payments/"),
-    ("Punjab Elections 2027", "/article/punjab-elections-2027-congress-first-list-51-candidates/"),
-    ("Sheikh Hasina News", "/article/sheikh-hasina-return-bangladesh-december-28/"),
-    ("Income Tax FY 26-27", "/article/income-tax-fy-2026-27-new-vs-old-regime/"),
-    ("PPF 7.1% Calculator", "/ppf-calculator/"),
-    ("SSY 8.2% Calculator", "/ssy-calculator/"),
-    ("PM-KISAN e-KYC", "/article/pm-kisan-samman-nidhi-eligibility-status-guide/"),
-    ("SSC / UPSC Portals", "/jobs/"),
-    ("Odisha Govt Jobs", "/jobs/#odisha"),
-    ("Step-Up SIP Guide", "/article/step-up-sip-vs-regular-sip-guide/"),
-    ("UPI Safety Tips", "/article/upi-digital-safety-tips-india/"),
-    ("Home Loan Prepayment", "/article/how-to-reduce-home-loan-interest-prepayment/"),
+    ("GST Calculator", "Add or remove GST", "/gst-calculator/"),
+    ("Compound Interest", "Yearly / quarterly", "/compound-interest-calculator/"),
+    ("Inflation Tool", "Future cost impact", "/inflation-calculator/"),
 ]
 
 
@@ -148,14 +137,16 @@ def fmt_date_en(d_str: str) -> str:
     return f"{dt.day} {dt.strftime('%b %Y')}"
 
 
-def extract_first_image(body_html: str) -> str:
-    m = re.search(r'<img[^>]+src="([^"]+)"', body_html)
-    if not m:
-        return f"{SITE_URL}/assets/indidesk-og.jpg"
-    src = m.group(1)
-    if src.startswith("http"):
-        return src
-    return f"{SITE_URL}{src if src.startswith('/') else '/' + src}"
+def get_thumb(p: dict) -> tuple[str, str]:
+    thumb = p.get("thumb") or "/assets/indidesk-og.jpg"
+    alt = p.get("thumbAlt") or f"{p['title']['en']} — IndiDesk.in"
+    return thumb, alt
+
+
+def abs_url(path: str) -> str:
+    if path.startswith("http"):
+        return path
+    return f"{SITE_URL}{path if path.startswith('/') else '/' + path}"
 
 
 def strip_tags(s: str) -> str:
@@ -163,12 +154,10 @@ def strip_tags(s: str) -> str:
 
 
 def slugify_heading(text: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return s or "section"
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
 
 
 def add_toc_to_body(body_html: str) -> tuple[str, str]:
-    """Inject anchor ids into <h2> tags and return (updated_html, toc_html)."""
     headings: list[tuple[str, str]] = []
     seen: dict[str, int] = {}
 
@@ -195,22 +184,27 @@ def add_toc_to_body(body_html: str) -> tuple[str, str]:
     return updated, toc_html
 
 
-def make_post_card(p: dict) -> str:
+def make_post_card(p: dict, eager: bool = False) -> str:
     cls = cat_class(p["category"])
     url = f"/article/{p['slug']}/"
+    thumb, alt = get_thumb(p)
+    load_attr = 'decoding="async"' if eager else 'loading="lazy" decoding="async"'
     labels_html = "".join(
         f'<a class="label-tag {cat_class(lbl)}" href="/category/?label={quote(lbl)}">{html.escape(lbl)}</a>'
-        for lbl in p["labels"]
+        for lbl in p["labels"][:2]
     )
     return (
         f'<article class="post-card">'
+        f'<a class="post-card-thumb" href="{url}">'
+        f'<img src="{html.escape(thumb)}" alt="{html.escape(alt)}" width="640" height="360" {load_attr}/>'
+        f'</a>'
         f'<div class="post-card-bar {cls}"></div>'
         f'<div class="post-card-body">'
         f'<div class="post-labels">{labels_html}</div>'
         f'<h3 class="post-card-title"><a href="{url}">{html.escape(p["title"]["en"])}</a></h3>'
         f'<p class="post-card-snippet">{html.escape(p["excerpt"]["en"])}</p>'
-        f'<div class="post-card-footer"><time datetime="{p["date"]}">{fmt_date_en(p["date"])} · {html.escape(p["readTime"])}</time>'
-        f'<a class="read-more" href="{url}">Read →</a></div>'
+        f'<div class="post-card-footer"><time datetime="{p["date"]}">{fmt_date_en(p["date"])}</time>'
+        f'<a class="read-more" href="{url}">Read More →</a></div>'
         f'</div></article>'
     )
 
@@ -240,7 +234,8 @@ def build_article_pages(posts: list[dict]) -> None:
         read_time = p["readTime"]
         category = p["category"]
         canonical = f"{SITE_URL}/article/{slug}/"
-        og_img = extract_first_image(raw_body_en)
+        thumb, thumb_alt = get_thumb(p)
+        og_img = abs_url(thumb)
         word_count = len(strip_tags(raw_body_en).split())
         schema_type = "NewsArticle" if category in ("News", "India") else "Article"
 
@@ -258,7 +253,7 @@ def build_article_pages(posts: list[dict]) -> None:
             "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
             "author": {
                 "@type": "Organization",
-                "name": "IndiDesk Editorial",
+                "name": "IndiDesk Editorial Desk",
                 "url": f"{SITE_URL}/about/",
             },
             "publisher": {
@@ -276,12 +271,7 @@ def build_article_pages(posts: list[dict]) -> None:
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
-                {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "name": category,
-                    "item": f"{SITE_URL}/category/?label={quote(category)}",
-                },
+                {"@type": "ListItem", "position": 2, "name": category, "item": f"{SITE_URL}/category/?label={quote(category)}"},
                 {"@type": "ListItem", "position": 3, "name": title_en, "item": canonical},
             ],
         }
@@ -315,11 +305,6 @@ def build_article_pages(posts: list[dict]) -> None:
 
         share_url = quote(canonical, safe="")
         share_title = quote(title_en, safe="")
-        updated_span = (
-            f'<span>·</span><span>Updated: <time datetime="{updated_iso}">{fmt_date_en(updated_iso)}</time></span>'
-            if updated_iso != date_iso
-            else f'<span>·</span><span>Updated: <time datetime="{date_iso}">{fmt_date_en(date_iso)}</time></span>'
-        )
 
         page_html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -341,7 +326,7 @@ def build_article_pages(posts: list[dict]) -> None:
   <meta name="twitter:title" content="{html.escape(title_en)}"/>
   <meta name="twitter:description" content="{html.escape(excerpt_en)}"/>
   <meta name="twitter:image" content="{html.escape(og_img)}"/>
-  <meta name="theme-color" content="#0F172A"/>
+  <meta name="theme-color" content="#101D35"/>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
   <link rel="canonical" href="{canonical}"/>
   <link rel="alternate" type="application/rss+xml" title="IndiDesk.in RSS Feed" href="{SITE_URL}/feed.xml"/>
@@ -357,7 +342,6 @@ def build_article_pages(posts: list[dict]) -> None:
   <div id="site-header-mount"></div>
   <main class="page-shell">
     <div class="container">
-      <!-- AD SLOT: Below Navigation -->
       <div class="ad-slot-reserve" data-ad-slot="below-nav" aria-hidden="true"></div>
       <div class="content-grid">
         <article class="article-shell" id="id-article-view" data-article-slug="{slug}">
@@ -375,16 +359,21 @@ def build_article_pages(posts: list[dict]) -> None:
             <span data-i18n="by_team">By IndiDesk Editorial</span>
             <span>·</span>
             <span>Published: <time id="id-art-date" datetime="{date_iso}">{fmt_date_en(date_iso)}</time></span>
-            {updated_span}
+            <span>·</span>
+            <span>Updated: <time datetime="{updated_iso}">{fmt_date_en(updated_iso)}</time></span>
             <span>·</span>
             <span id="id-art-read">{html.escape(read_time)}</span>
           </div>
+          <figure class="article-hero-fig">
+            <img src="{html.escape(thumb)}" alt="{html.escape(thumb_alt)}" width="640" height="360" decoding="async" fetchpriority="high"/>
+          </figure>
           {toc_html}
-          <!-- AD SLOT: Article Top -->
           <div class="ad-slot-reserve" data-ad-slot="in-article" aria-hidden="true"></div>
           <div class="article-body" id="id-art-body">{body_en}</div>
           <div class="verify-box" data-i18n="verify_note">Always verify final job, exam, tax, and scheme details on official .gov.in portals before applying or making financial decisions.</div>
-          <!-- AD SLOT: Article End -->
+          <div class="author-card">
+            <strong>IndiDesk Editorial Desk</strong> — Independent bilingual reporting &amp; citizen guides cross-checked against official circulars and primary sources. Review our <a href="/fact-checking-policy/">Fact-Checking Policy</a>, <a href="/editorial-policy/">Editorial Policy</a>, or flag a correction via <a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>.
+          </div>
           <div class="ad-slot-reserve" data-ad-slot="article-end" aria-hidden="true"></div>
           <div class="share-bar">
             <span class="share-label" data-i18n="share_lbl">Share:</span>
@@ -425,7 +414,7 @@ def build_legacy_article_index(posts: list[dict]) -> None:
   <title>All Articles – IndiDesk.in</title>
   <meta name="description" content="Browse all verified India news, finance explainers, job verification guides, and government scheme articles on IndiDesk.in."/>
   <meta name="robots" content="noindex,follow"/>
-  <meta name="theme-color" content="#0F172A"/>
+  <meta name="theme-color" content="#101D35"/>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
   <link rel="canonical" href="{SITE_URL}/"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -483,11 +472,7 @@ def build_ed_cat_card(title: str, color_cls: str, view_all_href: str, list_id: s
             f'<li><a href="/article/{p["slug"]}/">{html.escape(p["title"]["en"])}</a></li>'
             for p in items[1:4]
         )
-        ul_cls = {
-            "blue": "headline-list blue",
-            "amber": "headline-list amber",
-            "teal": "headline-list teal",
-        }.get(color_cls, "headline-list")
+        ul_cls = {"blue": "headline-list blue", "amber": "headline-list amber", "teal": "headline-list teal"}.get(color_cls, "headline-list")
         list_html = f'<ul class="{ul_cls}">{rest_html}</ul>' if rest_html else ""
         body_inner = feat_html + list_html
     else:
@@ -502,15 +487,19 @@ def build_ed_cat_card(title: str, color_cls: str, view_all_href: str, list_id: s
 
 def build_homepage(posts: list[dict]) -> None:
     first = posts[0]
+    f_thumb, f_alt = get_thumb(first)
     lead_html = (
-        f'<a class="lead-card" href="/article/{first["slug"]}/">'
-        f'<div class="lead-top-row"><span class="lead-badge">{html.escape(first["category"])}</span>'
-        f'<span class="lead-kicker">Featured Lead Story</span></div>'
-        f'<div class="lead-bottom">'
-        f'<h2 class="lead-title">{html.escape(first["title"]["en"])}</h2>'
-        f'<p class="lead-excerpt">{html.escape(first["excerpt"]["en"])}</p>'
-        f'<div class="lead-meta-row"><span>{fmt_date_en(first["date"])} · {html.escape(first["readTime"])}</span>'
-        f'<span class="lead-cta">Read Story →</span></div>'
+        f'<a class="lead-media-card" href="/article/{first["slug"]}/">'
+        f'<div class="lead-media-wrap">'
+        f'<img src="{html.escape(f_thumb)}" alt="{html.escape(f_alt)}" width="640" height="360" decoding="async" fetchpriority="high"/>'
+        f'</div>'
+        f'<div class="lead-media-body">'
+        f'<div class="lead-media-kicker"><span class="lead-badge" style="margin:0;">{html.escape(first["category"])}</span>'
+        f'<span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Featured Story</span></div>'
+        f'<h2 class="lead-media-title">{html.escape(first["title"]["en"])}</h2>'
+        f'<p class="lead-media-excerpt">{html.escape(first["excerpt"]["en"])}</p>'
+        f'<div class="lead-media-meta"><span>{fmt_date_en(first["date"])} · {html.escape(first["readTime"])}</span>'
+        f'<span class="lead-media-cta">Read Full Story →</span></div>'
         f'</div></a>'
     )
 
@@ -521,13 +510,13 @@ def build_homepage(posts: list[dict]) -> None:
         f'<span>{fmt_date_en(p["date"])}</span><span>· {html.escape(p["readTime"])}</span></div>'
         f'<a class="hl-title" href="/article/{p["slug"]}/">{html.escape(p["title"]["en"])}</a>'
         f'</div></li>'
-        for i, p in enumerate(posts[1:7], start=1)
+        for i, p in enumerate(posts[1:6], start=1)
     )
 
-    trending_html = "".join(
-        f'<a class="trend-chip" href="{href}">{html.escape(lbl)}</a>'
-        for lbl, href in TRENDING_TOPICS
-    )
+    # Latest news feed starts from index 6 on homepage to avoid duplicating Hero + Top Headlines?
+    # Wait: keep 6 crisp cards showing the remaining diverse guides/news cleanly (posts[5:] has 6 items = exact 3x2 grid with zero top overlap!)
+    latest_cards_posts = posts[5:11] if len(posts) >= 11 else posts[:6]
+    latest_html = "".join(make_post_card(p) for p in latest_cards_posts)
 
     calc_tiles_html = "".join(
         f'<a class="calc-hub-tile" href="{href}">'
@@ -540,50 +529,12 @@ def build_homepage(posts: list[dict]) -> None:
     def by_label(label: str) -> list[dict]:
         return [p for p in posts if label in p["labels"] or p["category"] == label]
 
-    cat_cards_html = "".join([
-        build_ed_cat_card(
-            "India & National News", "crimson", "/category/?label=India", "ed-cat-india",
-            by_label("India"),
-            "Latest verified India reports will appear here as published."
-        ),
-        build_ed_cat_card(
-            "Politics & Elections", "politics", "/category/?label=Politics", "ed-cat-politics",
-            by_label("Politics"),
-            "Verified election schedules, candidate lists, and political explainers appear here."
-        ),
-        build_ed_cat_card(
-            "Business & Finance", "blue", "/category/?label=Finance", "ed-cat-finance",
-            by_label("Finance"),
-            "RBI circulars, tax rules, SIP math, and personal finance guides appear here."
-        ),
-        build_ed_cat_card(
-            "Technology", "indigo", "/category/?label=Tech", "ed-cat-tech",
-            by_label("Tech"),
-            "Digital safety, public tech platforms, and UPI explainers appear here."
-        ),
-        build_ed_cat_card(
-            "Government Schemes", "teal", "/category/?label=Govt%20Schemes", "ed-cat-schemes",
-            by_label("Govt Schemes"),
-            "Verified Central & State welfare scheme explainers appear here."
-        ),
-        build_ed_cat_card(
-            "Jobs & Recruitment", "amber", "/jobs/", "ed-cat-jobs",
-            by_label("Jobs"),
-            "Visit the Jobs & Official Portals Hub for verified .gov.in recruitment links."
-        ),
-        build_ed_cat_card(
-            "Sports", "slate", "/category/?label=Sports", "ed-cat-sports",
-            by_label("Sports"),
-            "IndiDesk Sports desk is launching soon. Verified cricket, Indian athletics & tournament briefs will publish here—no unverified scores or rumors."
-        ),
-        build_ed_cat_card(
-            "Entertainment", "slate", "/category/?label=Entertainment", "ed-cat-entertainment",
-            by_label("Entertainment"),
-            "IndiDesk Entertainment desk is launching soon. Verified Indian cinema, OTT & cultural updates will publish here."
-        ),
+    cat_grid_html = "".join([
+        build_ed_cat_card("India & National News", "crimson", "/category/?label=India", "ed-cat-india", by_label("India"), "Verified India reports appear here."),
+        build_ed_cat_card("Politics & Elections", "politics", "/category/?label=Politics", "ed-cat-politics", by_label("Politics"), "Verified election updates appear here."),
+        build_ed_cat_card("Business & Finance", "blue", "/category/?label=Finance", "ed-cat-finance", by_label("Finance"), "RBI rules, tax slabs & SIP guides appear here."),
+        build_ed_cat_card("Technology", "indigo", "/category/?label=Tech", "ed-cat-tech", by_label("Tech"), "Digital safety & public tech guides appear here."),
     ])
-
-    latest_html = "".join(make_post_card(p) for p in posts[:6])
 
     website_ld = {
         "@context": "https://schema.org",
@@ -603,7 +554,7 @@ def build_homepage(posts: list[dict]) -> None:
         "url": f"{SITE_URL}/",
         "logo": f"{SITE_URL}/assets/indidesk-og.jpg",
         "email": "indidesk28@gmail.com",
-        "description": "Fast. Verified. Fearless News. Independent Indian portal for news, finance, 109 calculators, jobs, and govt schemes in English and Hindi.",
+        "description": "IndiDesk.in — Indian News, Finance & Information Portal in English and Hindi.",
     }
 
     index_html = f'''<!DOCTYPE html>
@@ -611,19 +562,19 @@ def build_homepage(posts: list[dict]) -> None:
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>IndiDesk.in – Fast. Verified. Fearless News. | Calculators, Jobs &amp; Govt Schemes</title>
-  <meta name="description" content="IndiDesk.in delivers fast, verified, fearless India news, business &amp; finance guides, tech updates, 109 free financial calculators, job portals, and govt schemes in English and Hindi."/>
+  <title>IndiDesk.in – Indian News, Finance, Calculators, Jobs &amp; Govt Schemes</title>
+  <meta name="description" content="IndiDesk.in is an Indian news, finance &amp; information portal featuring verified news, 109 free financial calculators, govt job portals, schemes, and education updates in English and Hindi."/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="IndiDesk.in"/>
   <meta property="og:title" content="IndiDesk.in – Fast. Verified. Fearless News."/>
-  <meta property="og:description" content="India news, finance guides, 109 financial calculators, job vacancies &amp; govt schemes in English and Hindi."/>
+  <meta property="og:description" content="Indian News, Finance &amp; Information Portal — verified reporting, 109 calculators, govt jobs &amp; schemes."/>
   <meta property="og:image" content="{SITE_URL}/assets/indidesk-og.jpg"/>
   <meta property="og:url" content="{SITE_URL}/"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="IndiDesk.in – Fast. Verified. Fearless News."/>
-  <meta name="twitter:description" content="India news, finance guides, 109 financial calculators, job vacancies &amp; govt schemes in English and Hindi."/>
+  <meta name="twitter:description" content="Indian News, Finance &amp; Information Portal — verified reporting, 109 calculators, govt jobs &amp; schemes."/>
   <meta name="twitter:image" content="{SITE_URL}/assets/indidesk-og.jpg"/>
-  <meta name="theme-color" content="#0F172A"/>
+  <meta name="theme-color" content="#101D35"/>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
   <link rel="canonical" href="{SITE_URL}/"/>
   <link rel="alternate" type="application/rss+xml" title="IndiDesk.in RSS Feed" href="{SITE_URL}/feed.xml"/>
@@ -638,19 +589,8 @@ def build_homepage(posts: list[dict]) -> None:
 <body>
   <div id="site-header-mount"></div>
 
-  <!-- D. Trending Topics Strip -->
-  <div class="trending-bar" aria-label="Trending topics">
-    <div class="container trending-inner">
-      <span class="trending-lbl"><span class="trending-dot"></span>Trending</span>
-      <div class="trending-track">{trending_html}</div>
-    </div>
-  </div>
-
   <main>
-    <!-- AD SLOT: Below Navigation -->
-    <div class="container"><div class="ad-slot-reserve" data-ad-slot="below-nav" aria-hidden="true"></div></div>
-
-    <!-- C. Featured News Editorial Section -->
+    <!-- 3 & 4. Featured News Section + Top Headlines -->
     <section class="broadsheet-section">
       <div class="container">
         <div class="hero-grid">
@@ -666,92 +606,99 @@ def build_homepage(posts: list[dict]) -> None:
       </div>
     </section>
 
-    <!-- E. Popular Calculators Hub -->
-    <section class="portal-section alt">
+    <!-- 5. Latest News Feed (unique cards, 1-col mobile / 3-col desktop) -->
+    <section class="portal-section">
+      <div class="container">
+        <div class="col-head" style="margin-bottom:14px;">
+          <h2 data-i18n="latest_updates">Latest News &amp; Guides</h2>
+          <a class="col-more" href="/article/">All Articles →</a>
+        </div>
+        <div class="posts-grid cols-3" id="id-latest-grid">{latest_html}</div>
+      </div>
+    </section>
+
+    <!-- 6. Financial Calculators (2-col mobile / 5-col desktop) -->
+    <section class="portal-section alt" id="calculators">
       <div class="container">
         <div class="col-head teal">
-          <h2 data-i18n="home_calc_title">Popular Financial Calculators</h2>
+          <h2 data-i18n="home_calc_title">Financial Calculators</h2>
           <a class="col-more" href="/calculators/">All 109 Tools →</a>
         </div>
         <div class="calc-hub-grid">{calc_tiles_html}</div>
       </div>
     </section>
 
-    <!-- F. Jobs & Government Schemes Desk -->
-    <section class="portal-section">
+    <!-- 7. Government Jobs -->
+    <section class="portal-section" id="govt-jobs">
       <div class="container">
         <div class="col-head amber">
-          <h2 data-i18n="rail_jobs_title">Jobs &amp; Government Schemes Desk</h2>
+          <h2>Government Jobs</h2>
           <a class="col-more" href="/jobs/">Open Jobs Hub →</a>
         </div>
-        <div class="desk-showcase">
-          <div class="desk-panel">
-            <div class="desk-panel-head jobs">
-              <h3>Jobs &amp; Recruitment Desk</h3>
-              <a href="/jobs/">All Portals →</a>
-            </div>
-            <div class="desk-panel-body">
-              <div class="desk-chip-grid">
-                <a class="desk-chip jobs" href="/jobs/#ssc"><span>SSC Recruitment</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/jobs/#upsc"><span>UPSC Recruitment</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/jobs/#railway"><span>Railway Jobs (RRB)</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/jobs/#banking"><span>Banking (IBPS / SBI)</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/jobs/#odisha"><span>Odisha Govt Jobs</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/jobs/#state"><span>State Govt Portals</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/jobs/#admit-cards"><span>Admit Cards</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/jobs/#results"><span>Exam Results</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/article/how-to-verify-govt-job-notifications-safely/"><span>Verify Job Notices</span><span>→</span></a>
-                <a class="desk-chip jobs" href="/age-calculator/"><span>Age Eligibility Tool</span><span>→</span></a>
-              </div>
-              <p class="desk-note">Verified official <code>.gov.in</code> / <code>.nic.in</code> links only. Always confirm last dates on the issuing board's official PDF.</p>
-            </div>
-          </div>
-
-          <div class="desk-panel">
-            <div class="desk-panel-head schemes">
-              <h3>Government Schemes Desk</h3>
-              <a href="/category/?label=Govt%20Schemes">View All →</a>
-            </div>
-            <div class="desk-panel-body">
-              <div class="desk-chip-grid">
-                <a class="desk-chip schemes" href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/"><span>PM-KISAN Status &amp; e-KYC</span><span>→</span></a>
-                <a class="desk-chip schemes" href="/article/small-savings-rates-q3-fy-2026-27/"><span>Small Savings Rates Q3</span><span>→</span></a>
-                <a class="desk-chip schemes" href="/article/india-public-digital-platforms-citizens/"><span>myScheme &amp; UMANG</span><span>→</span></a>
-                <a class="desk-chip schemes" href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer"><span>Scholarships (NSP)</span><span>↗</span></a>
-                <a class="desk-chip schemes" href="/ssy-calculator/"><span>Sukanya Samriddhi (8.2%)</span><span>→</span></a>
-                <a class="desk-chip schemes" href="/scss-calculator/"><span>SCSS Senior (8.2%)</span><span>→</span></a>
-                <a class="desk-chip schemes" href="/ppf-calculator/"><span>PPF Calculator (7.1%)</span><span>→</span></a>
-                <a class="desk-chip schemes" href="/nsc-calculator/"><span>NSC Calculator (7.7%)</span><span>→</span></a>
-              </div>
-              <p class="desk-note">Independent citizen explainer desk — not a government website. Official applications open only on <code>.gov.in</code> portals.</p>
-            </div>
-          </div>
+        <div class="jobs-scheme-grid">
+          <a class="js-link-card" href="/jobs/#ssc"><span>SSC Recruitment (ssc.gov.in)</span><span>→</span></a>
+          <a class="js-link-card" href="/jobs/#upsc"><span>UPSC Civil Services &amp; NDA</span><span>→</span></a>
+          <a class="js-link-card" href="/jobs/#railway"><span>Railway Jobs (RRB Apply)</span><span>→</span></a>
+          <a class="js-link-card" href="/jobs/#banking"><span>Banking (IBPS &amp; SBI Careers)</span><span>→</span></a>
+          <a class="js-link-card" href="/jobs/#odisha"><span>Odisha Govt Jobs (OPSC/OSSC/OSSSC)</span><span>→</span></a>
+          <a class="js-link-card" href="/article/how-to-verify-govt-job-notifications-safely/"><span>How to Verify Job Notices Safely</span><span>→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- AD SLOT: Between Content Sections -->
-    <div class="container"><div class="ad-slot-reserve" data-ad-slot="mid-home" aria-hidden="true"></div></div>
+    <!-- 8. Government Schemes -->
+    <section class="portal-section alt" id="govt-schemes">
+      <div class="container">
+        <div class="col-head teal">
+          <h2>Government Schemes</h2>
+          <a class="col-more" href="/category/?label=Govt%20Schemes">View All →</a>
+        </div>
+        <div class="jobs-scheme-grid">
+          <a class="js-link-card teal" href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/"><span>PM-KISAN Eligibility &amp; e-KYC</span><span>→</span></a>
+          <a class="js-link-card teal" href="/article/small-savings-rates-q3-fy-2026-27/"><span>Small Savings Rates (Q3 FY 26-27)</span><span>→</span></a>
+          <a class="js-link-card teal" href="/article/india-public-digital-platforms-citizens/"><span>myScheme, UMANG &amp; DigiLocker</span><span>→</span></a>
+          <a class="js-link-card teal" href="/ssy-calculator/"><span>Sukanya Samriddhi (8.2%)</span><span>→</span></a>
+          <a class="js-link-card teal" href="/scss-calculator/"><span>SCSS Senior Citizens (8.2%)</span><span>→</span></a>
+          <a class="js-link-card teal" href="/nsc-calculator/"><span>NSC 5-Year Scheme (7.7%)</span><span>→</span></a>
+        </div>
+      </div>
+    </section>
 
-    <!-- G. 8 Editorial News Category Sections -->
-    <section class="portal-section alt">
+    <!-- 9, 10, 11, 12. India, Politics, Business & Finance, Technology -->
+    <section class="portal-section">
       <div class="container">
         <div class="col-head crimson">
-          <h2>Explore by Desk</h2>
+          <h2>News Desks</h2>
           <a class="col-more" href="/article/">Full Archive →</a>
         </div>
-        <div class="ed-cat-grid">{cat_cards_html}</div>
+        <div class="ed-cat-grid">{cat_grid_html}</div>
       </div>
     </section>
 
-    <!-- H. Latest Updates Card Feed -->
-    <section class="page-shell">
+    <!-- 13. Education, Results & Admit Cards -->
+    <section class="portal-section alt" id="education">
       <div class="container">
-        <div class="col-head" style="margin-bottom:16px;">
-          <h2 data-i18n="latest_updates">Latest Updates</h2>
-          <a class="col-more" href="/article/">All Articles →</a>
+        <div class="col-head indigo">
+          <h2>Education, Results &amp; Admit Cards</h2>
+          <a class="col-more" href="/jobs/#admit-cards">Official Links →</a>
         </div>
-        <div class="posts-grid cols-3" id="id-latest-grid">{latest_html}</div>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <h3>Admit Cards &amp; Hall Tickets</h3>
+            <p>Download e-call letters only from official recruiting board websites (SSC, UPSC, RRB, OSSC, OSSSC) to stay safe from fake links.</p>
+            <a href="/jobs/#admit-cards">Check Official Admit Card Guide →</a>
+          </div>
+          <div class="edu-card">
+            <h3>Exam Results &amp; Answer Keys</h3>
+            <p>Verify merit lists, official cut-offs, and objection windows directly via the issuing commission's login portal.</p>
+            <a href="/jobs/#results">View Results Checklist →</a>
+          </div>
+          <div class="edu-card">
+            <h3>Scholarships (NSP OTR)</h3>
+            <p>Central &amp; State student scholarship applications require One-Time Registration (OTR) on the official National Scholarship Portal.</p>
+            <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">Open scholarships.gov.in ↗</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -787,6 +734,33 @@ def build_sitemap(posts: list[dict]) -> None:
         f.write("\n".join(lines) + "\n")
 
 
+def build_news_sitemap(posts: list[dict]) -> None:
+    """Google News sitemap listing eligible recent news articles (last 48 hours)."""
+    recent_cutoff = (datetime.date.fromisoformat(max(p["date"] for p in posts)) - datetime.timedelta(days=2)).isoformat()
+    news_posts = [p for p in posts if p["date"] >= recent_cutoff and p["category"] in ("News", "India", "Finance")]
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">',
+    ]
+    for p in news_posts:
+        lines.extend([
+            "  <url>",
+            f"    <loc>{SITE_URL}/article/{p['slug']}/</loc>",
+            "    <news:news>",
+            "      <news:publication>",
+            "        <news:name>IndiDesk.in</news:name>",
+            "        <news:language>en</news:language>",
+            "      </news:publication>",
+            f"      <news:publication_date>{p['date']}T00:00:00+05:30</news:publication_date>",
+            f"      <news:title>{html.escape(p['title']['en'])}</news:title>",
+            "    </news:news>",
+            "  </url>",
+        ])
+    lines.append("</urlset>")
+    with open(os.path.join(ROOT, "news-sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def build_feed(posts: list[dict]) -> None:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -795,7 +769,7 @@ def build_feed(posts: list[dict]) -> None:
         "    <title>IndiDesk.in – Fast. Verified. Fearless News.</title>",
         f"    <link>{SITE_URL}/</link>",
         f'    <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>',
-        "    <description>India news, business &amp; finance guides, tech updates, 109 financial calculators, job portals, and govt schemes.</description>",
+        "    <description>Indian News, Finance &amp; Information Portal — verified reporting, 109 calculators, govt jobs &amp; schemes.</description>",
         "    <language>en-in</language>",
     ]
     for p in posts:
@@ -822,8 +796,9 @@ def main() -> None:
     build_legacy_article_index(posts)
     build_homepage(posts)
     build_sitemap(posts)
+    build_news_sitemap(posts)
     build_feed(posts)
-    print(f"Built {len(posts)} static article pages (with TOC & prev/next), v3 homepage, sitemap.xml, and feed.xml.")
+    print(f"Built {len(posts)} static articles (with 16:9 WebP hero & author card), v4 homepage, sitemap.xml, news-sitemap.xml, and feed.xml.")
 
 
 if __name__ == "__main__":

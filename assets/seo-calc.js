@@ -228,6 +228,60 @@
         if (nb <= d2) nb.setFullYear(d2.getFullYear() + 1);
         return { lbl: 'Exact Age', val: y + ' yrs, ' + m + ' mo, ' + d + ' d', stats: [['Total Days Lived', days.toLocaleString('en-IN') + ' days'], ['Next Birthday In', Math.ceil((nb - d2) / 86400000) + ' days']] };
       }
+    },
+    'compound-interest': {
+      fields: [
+        { id: 'f1', l: 'Principal Amount (₹)', v: 100000, step: 5000 },
+        { id: 'f2', l: 'Annual Interest Rate (% p.a.)', v: 8.5, step: 0.1 },
+        { id: 'f3', l: 'Time Period (Years)', v: 10, step: 1 },
+        { id: 'f4', l: 'Compounding Frequency', type: 'select', v: '4', opts: [['1','Yearly (1×)'],['2','Half-Yearly (2×)'],['4','Quarterly (4×)'],['12','Monthly (12×)']] }
+      ],
+      run: function () {
+        var p = Math.max(0, num('f1'));
+        var r = Math.max(0, num('f2')) / 100;
+        var t = Math.max(0, num('f3'));
+        var n = Math.max(1, parseInt(document.getElementById('f4').value, 10) || 4);
+        var fv = p * Math.pow(1 + r / n, n * t);
+        var ci = Math.max(0, fv - p);
+        var si = p * r * t;
+        return {
+          lbl: 'Maturity Amount (Compound)',
+          val: inr(fv),
+          stats: [
+            ['Principal Invested', inr(p)],
+            ['Compound Interest Earned', inr(ci)],
+            ['Simple Interest (for comparison)', inr(si)],
+            ['Extra Gain from Compounding', inr(Math.max(0, ci - si))]
+          ],
+          bar: [p, ci, 'Principal', 'Interest']
+        };
+      }
+    },
+    inflation: {
+      fields: [
+        { id: 'f1', l: 'Current Cost / Amount (₹)', v: 100000, step: 5000 },
+        { id: 'f2', l: 'Expected Inflation Rate (% p.a.)', v: 6, step: 0.5 },
+        { id: 'f3', l: 'Time Period (Years)', v: 10, step: 1, full: true }
+      ],
+      run: function () {
+        var pv = Math.max(0, num('f1'));
+        var r = Math.max(0, num('f2')) / 100;
+        var t = Math.max(0, num('f3'));
+        var fv = pv * Math.pow(1 + r, t);
+        var power = r === 0 ? pv : pv / Math.pow(1 + r, t);
+        var inc = Math.max(0, fv - pv);
+        return {
+          lbl: 'Future Cost After ' + t + ' Years',
+          val: inr(fv),
+          stats: [
+            ['Current Cost Today', inr(pv)],
+            ['Total Price Increase', inr(inc)],
+            ['Cumulative Inflation', (pv > 0 ? ((inc / pv) * 100).toFixed(1) : '0.0') + '%'],
+            ['Purchasing Power of ' + inr(pv), inr(power)]
+          ],
+          bar: [pv, inc, "Today's Cost", 'Inflation Impact']
+        };
+      }
     }
   };
 

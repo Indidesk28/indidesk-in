@@ -1,22 +1,22 @@
 :root {
   --bg-page: #FFFFFF;
-  --bg-band: #F4F6F9;
-  --bg-navy: #0F172A;
-  --bg-navy-2: #1E293B;
-  --ink: #0F172A;
+  --bg-band: #F3F5F8;
+  --bg-navy: #101D35;
+  --bg-navy-2: #192B4D;
+  --ink: #101D35;
   --ink-2: #334155;
-  --ink-muted: #64748B;
+  --ink-muted: #5B6B82;
   --border: #E2E8F0;
   --border-strong: #CBD5E1;
-  --news: #C81E1E;
-  --news-hover: #991B1B;
-  --finance: #1D4ED8;
-  --tech: #4338CA;
+  --news: #D62828;
+  --news-hover: #A61C1C;
+  --finance: #078B83;
+  --tech: #3730A3;
   --jobs: #B45309;
-  --schemes: #0F766E;
+  --schemes: #078B83;
   --font-sans: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Merriweather', 'Noto Sans Devanagari', Georgia, serif;
-  --max-w: 1220px;
+  --max-w: 1240px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -520,4 +520,111 @@ button { font-family: inherit; cursor: pointer; }
   .calc-hub-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .calc-hub-tile { padding: 11px 11px; }
 }
+
+/* ================================
+   v4 Redesign: Dropdown Nav & 16:9 Media Cards
+   ================================ */
+.nav-item { position: relative; display: flex; align-items: center; }
+.nav-caret { font-size: 9px; margin-left: 4px; opacity: 0.78; vertical-align: middle; }
+.nav-dd-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--schemes);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 12px 28px rgba(16,29,53,0.16);
+  padding: 6px 0;
+  z-index: 80;
+}
+.nav-dd-menu a {
+  display: block !important;
+  color: var(--ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  padding: 8px 14px !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+  white-space: nowrap;
+}
+.nav-dd-menu a:hover { background: var(--bg-band) !important; color: var(--schemes) !important; }
+.nav-item:hover .nav-dd-menu,
+.nav-item:focus-within .nav-dd-menu { display: block; }
+@media (min-width: 1020px) {
+  .primary-nav { overflow: visible; }
+  .primary-nav > a, .primary-nav > .nav-item > a { padding: 13px 8px; font-size: 11.7px; letter-spacing: 0.02em; }
+}
+@media (max-width: 1019px) {
+  .nav-dd-menu, .nav-caret { display: none !important; }
+}
+
+/* Featured News Split Card with 16:9 Editorial Image */
+.lead-media-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.lead-media-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(16,29,53,0.11); }
+.lead-media-wrap { aspect-ratio: 16 / 9; background: var(--bg-navy); overflow: hidden; }
+.lead-media-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lead-media-body { padding: 20px 22px; display: flex; flex-direction: column; flex: 1; }
+.lead-media-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.lead-media-title { margin: 0 0 10px; font-family: var(--font-serif); font-size: clamp(20px, 2.2vw, 25px); line-height: 1.3; font-weight: 900; color: var(--ink); }
+.lead-media-card:hover .lead-media-title { color: var(--news); }
+.lead-media-excerpt { margin: 0 0 14px; font-size: 14.5px; line-height: 1.56; color: var(--ink-2); flex: 1; }
+.lead-media-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+.lead-media-cta { color: var(--news); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* 16:9 Thumbnails on Editorial News Cards */
+.post-card-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-navy); }
+.post-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.24s ease; }
+.post-card:hover .post-card-thumb img { transform: scale(1.03); }
+.post-card-snippet {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Article Hero Figure & Author Box */
+.article-hero-fig { margin: 0 0 20px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-navy); }
+.article-hero-fig img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.author-card { margin-top: 22px; padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid var(--bg-navy); border-radius: 6px; background: var(--bg-band); font-size: 13.2px; color: var(--ink-2); line-height: 1.55; }
+.author-card strong { color: var(--ink); }
+.author-card a { color: var(--schemes); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Homepage Education / Results / Admit Cards 3-Column Strip */
+.edu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+.edu-card { background: #FFFFFF; border: 1px solid var(--border); border-top: 4px solid var(--tech); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.edu-card h3 { margin: 0; font-size: 15.5px; color: var(--ink); }
+.edu-card p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; flex: 1; }
+.edu-card a { font-size: 12.5px; font-weight: 800; color: var(--tech); }
+.edu-card a:hover { text-decoration: underline; }
+
+/* Responsive section overrides for v4 */
+.jobs-scheme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.js-link-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--border); border-left: 4px solid var(--jobs); border-radius: 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.js-link-card:hover { border-color: var(--jobs); color: var(--jobs); background: #FFFBEB; }
+.js-link-card.teal { border-left-color: var(--schemes); }
+.js-link-card.teal:hover { border-color: var(--schemes); color: var(--schemes); background: #F0FDFA; }
+
+@media (max-width: 900px) {
+  .edu-grid, .jobs-scheme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .edu-grid, .jobs-scheme-grid { grid-template-columns: 1fr; }
+  .lead-media-body { padding: 16px; }
+  .calc-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 
