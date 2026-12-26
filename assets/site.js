@@ -1,4 +1,10 @@
 (function () {
+  /* Ensure HTTPS + apex domain so OneSignal Web Push & Service Worker always work */
+  if (window.location.hostname === 'www.indidesk.in' || (window.location.protocol === 'http:' && window.location.hostname === 'indidesk.in')) {
+    window.location.replace('https://indidesk.in' + window.location.pathname + window.location.search + window.location.hash);
+    return;
+  }
+
   var dict = {
     en: {
       edition: 'English & Hindi',
