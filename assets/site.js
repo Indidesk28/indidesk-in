@@ -105,7 +105,7 @@
       qd_kvp: 'KVP Calculator (7.5%)', qd_hra: 'HRA Calculator', qd_grat: 'Gratuity Calculator',
       qd_emi: 'Home Loan EMI', qd_jobs: 'Official Job Portals Hub', qd_pmk: 'PM-KISAN Guide',
       /* Footer pills */
-      pill_rss: 'RSS Feed', pill_sitemap: 'Sitemap', pill_news_sitemap: 'News Sitemap', pill_jobs_hub: 'Jobs Hub',
+      pill_jobs_hub: 'Jobs Hub',
       footer_desc: 'Fast. Verified. Fearless News. Independent Indian portal for news, business & finance, tech, verified job portals, government schemes, and 109 free financial calculators.',
       rights: 'All rights reserved.',
       verify_short: 'Not a government website · Always verify deadlines on official .gov.in portals.'
@@ -215,7 +215,7 @@
       qd_kvp: 'KVP कैलकुलेटर (7.5%)', qd_hra: 'HRA कैलकुलेटर', qd_grat: 'ग्रेच्युटी कैलकुलेटर',
       qd_emi: 'होम लोन EMI', qd_jobs: 'आधिकारिक नौकरी पोर्टल हब', qd_pmk: 'पीएम-किसान गाइड',
       /* Footer pills */
-      pill_rss: 'RSS फ़ीड', pill_sitemap: 'साइटमैप', pill_news_sitemap: 'न्यूज़ साइटमैप', pill_jobs_hub: 'जॉब्स हब',
+      pill_jobs_hub: 'जॉब्स हब',
       footer_desc: 'तेज़। सत्यापित। निष्पक्ष ख़बरें। भारत के समाचार, फ़ाइनेंस, टेक, नौकरियाँ, सरकारी योजनाएँ और 109 मुफ़्त कैलकुलेटर का स्वतंत्र मंच।',
       rights: 'सर्वाधिकार सुरक्षित।',
       verify_short: 'यह सरकारी वेबसाइट नहीं है · अंतिम तिथि आधिकारिक .gov.in वेबसाइट पर जाँचें।'
@@ -361,9 +361,6 @@
           '<p class="footer-desc" data-i18n="footer_desc">Fast. Verified. Fearless News. Indian News, Finance &amp; Information Portal with 109 free financial calculators in English and Hindi.</p>' +
           '<a class="footer-email" href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>' +
           '<div class="footer-social-row">' +
-            '<a class="footer-pill" href="/feed.xml" data-i18n="pill_rss">RSS Feed</a>' +
-            '<a class="footer-pill" href="/sitemap.xml" data-i18n="pill_sitemap">Sitemap</a>' +
-            '<a class="footer-pill" href="/news-sitemap.xml" data-i18n="pill_news_sitemap">News Sitemap</a>' +
             '<a class="footer-pill" href="/jobs/" data-i18n="pill_jobs_hub">Jobs Hub</a>' +
           '</div>' +
         '</div>' +
