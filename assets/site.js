@@ -106,9 +106,9 @@
       qd_emi: 'Home Loan EMI', qd_jobs: 'Official Job Portals Hub', qd_pmk: 'PM-KISAN Guide',
       /* Footer pills */
       pill_jobs_hub: 'Jobs Hub',
-      footer_desc: 'Fast. Verified. Fearless News. Independent Indian portal for news, business & finance, tech, verified job portals, government schemes, and 109 free financial calculators.',
+      footer_desc: 'Fast. Verified. Fearless News. Your independent Indian source for news, finance guides, govt jobs, schemes, and free calculators.',
       rights: 'All rights reserved.',
-      verify_short: 'Not a government website · Always verify deadlines on official .gov.in portals.'
+      verify_short: 'Independent news & information portal — verify official notices and deadlines on government websites.'
     },
     hi: {
       edition: 'अंग्रेज़ी और हिंदी',
@@ -216,9 +216,9 @@
       qd_emi: 'होम लोन EMI', qd_jobs: 'आधिकारिक नौकरी पोर्टल हब', qd_pmk: 'पीएम-किसान गाइड',
       /* Footer pills */
       pill_jobs_hub: 'जॉब्स हब',
-      footer_desc: 'तेज़। सत्यापित। निष्पक्ष ख़बरें। भारत के समाचार, फ़ाइनेंस, टेक, नौकरियाँ, सरकारी योजनाएँ और 109 मुफ़्त कैलकुलेटर का स्वतंत्र मंच।',
+      footer_desc: 'तेज़। सत्यापित। निष्पक्ष ख़बरें। समाचार, फ़ाइनेंस गाइड, सरकारी नौकरियों, योजनाओं और मुफ़्त कैलकुलेटर का आपका स्वतंत्र भारतीय स्रोत।',
       rights: 'सर्वाधिकार सुरक्षित।',
-      verify_short: 'यह सरकारी वेबसाइट नहीं है · अंतिम तिथि आधिकारिक .gov.in वेबसाइट पर जाँचें।'
+      verify_short: 'स्वतंत्र समाचार और सूचना पोर्टल — आधिकारिक सूचनाएँ व अंतिम तिथियाँ हमेशा सरकारी वेबसाइट पर जाँचें।'
     }
   };
 
@@ -358,7 +358,7 @@
       '</div></div></section>' +
       '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
         '<div><div class="footer-logo-row">' + logoSvg(36, '#192B4D') + '<span class="footer-logo-text">Indi<span>Desk</span>.in</span></div>' +
-          '<p class="footer-desc" data-i18n="footer_desc">Fast. Verified. Fearless News. Indian News, Finance &amp; Information Portal with 109 free financial calculators in English and Hindi.</p>' +
+          '<p class="footer-desc" data-i18n="footer_desc">Fast. Verified. Fearless News. Your independent Indian source for news, finance guides, govt jobs, schemes, and free calculators.</p>' +
           '<a class="footer-email" href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>' +
           '<div class="footer-social-row">' +
             '<a class="footer-pill" href="/jobs/" data-i18n="pill_jobs_hub">Jobs Hub</a>' +
@@ -384,7 +384,7 @@
           '<li><a href="/privacy-policy/" data-i18n="privacy">Privacy Policy</a></li><li><a href="/disclaimer/" data-i18n="disclaimer">Disclaimer</a></li>' +
           '<li><a href="/terms/" data-i18n="terms">Terms &amp; Conditions</a></li>' +
         '</ul></div>' +
-      '</div><div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' IndiDesk.in. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="verify_short">Not a government website · Always verify deadlines on official .gov.in portals.</span></div></div></footer>';
+      '</div><div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' IndiDesk.in. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="verify_short">Independent news &amp; information portal — verify official notices and deadlines on government websites.</span></div></div></footer>';
   }
 
   function catClass(cat) {
