@@ -5,21 +5,24 @@
       tagline: 'FAST. VERIFIED. FEARLESS NEWS.',
       nav_home: 'Home', nav_india: 'India', nav_news: 'News',
       nav_fin: 'Business & Finance', nav_fin_short: 'Finance',
-      nav_tech: 'Tech', nav_jobs: 'Jobs', nav_sch: 'Govt Schemes', nav_calc: 'Calculators',
+      nav_tech: 'Tech', nav_jobs: 'Jobs', nav_sch: 'Schemes', nav_calc: 'Calculators',
+      nav_sports: 'Sports', nav_ent: 'Entertainment',
       search_ph: 'Search news, jobs...', go_btn: 'Go',
       lang_title: 'Language', footer_info: 'Trust & Legal', footer_sections: 'Sections',
       ticker_badge: 'Breaking / Latest',
       top_headlines: 'Top Headlines', more_link: 'More →', all_link: 'All',
-      side_calc_title: 'Popular Calculators', side_cat_title: 'Browse Sections',
+      home_calc_title: 'Popular Financial Calculators',
+      side_calc_title: 'Popular Calculators', side_jobs_title: 'Jobs & Schemes Desk', side_cat_title: 'Browse Sections',
       side_about_title: 'About IndiDesk',
       side_about_text: 'IndiDesk.in delivers fast, verified, fearless news alongside practical finance guides, job alerts, govt scheme explainers, and 109 free calculators in English and Hindi.',
       c_emi: 'EMI', c_sip: 'SIP', c_tax: 'Tax 26-27', c_gst: 'GST', c_fd: 'FD / RD', c_sal: 'Salary',
-      rail_jobs_title: 'Jobs & Schemes Desk',
+      rail_jobs_title: 'Jobs & Government Schemes Desk',
       band_news: 'India & News', band_fin: 'Business & Finance',
       band_jobs: 'Job Vacancies', band_sch: 'Govt Schemes',
       infocus_lbl: 'In Focus:',
       latest_updates: 'Latest Updates', updated_daily: 'Updated regularly',
       about_us: 'About Us', contact_us: 'Contact Us', editorial_pol: 'Editorial Policy',
+      corrections_pol: 'Corrections Policy', advertise_us: 'Advertise With Us',
       privacy: 'Privacy Policy', disclaimer: 'Disclaimer', terms: 'Terms & Conditions',
       read_more: 'Read →', by_team: 'By IndiDesk Editorial', share_lbl: 'Share:',
       copy_link: 'Copy Link', copied: 'Copied!', related_title: 'Related Updates',
@@ -28,11 +31,11 @@
       calc_tax: 'Income Tax FY 26-27', calc_gst: 'GST Calculator',
       calc_ppf: 'PPF Calculator', calc_sal: 'In-Hand Salary Calculator',
       qd_title: 'Quick Desk — Everyday India Utilities',
-      qd_gold: 'Gold & Fuel Guides', qd_tax: 'Income Tax FY 26-27', qd_ppf: 'PPF Calculator (7.1%)',
+      qd_gold: 'Finance & Tax Guides', qd_tax: 'Income Tax FY 26-27', qd_ppf: 'PPF Calculator (7.1%)',
       qd_ssy: 'SSY Calculator (8.2%)', qd_scss: 'SCSS Calculator (8.2%)', qd_nsc: 'NSC Calculator (7.7%)',
       qd_kvp: 'KVP Calculator (7.5%)', qd_hra: 'HRA Calculator', qd_grat: 'Gratuity Calculator',
-      qd_emi: 'Home Loan EMI', qd_jobs: 'Govt Job Verification Guide', qd_pmk: 'PM-KISAN Guide',
-      footer_desc: 'Fast. Verified. Fearless News. Independent Indian portal for news, business & finance, tech, job vacancies, government schemes, and 109 free financial calculators.',
+      qd_emi: 'Home Loan EMI', qd_jobs: 'Official Job Portals Hub', qd_pmk: 'PM-KISAN Guide',
+      footer_desc: 'Fast. Verified. Fearless News. Independent Indian portal for news, business & finance, tech, verified job portals, government schemes, and 109 free financial calculators.',
       rights: 'All rights reserved.',
       verify_short: 'Not a government website · Always verify deadlines on official .gov.in portals.'
     },
@@ -41,21 +44,24 @@
       tagline: 'तेज़। सत्यापित। निष्पक्ष ख़बरें।',
       nav_home: 'होम', nav_india: 'भारत', nav_news: 'ख़बरें',
       nav_fin: 'बिज़नेस व फ़ाइनेंस', nav_fin_short: 'फ़ाइनेंस',
-      nav_tech: 'टेक', nav_jobs: 'नौकरियाँ', nav_sch: 'सरकारी योजनाएँ', nav_calc: 'कैलकुलेटर',
+      nav_tech: 'टेक', nav_jobs: 'नौकरियाँ', nav_sch: 'योजनाएँ', nav_calc: 'कैलकुलेटर',
+      nav_sports: 'खेल', nav_ent: 'मनोरंजन',
       search_ph: 'ख़बरें, नौकरी खोजें...', go_btn: 'खोजें',
       lang_title: 'भाषा चुनें', footer_info: 'विश्वसनीयता व नीतियाँ', footer_sections: 'विभाग',
       ticker_badge: 'ब्रेकिंग / ताज़ा',
       top_headlines: 'प्रमुख ख़बरें', more_link: 'और देखें →', all_link: 'सभी',
-      side_calc_title: 'लोकप्रिय कैलकुलेटर', side_cat_title: 'विभाग देखें',
+      home_calc_title: 'लोकप्रिय वित्तीय कैलकुलेटर',
+      side_calc_title: 'लोकप्रिय कैलकुलेटर', side_jobs_title: 'नौकरी और योजना डेस्क', side_cat_title: 'विभाग देखें',
       side_about_title: 'IndiDesk के बारे में',
       side_about_text: 'IndiDesk.in अंग्रेज़ी और हिंदी में तेज़, सत्यापित व निष्पक्ष ख़बरें, फ़ाइनेंस गाइड, नौकरी अलर्ट, सरकारी योजनाएँ और 109 मुफ़्त कैलकुलेटर देता है।',
       c_emi: 'EMI', c_sip: 'SIP', c_tax: 'टैक्स 26-27', c_gst: 'GST', c_fd: 'FD / RD', c_sal: 'सैलरी',
-      rail_jobs_title: 'नौकरी और योजना डेस्क',
+      rail_jobs_title: 'नौकरी और सरकारी योजना डेस्क',
       band_news: 'भारत और ख़बरें', band_fin: 'बिज़नेस व फ़ाइनेंस',
       band_jobs: 'नई नौकरियाँ', band_sch: 'सरकारी योजनाएँ',
       infocus_lbl: 'चर्चा में:',
       latest_updates: 'ताज़ा अपडेट', updated_daily: 'नियमित अपडेट',
       about_us: 'हमारे बारे में', contact_us: 'संपर्क करें', editorial_pol: 'संपादकीय नीति',
+      corrections_pol: 'सुधार नीति', advertise_us: 'विज्ञापन दें',
       privacy: 'प्राइवेसी पॉलिसी', disclaimer: 'अस्वीकरण (Disclaimer)', terms: 'नियम एवं शर्तें',
       read_more: 'पढ़ें →', by_team: 'IndiDesk संपादकीय टीम', share_lbl: 'शेयर करें:',
       copy_link: 'लिंक कॉपी करें', copied: 'कॉपी हो गया!', related_title: 'संबंधित ख़बरें',
@@ -64,10 +70,10 @@
       calc_tax: 'इनकम टैक्स FY 26-27', calc_gst: 'GST कैलकुलेटर',
       calc_ppf: 'PPF कैलकुलेटर', calc_sal: 'इन-हैंड सैलरी कैलकुलेटर',
       qd_title: 'क्विक डेस्क — रोज़मर्रा के उपयोगी लिंक',
-      qd_gold: 'फ़ाइनेंस और बचत गाइड', qd_tax: 'इनकम टैक्स FY 26-27', qd_ppf: 'PPF कैलकुलेटर (7.1%)',
+      qd_gold: 'फ़ाइनेंस और टैक्स गाइड', qd_tax: 'इनकम टैक्स FY 26-27', qd_ppf: 'PPF कैलकुलेटर (7.1%)',
       qd_ssy: 'SSY कैलकुलेटर (8.2%)', qd_scss: 'SCSS कैलकुलेटर (8.2%)', qd_nsc: 'NSC कैलकुलेटर (7.7%)',
       qd_kvp: 'KVP कैलकुलेटर (7.5%)', qd_hra: 'HRA कैलकुलेटर', qd_grat: 'ग्रेच्युटी कैलकुलेटर',
-      qd_emi: 'होम लोन EMI', qd_jobs: 'सरकारी नौकरी जाँच गाइड', qd_pmk: 'पीएम-किसान गाइड',
+      qd_emi: 'होम लोन EMI', qd_jobs: 'आधिकारिक नौकरी पोर्टल हब', qd_pmk: 'पीएम-किसान गाइड',
       footer_desc: 'तेज़। सत्यापित। निष्पक्ष ख़बरें। भारत के समाचार, फ़ाइनेंस, टेक, नौकरियाँ, सरकारी योजनाएँ और 109 मुफ़्त कैलकुलेटर का स्वतंत्र मंच।',
       rights: 'सर्वाधिकार सुरक्षित।',
       verify_short: 'यह सरकारी वेबसाइट नहीं है · अंतिम तिथि आधिकारिक .gov.in वेबसाइट पर जाँचें।'
@@ -91,7 +97,7 @@
   if (headerMount) {
     headerMount.innerHTML =
       '<div class="utility-bar"><div class="container utility-inner">' +
-        '<div class="utility-left"><span class="utility-date" id="id-live-date">India Edition</span><span class="utility-meta" data-i18n="edition">IST · English &amp; Hindi</span></div>' +
+        '<div class="utility-left"><span class="utility-date" id="id-live-date">India Edition</span><span class="utility-time" id="id-live-time"></span><span class="utility-meta" data-i18n="edition">IST · English &amp; Hindi</span></div>' +
         '<div class="utility-right"><a class="utility-email" href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>' +
           '<div class="lang-switcher" role="group" aria-label="Language switcher">' +
             '<button class="lang-btn active" data-lang-btn="en" type="button">EN</button>' +
@@ -117,9 +123,11 @@
           '<a href="/category/?label=News" data-i18n="nav_news">News</a>' +
           '<a href="/category/?label=Finance" data-i18n="nav_fin">Business &amp; Finance</a>' +
           '<a href="/category/?label=Tech" data-i18n="nav_tech">Tech</a>' +
-          '<a href="/category/?label=Jobs" data-i18n="nav_jobs">Jobs</a>' +
-          '<a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch">Govt Schemes</a>' +
+          '<a href="/jobs/" data-i18n="nav_jobs">Jobs</a>' +
+          '<a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch">Schemes</a>' +
           '<a href="/calculators/" class="nav-calc" data-i18n="nav_calc">Calculators</a>' +
+          '<a href="/category/?label=Sports" data-i18n="nav_sports">Sports</a>' +
+          '<a href="/category/?label=Entertainment" data-i18n="nav_ent">Entertainment</a>' +
         '</nav>' +
         '<form action="/category/" class="nav-search" method="get" role="search">' +
           '<input data-i18n-placeholder="search_ph" name="q" placeholder="Search news, jobs..." type="search"/>' +
@@ -139,13 +147,15 @@
           '<nav class="drawer-nav">' +
             '<a href="/" data-i18n="nav_home">Home</a><a href="/category/?label=India" data-i18n="nav_india">India</a><a href="/category/?label=News" data-i18n="nav_news">News</a>' +
             '<a href="/category/?label=Finance" data-i18n="nav_fin">Business &amp; Finance</a><a href="/category/?label=Tech" data-i18n="nav_tech">Tech</a>' +
-            '<a href="/category/?label=Jobs" data-i18n="nav_jobs">Jobs</a><a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch">Govt Schemes</a><a href="/calculators/" data-i18n="nav_calc">Calculators</a>' +
+            '<a href="/jobs/" data-i18n="nav_jobs">Jobs</a><a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch">Schemes</a><a href="/calculators/" data-i18n="nav_calc">Calculators</a>' +
+            '<a href="/category/?label=Sports" data-i18n="nav_sports">Sports</a><a href="/category/?label=Entertainment" data-i18n="nav_ent">Entertainment</a>' +
           '</nav>' +
           '<div class="drawer-label" data-i18n="lang_title">Language</div>' +
           '<div class="drawer-lang-row"><button class="lang-btn active" data-lang-btn="en" type="button">English</button><button class="lang-btn" data-lang-btn="hi" type="button">हिंदी</button></div>' +
           '<div class="drawer-label" data-i18n="footer_info">Trust &amp; Legal</div>' +
           '<nav class="drawer-nav">' +
             '<a href="/about/" data-i18n="about_us">About Us</a><a href="/contact/" data-i18n="contact_us">Contact Us</a><a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a>' +
+            '<a href="/corrections-policy/" data-i18n="corrections_pol">Corrections Policy</a><a href="/advertise/" data-i18n="advertise_us">Advertise With Us</a>' +
             '<a href="/privacy-policy/" data-i18n="privacy">Privacy Policy</a><a href="/disclaimer/" data-i18n="disclaimer">Disclaimer</a><a href="/terms/" data-i18n="terms">Terms &amp; Conditions</a>' +
           '</nav>' +
         '</div>' +
@@ -157,7 +167,7 @@
       '<section class="quick-desk-wrap"><div class="container"><div class="quick-desk-card">' +
         '<div class="col-head"><h2 data-i18n="qd_title">Quick Desk — Everyday India Utilities</h2></div>' +
         '<div class="quick-desk-grid">' +
-          '<a href="/category/?label=Finance" data-i18n="qd_gold">Gold &amp; Fuel Guides</a>' +
+          '<a href="/category/?label=Finance" data-i18n="qd_gold">Finance &amp; Tax Guides</a>' +
           '<a href="/income-tax-calculator/" data-i18n="qd_tax">Income Tax FY 26-27</a>' +
           '<a href="/ppf-calculator/" data-i18n="qd_ppf">PPF Calculator (7.1%)</a>' +
           '<a href="/ssy-calculator/" data-i18n="qd_ssy">SSY Calculator (8.2%)</a>' +
@@ -167,19 +177,27 @@
           '<a href="/hra-calculator/" data-i18n="qd_hra">HRA Calculator</a>' +
           '<a href="/gratuity-calculator/" data-i18n="qd_grat">Gratuity Calculator</a>' +
           '<a href="/home-loan-emi-calculator/" data-i18n="qd_emi">Home Loan EMI</a>' +
-          '<a href="/article/how-to-verify-govt-job-notifications-safely/" data-i18n="qd_jobs">Govt Job Verification Guide</a>' +
+          '<a href="/jobs/" data-i18n="qd_jobs">Official Job Portals Hub</a>' +
           '<a href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/" data-i18n="qd_pmk">PM-KISAN Guide</a>' +
         '</div>' +
       '</div></div></section>' +
       '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
         '<div><div class="footer-logo-row">' + logoSvg(36, '#1E293B') + '<span class="footer-logo-text">Indi<span>Desk</span>.in</span></div>' +
-          '<p class="footer-desc" data-i18n="footer_desc">Fast. Verified. Fearless News. Independent Indian portal for news, business &amp; finance, tech, job vacancies, government schemes, and 109 free financial calculators.</p>' +
+          '<p class="footer-desc" data-i18n="footer_desc">Fast. Verified. Fearless News. Independent Indian portal for news, business &amp; finance, tech, verified job portals, government schemes, and 109 free financial calculators.</p>' +
           '<a class="footer-email" href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>' +
+          '<div class="footer-social-row">' +
+            '<a class="footer-pill" href="/feed.xml">RSS Feed</a>' +
+            '<a class="footer-pill" href="/sitemap.xml">Sitemap</a>' +
+            '<a class="footer-pill" href="/jobs/">Jobs Hub</a>' +
+            '<a class="footer-pill" href="/calculators/">109 Calculators</a>' +
+          '</div>' +
         '</div>' +
         '<div class="footer-col"><h4 data-i18n="footer_sections">Sections</h4><ul class="footer-links">' +
           '<li><a href="/category/?label=India" data-i18n="nav_india">India</a></li><li><a href="/category/?label=News" data-i18n="nav_news">News</a></li>' +
-          '<li><a href="/category/?label=Finance" data-i18n="nav_fin">Business &amp; Finance</a></li><li><a href="/category/?label=Tech" data-i18n="nav_tech">Tech</a></li>' +
-          '<li><a href="/category/?label=Jobs" data-i18n="nav_jobs">Jobs</a></li><li><a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch">Govt Schemes</a></li>' +
+          '<li><a href="/category/?label=Politics">Politics &amp; Elections</a></li><li><a href="/category/?label=Finance" data-i18n="nav_fin">Business &amp; Finance</a></li>' +
+          '<li><a href="/category/?label=Tech" data-i18n="nav_tech">Tech</a></li><li><a href="/jobs/" data-i18n="nav_jobs">Jobs</a></li>' +
+          '<li><a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch">Schemes</a></li><li><a href="/category/?label=Sports" data-i18n="nav_sports">Sports</a></li>' +
+          '<li><a href="/category/?label=Entertainment" data-i18n="nav_ent">Entertainment</a></li>' +
         '</ul></div>' +
         '<div class="footer-col"><h4 data-i18n="nav_calc">Calculators</h4><ul class="footer-links">' +
           '<li><a href="/emi-calculator/" data-i18n="calc_emi">EMI Loan Calculator</a></li><li><a href="/sip-calculator/" data-i18n="calc_sip">SIP Return Calculator</a></li>' +
@@ -188,7 +206,8 @@
         '</ul></div>' +
         '<div class="footer-col"><h4 data-i18n="footer_info">Trust &amp; Legal</h4><ul class="footer-links">' +
           '<li><a href="/about/" data-i18n="about_us">About Us</a></li><li><a href="/contact/" data-i18n="contact_us">Contact Us</a></li>' +
-          '<li><a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a></li><li><a href="/privacy-policy/" data-i18n="privacy">Privacy Policy</a></li>' +
+          '<li><a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a></li><li><a href="/corrections-policy/" data-i18n="corrections_pol">Corrections Policy</a></li>' +
+          '<li><a href="/advertise/" data-i18n="advertise_us">Advertise With Us</a></li><li><a href="/privacy-policy/" data-i18n="privacy">Privacy Policy</a></li>' +
           '<li><a href="/disclaimer/" data-i18n="disclaimer">Disclaimer</a></li><li><a href="/terms/" data-i18n="terms">Terms &amp; Conditions</a></li>' +
         '</ul></div>' +
       '</div><div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' IndiDesk.in. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="verify_short">Not a government website · Always verify deadlines on official .gov.in portals.</span></div></div></footer>';
@@ -210,11 +229,20 @@
 
   function formatLiveDate(lang) {
     var el = document.getElementById('id-live-date');
-    if (!el) return;
-    try {
-      el.textContent = new Date().toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-    } catch (e) { el.textContent = 'India Edition'; }
+    var tEl = document.getElementById('id-live-time');
+    var now = new Date();
+    if (el) {
+      try {
+        el.textContent = now.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+      } catch (e) { el.textContent = 'India Edition'; }
+    }
+    if (tEl) {
+      try {
+        tEl.textContent = '· ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }) + ' IST';
+      } catch (e) { tEl.textContent = ''; }
+    }
   }
+  setInterval(function () { formatLiveDate(curLang); }, 60000);
 
   var postsCache = null;
   var curLang = 'en';
@@ -257,7 +285,9 @@
     { name: 'HRA Calculator', nameHi: 'HRA कैलकुलेटर', url: '/hra-calculator/', kw: 'hra house rent allowance exemption salary' },
     { name: 'Gratuity Calculator', nameHi: 'ग्रेच्युटी कैलकुलेटर', url: '/gratuity-calculator/', kw: 'gratuity salary retirement job' },
     { name: 'In-Hand Salary Calculator', nameHi: 'इन-हैंड सैलरी कैलकुलेटर', url: '/in-hand-salary-calculator/', kw: 'salary ctc in hand take home pay pf' },
-    { name: 'Age Calculator', nameHi: 'आयु कैलकुलेटर', url: '/age-calculator/', kw: 'age dob exam eligibility ssc upsc railway' }
+    { name: 'Age Calculator', nameHi: 'आयु कैलकुलेटर', url: '/age-calculator/', kw: 'age dob exam eligibility ssc upsc railway' },
+    { name: 'Inflation Calculator', nameHi: 'महंगाई (Inflation) कैलकुलेटर', url: '/calculators/#inflation', kw: 'inflation future cost price value' },
+    { name: 'Percentage Calculator', nameHi: 'प्रतिशत (Percentage) कैलकुलेटर', url: '/calculators/#percentage', kw: 'percentage percent marks discount' }
   ];
 
   function artUrl(slug) {
@@ -274,7 +304,7 @@
         }).join('') + '</div>' +
         '<h3 class="post-card-title"><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></h3>' +
         '<p class="post-card-snippet">' + p.excerpt[curLang] + '</p>' +
-        '<div class="post-card-footer"><time>' + formatDate(p.date, curLang) + '</time><a class="read-more" href="' + artUrl(p.slug) + '">' + dict[curLang].read_more + '</a></div>' +
+        '<div class="post-card-footer"><time>' + formatDate(p.date, curLang) + ' · ' + p.readTime + '</time><a class="read-more" href="' + artUrl(p.slug) + '">' + dict[curLang].read_more + '</a></div>' +
       '</div></article>';
   }
 
@@ -306,32 +336,63 @@
       var first = posts[0];
       leadBox.innerHTML =
         '<a class="lead-card" href="' + artUrl(first.slug) + '">' +
-          '<span class="lead-badge">' + first.category + '</span>' +
-          '<h2 class="lead-title">' + first.title[curLang] + '</h2>' +
-          '<p class="lead-excerpt">' + first.excerpt[curLang] + '</p>' +
-          '<span class="lead-meta">' + formatDate(first.date, curLang) + ' · ' + first.readTime + '</span>' +
-        '</a>';
+          '<div class="lead-top-row"><span class="lead-badge">' + first.category + '</span>' +
+          '<span class="lead-kicker">' + (curLang === 'hi' ? 'प्रमुख ख़बर' : 'Featured Lead Story') + '</span></div>' +
+          '<div class="lead-bottom">' +
+            '<h2 class="lead-title">' + first.title[curLang] + '</h2>' +
+            '<p class="lead-excerpt">' + first.excerpt[curLang] + '</p>' +
+            '<div class="lead-meta-row"><span>' + formatDate(first.date, curLang) + ' · ' + first.readTime + '</span>' +
+            '<span class="lead-cta">' + (curLang === 'hi' ? 'पूरी ख़बर पढ़ें →' : 'Read Story →') + '</span></div>' +
+          '</div></a>';
     }
 
     var hlList = document.getElementById('id-top-headlines');
     if (hlList) {
-      hlList.innerHTML = posts.slice(1, 7).map(function (p) {
-        return '<li><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></li>';
-      }).join('');
+      if (hlList.classList.contains('numbered-headlines')) {
+        hlList.innerHTML = posts.slice(1, 7).map(function (p, idx) {
+          var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+          return '<li><span class="hl-num">' + num + '</span>' +
+            '<div class="hl-content">' +
+              '<div class="hl-meta"><span class="hl-cat ' + catClass(p.category) + '">' + p.category + '</span>' +
+              '<span>' + formatDate(p.date, curLang) + '</span><span>· ' + p.readTime + '</span></div>' +
+              '<a class="hl-title" href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a>' +
+            '</div></li>';
+        }).join('');
+      } else {
+        hlList.innerHTML = posts.slice(1, 7).map(function (p) {
+          return '<li><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></li>';
+        }).join('');
+      }
     }
 
-    function fillBand(id, label) {
-      var ul = document.getElementById(id);
-      if (!ul) return;
-      var list = posts.filter(function (p) { return p.labels.indexOf(label) >= 0; }).slice(0, 4);
-      ul.innerHTML = list.map(function (p) {
+    function fillEdCard(id, label, colorCls, emptyMsg) {
+      var box = document.getElementById(id);
+      if (!box) return;
+      var items = posts.filter(function (p) { return p.labels.indexOf(label) >= 0 || p.category === label; });
+      if (!items.length) {
+        box.innerHTML = '<p class="ed-mini-empty">' + emptyMsg + '</p>';
+        return;
+      }
+      var feat = items[0];
+      var ulCls = colorCls === 'blue' ? 'headline-list blue' : (colorCls === 'amber' ? 'headline-list amber' : (colorCls === 'teal' ? 'headline-list teal' : 'headline-list'));
+      var rest = items.slice(1, 4).map(function (p) {
         return '<li><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></li>';
       }).join('');
+      box.innerHTML =
+        '<a class="ed-feat-link" href="' + artUrl(feat.slug) + '">' +
+          '<h4 class="ed-feat-title">' + feat.title[curLang] + '</h4>' +
+          '<p class="ed-feat-excerpt">' + feat.excerpt[curLang] + '</p>' +
+          '<span class="ed-feat-meta">' + formatDate(feat.date, curLang) + ' · ' + feat.readTime + '</span>' +
+        '</a>' + (rest ? '<ul class="' + ulCls + '">' + rest + '</ul>' : '');
     }
-    fillBand('band-list-news', 'News');
-    fillBand('band-list-finance', 'Finance');
-    fillBand('band-list-jobs', 'Jobs');
-    fillBand('band-list-schemes', 'Govt Schemes');
+    fillEdCard('ed-cat-india', 'India', 'crimson', 'Latest verified India reports will appear here as published.');
+    fillEdCard('ed-cat-politics', 'Politics', 'politics', 'Verified election schedules, candidate lists, and political explainers appear here.');
+    fillEdCard('ed-cat-finance', 'Finance', 'blue', 'RBI circulars, tax rules, SIP math, and personal finance guides appear here.');
+    fillEdCard('ed-cat-tech', 'Tech', 'indigo', 'Digital safety, public tech platforms, and UPI explainers appear here.');
+    fillEdCard('ed-cat-schemes', 'Govt Schemes', 'teal', 'Verified Central & State welfare scheme explainers appear here.');
+    fillEdCard('ed-cat-jobs', 'Jobs', 'amber', 'Visit the Jobs & Official Portals Hub for verified .gov.in recruitment links.');
+    fillEdCard('ed-cat-sports', 'Sports', 'slate', curLang === 'hi' ? 'IndiDesk खेल डेस्क जल्द शुरू हो रहा है — सत्यापित क्रिकेट और भारतीय खेल अपडेट यहीं प्रकाशित होंगे।' : 'IndiDesk Sports desk is launching soon. Verified cricket, Indian athletics & tournament briefs will publish here—no unverified scores or rumors.');
+    fillEdCard('ed-cat-entertainment', 'Entertainment', 'slate', curLang === 'hi' ? 'IndiDesk मनोरंजन डेस्क जल्द शुरू हो रहा है — सिनेमा, OTT और संस्कृति अपडेट यहीं प्रकाशित होंगे।' : 'IndiDesk Entertainment desk is launching soon. Verified Indian cinema, OTT & cultural updates will publish here.');
 
     var latestGrid = document.getElementById('id-latest-grid');
     if (latestGrid) latestGrid.innerHTML = posts.slice(0, 6).map(makeCard).join('');
@@ -366,9 +427,10 @@
           '</div></article>';
       }).join('');
       var combined = calcCardsHtml + filtered.map(makeCard).join('');
-      catGrid.innerHTML = combined
-        ? combined
+      var emptyHtml = (lbl === 'Sports' || lbl === 'Entertainment')
+        ? '<div class="empty-state" style="grid-column:1/-1;"><h2>' + lbl + ' desk launching soon</h2><p>We only publish verified reporting — no unverified rumors or filler posts. Meanwhile, explore our latest verified India news, finance guides, job portals, and 109 free calculators.</p><div class="empty-actions"><a class="btn-primary" href="/">Back to Home</a><a class="btn-secondary" href="/jobs/">Jobs Portals Hub</a><a class="btn-secondary" href="/calculators/">109 Calculators</a></div></div>'
         : '<div class="empty-state" style="grid-column:1/-1;"><h2>No articles found</h2><p>Try another keyword or explore our 109 financial calculators.</p><div class="empty-actions"><a class="btn-primary" href="/calculators/">Open Calculators</a><a class="btn-secondary" href="/">Back Home</a></div></div>';
+      catGrid.innerHTML = combined || emptyHtml;
     }
 
     /* Static / Dynamic Article Reader Page */
@@ -385,9 +447,22 @@
         return '<a class="label-tag ' + catClass(l) + '" href="/category/?label=' + encodeURIComponent(l) + '">' + l + '</a>';
       }).join('');
       document.getElementById('id-art-title').textContent = post.title[curLang];
+      var sfEl = document.getElementById('id-art-standfirst');
+      if (sfEl) sfEl.textContent = post.excerpt[curLang];
       document.getElementById('id-art-date').textContent = formatDate(post.date, curLang);
       document.getElementById('id-art-read').textContent = post.readTime;
-      document.getElementById('id-art-body').innerHTML = post.body[curLang];
+      var bodyEl = document.getElementById('id-art-body');
+      var tocBox = artRoot.querySelector('.toc-box');
+      if (!artRoot.dataset.origEn && bodyEl) {
+        artRoot.dataset.origEn = bodyEl.innerHTML;
+      }
+      if (curLang === 'en' && artRoot.dataset.origEn && artRoot.getAttribute('data-article-slug')) {
+        bodyEl.innerHTML = artRoot.dataset.origEn;
+        if (tocBox) tocBox.style.display = '';
+      } else {
+        bodyEl.innerHTML = post.body[curLang];
+        if (tocBox) tocBox.style.display = 'none';
+      }
 
       var sUrl = encodeURIComponent(window.location.href);
       var sTitle = encodeURIComponent(post.title[curLang]);

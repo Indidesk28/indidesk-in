@@ -365,3 +365,159 @@ button { font-family: inherit; cursor: pointer; }
 @media (max-width: 480px) {
   .seo-rel-grid { grid-template-columns: 1fr; }
 }
+
+/* ================================
+   v3 News Portal Redesign Additions
+   ================================ */
+.utility-time { color: #94A3B8; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.primary-nav a { padding: 13px 10px; font-size: 12.2px; letter-spacing: 0.03em; }
+.nav-search { width: 190px; }
+
+/* Trending Topics Horizontal Scroll Strip */
+.trending-bar { background: #FFFFFF; border-bottom: 1px solid var(--border); }
+.trending-inner { display: flex; align-items: center; gap: 10px; padding: 9px 0; overflow: hidden; }
+.trending-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--news); white-space: nowrap; flex-shrink: 0; }
+.trending-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--news); display: inline-block; }
+.trending-track { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; flex: 1; min-width: 0; }
+.trending-track::-webkit-scrollbar { display: none; }
+.trend-chip { flex-shrink: 0; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-band); font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
+.trend-chip:hover { border-color: var(--news); color: var(--news); background: #FEF2F2; }
+
+/* Upgraded Broadsheet Hero (2-column Lead + Numbered Headlines) */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.lead-card {
+  min-height: 330px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(200,30,30,0.28) 0%, transparent 42%),
+    linear-gradient(140deg, #0F172A 0%, #172554 58%, #0F172A 100%);
+  justify-content: space-between;
+}
+.lead-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lead-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #93C5FD; }
+.lead-bottom { display: flex; flex-direction: column; }
+.lead-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: #CBD5E1; font-weight: 600; }
+.lead-cta { margin-left: auto; color: #FFFFFF; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.numbered-headlines { list-style: none; margin: 0; padding: 0; }
+.numbered-headlines li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.numbered-headlines li:last-child { border-bottom: 0; }
+.hl-num { font-family: var(--font-serif); font-size: 17px; font-weight: 900; color: #CBD5E1; line-height: 1.2; min-width: 24px; flex-shrink: 0; }
+.hl-content { flex: 1; min-width: 0; }
+.hl-meta { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+.hl-cat { font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--news); }
+.hl-cat.c-fin { color: var(--finance); }
+.hl-cat.c-tech { color: var(--tech); }
+.hl-cat.c-job { color: var(--jobs); }
+.hl-cat.c-sch { color: var(--schemes); }
+.hl-title { display: block; font-size: 14.2px; font-weight: 700; line-height: 1.38; color: var(--ink); }
+.hl-title:hover { color: var(--news); }
+
+/* Homepage Section Bands */
+.portal-section { padding: 20px 0; }
+.portal-section.alt { background: var(--bg-band); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section-sub { margin: 2px 0 14px; font-size: 13px; color: var(--ink-muted); }
+
+/* 10-Tile Popular Calculators Hub */
+.calc-hub-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.calc-hub-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 13px 14px; background: #FFFFFF; border: 1px solid var(--border); border-top: 3px solid var(--schemes); border-radius: 6px; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
+.calc-hub-tile:hover { transform: translateY(-2px); border-color: var(--schemes); box-shadow: 0 6px 16px rgba(15,118,110,0.09); }
+.calc-hub-name { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.calc-hub-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+.calc-hub-arrow { font-size: 11.5px; font-weight: 800; color: var(--schemes); margin-top: 4px; }
+
+/* Prominent Jobs & Government Schemes Desk */
+.desk-showcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 12px; }
+.desk-panel { background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.desk-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; color: #FFFFFF; }
+.desk-panel-head.jobs { background: linear-gradient(90deg, #B45309 0%, #D97706 100%); }
+.desk-panel-head.schemes { background: linear-gradient(90deg, #0F766E 0%, #0D9488 100%); }
+.desk-panel-head h3 { margin: 0; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.desk-panel-head a { font-size: 11.5px; font-weight: 700; color: #FFFFFF; opacity: 0.92; text-transform: uppercase; }
+.desk-panel-head a:hover { opacity: 1; text-decoration: underline; }
+.desk-panel-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.desk-chip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.desk-chip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg-band); font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.desk-chip.jobs:hover { border-color: var(--jobs); color: var(--jobs); background: #FFFBEB; }
+.desk-chip.schemes:hover { border-color: var(--schemes); color: var(--schemes); background: #F0FDFA; }
+.desk-note { margin: 0; font-size: 12px; color: var(--ink-muted); border-top: 1px solid var(--border); padding-top: 9px; }
+
+/* 8-Category Editorial Grid */
+.ed-cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 12px; }
+.ed-cat-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.ed-cat-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; color: #FFFFFF; }
+.ed-cat-head h3 { margin: 0; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.ed-cat-head a { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.92); text-transform: uppercase; }
+.ed-cat-head a:hover { text-decoration: underline; }
+.ed-cat-head.crimson { background: var(--news); }
+.ed-cat-head.politics { background: #991B1B; }
+.ed-cat-head.blue { background: var(--finance); }
+.ed-cat-head.indigo { background: var(--tech); }
+.ed-cat-head.teal { background: var(--schemes); }
+.ed-cat-head.amber { background: var(--jobs); }
+.ed-cat-head.slate { background: #334155; }
+.ed-cat-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.ed-feat-link { display: block; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.ed-feat-title { margin: 0 0 5px; font-family: var(--font-serif); font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--ink); }
+.ed-feat-link:hover .ed-feat-title { color: var(--news); }
+.ed-feat-excerpt { margin: 0 0 5px; font-size: 13px; color: var(--ink-2); line-height: 1.48; }
+.ed-feat-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+.ed-mini-empty { font-size: 13px; color: var(--ink-muted); line-height: 1.55; margin: 0; }
+
+/* Article Page Enhancements */
+.article-standfirst { margin: 0 0 12px; font-size: 16.5px; line-height: 1.55; color: var(--ink-2); font-weight: 500; }
+.toc-box { margin: 0 0 22px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg-band); overflow: hidden; }
+.toc-box summary { padding: 10px 14px; font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.toc-box summary::-webkit-details-marker { display: none; }
+.toc-box ol { margin: 0; padding: 0 18px 12px 34px; font-size: 14px; }
+.toc-box li { margin-bottom: 5px; }
+.toc-box a { color: var(--finance); font-weight: 600; }
+.toc-box a:hover { text-decoration: underline; }
+.article-body figure { margin: 16px 0; }
+.article-body figcaption { font-size: 12px; color: var(--ink-muted); text-align: center; margin-top: 6px; }
+.article-body code { background: #F1F5F9; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; color: #0F172A; }
+
+.prev-next-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.pn-link { display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-band); transition: border-color 0.15s ease; }
+.pn-link:hover { border-color: var(--news); background: #FFFFFF; }
+.pn-link.next { text-align: right; }
+.pn-lbl { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 4px; }
+.pn-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+
+/* Reserved AdSense slot hook (hidden when empty) */
+.ad-slot-reserve { display: none; }
+
+/* Jobs Portal Hub */
+.jobs-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 18px; }
+.jobs-tab { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: #FFFFFF; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.jobs-tab:hover, .jobs-tab.active { background: var(--jobs); border-color: var(--jobs); color: #FFFFFF; }
+.portal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 24px; }
+.portal-card { border: 1px solid var(--border); border-left: 4px solid var(--jobs); border-radius: 6px; padding: 14px 16px; background: #FFFFFF; }
+.portal-card h3 { margin: 0 0 4px; font-size: 15px; color: var(--ink); }
+.portal-card p { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); line-height: 1.48; }
+.portal-link { font-size: 12.5px; font-weight: 700; color: var(--finance); text-decoration: underline; text-underline-offset: 2px; }
+.portal-card.odisha { border-left-color: var(--schemes); }
+
+/* Footer Meta Row */
+.footer-social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.footer-pill { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; font-size: 11.5px; font-weight: 600; color: #E2E8F0; }
+.footer-pill:hover { border-color: #FFFFFF; color: #FFFFFF; background: rgba(255,255,255,0.08); }
+
+/* Responsive adjustments for v3 */
+@media (max-width: 1040px) {
+  .calc-hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .hero-grid, .desk-showcase, .ed-cat-grid, .portal-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .utility-time { display: none; }
+  .calc-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prev-next-grid { grid-template-columns: 1fr; }
+  .pn-link.next { text-align: left; }
+}
+@media (max-width: 460px) {
+  .desk-chip-grid { grid-template-columns: 1fr; }
+  .calc-hub-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .calc-hub-tile { padding: 11px 11px; }
+}
+
