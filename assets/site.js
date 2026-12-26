@@ -167,8 +167,8 @@
           '<a href="/hra-calculator/" data-i18n="qd_hra">HRA Calculator</a>' +
           '<a href="/gratuity-calculator/" data-i18n="qd_grat">Gratuity Calculator</a>' +
           '<a href="/home-loan-emi-calculator/" data-i18n="qd_emi">Home Loan EMI</a>' +
-          '<a href="/article/?slug=how-to-verify-govt-job-notifications-safely" data-i18n="qd_jobs">Govt Job Verification Guide</a>' +
-          '<a href="/article/?slug=pm-kisan-samman-nidhi-eligibility-status-guide" data-i18n="qd_pmk">PM-KISAN Guide</a>' +
+          '<a href="/article/how-to-verify-govt-job-notifications-safely/" data-i18n="qd_jobs">Govt Job Verification Guide</a>' +
+          '<a href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/" data-i18n="qd_pmk">PM-KISAN Guide</a>' +
         '</div>' +
       '</div></div></section>' +
       '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
@@ -242,6 +242,28 @@
     try { window.dispatchEvent(new CustomEvent('indidesk:langchange', { detail: { lang: curLang } })); } catch (e) {}
   }
 
+  var calcIndex = [
+    { name: 'PPF Calculator (7.1%)', nameHi: 'PPF कैलकुलेटर (7.1%)', url: '/ppf-calculator/', kw: 'ppf public provident fund 80c savings post office' },
+    { name: 'SIP Return Calculator', nameHi: 'SIP रिटर्न कैलकुलेटर', url: '/sip-calculator/', kw: 'sip mutual fund step up wealth crore return' },
+    { name: 'EMI Loan Calculator', nameHi: 'EMI लोन कैलकुलेटर', url: '/emi-calculator/', kw: 'emi loan car personal interest monthly' },
+    { name: 'Home Loan EMI Calculator', nameHi: 'होम लोन EMI कैलकुलेटर', url: '/home-loan-emi-calculator/', kw: 'home loan emi housing mortgage prepayment interest' },
+    { name: 'Income Tax FY 2026-27 Calculator', nameHi: 'इनकम टैक्स FY 2026-27 कैलकुलेटर', url: '/income-tax-calculator/', kw: 'income tax slab new old regime itr 12.75' },
+    { name: 'GST Calculator', nameHi: 'GST कैलकुलेटर', url: '/gst-calculator/', kw: 'gst tax cgst sgst invoice' },
+    { name: 'FD Calculator', nameHi: 'FD कैलकुलेटर', url: '/fd-calculator/', kw: 'fd fixed deposit bank interest' },
+    { name: 'RD Calculator', nameHi: 'RD कैलकुलेटर', url: '/rd-calculator/', kw: 'rd recurring deposit post office bank' },
+    { name: 'SSY Calculator (8.2%)', nameHi: 'सुकन्या समृद्धि (SSY) कैलकुलेटर', url: '/ssy-calculator/', kw: 'ssy sukanya samriddhi girl child 8.2' },
+    { name: 'SCSS Calculator (8.2%)', nameHi: 'SCSS कैलकुलेटर (8.2%)', url: '/scss-calculator/', kw: 'scss senior citizen savings scheme 8.2 retirement' },
+    { name: 'NSC Calculator (7.7%)', nameHi: 'NSC कैलकुलेटर (7.7%)', url: '/nsc-calculator/', kw: 'nsc national savings certificate 7.7 post office' },
+    { name: 'HRA Calculator', nameHi: 'HRA कैलकुलेटर', url: '/hra-calculator/', kw: 'hra house rent allowance exemption salary' },
+    { name: 'Gratuity Calculator', nameHi: 'ग्रेच्युटी कैलकुलेटर', url: '/gratuity-calculator/', kw: 'gratuity salary retirement job' },
+    { name: 'In-Hand Salary Calculator', nameHi: 'इन-हैंड सैलरी कैलकुलेटर', url: '/in-hand-salary-calculator/', kw: 'salary ctc in hand take home pay pf' },
+    { name: 'Age Calculator', nameHi: 'आयु कैलकुलेटर', url: '/age-calculator/', kw: 'age dob exam eligibility ssc upsc railway' }
+  ];
+
+  function artUrl(slug) {
+    return '/article/' + encodeURIComponent(slug) + '/';
+  }
+
   function makeCard(p) {
     var cls = catClass(p.category);
     return '<article class="post-card">' +
@@ -250,9 +272,9 @@
         '<div class="post-labels">' + p.labels.map(function (l) {
           return '<a class="label-tag ' + catClass(l) + '" href="/category/?label=' + encodeURIComponent(l) + '">' + l + '</a>';
         }).join('') + '</div>' +
-        '<h3 class="post-card-title"><a href="/article/?slug=' + encodeURIComponent(p.slug) + '">' + p.title[curLang] + '</a></h3>' +
+        '<h3 class="post-card-title"><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></h3>' +
         '<p class="post-card-snippet">' + p.excerpt[curLang] + '</p>' +
-        '<div class="post-card-footer"><time>' + formatDate(p.date, curLang) + '</time><a class="read-more" href="/article/?slug=' + encodeURIComponent(p.slug) + '">' + dict[curLang].read_more + '</a></div>' +
+        '<div class="post-card-footer"><time>' + formatDate(p.date, curLang) + '</time><a class="read-more" href="' + artUrl(p.slug) + '">' + dict[curLang].read_more + '</a></div>' +
       '</div></article>';
   }
 
@@ -264,7 +286,7 @@
     function show(n) {
       idx = (n + posts.length) % posts.length;
       linkEl.textContent = posts[idx].title[curLang];
-      linkEl.href = '/article/?slug=' + encodeURIComponent(posts[idx].slug);
+      linkEl.href = artUrl(posts[idx].slug);
     }
     show(0);
     bar.classList.add('active');
@@ -283,7 +305,7 @@
     if (leadBox && posts.length) {
       var first = posts[0];
       leadBox.innerHTML =
-        '<a class="lead-card" href="/article/?slug=' + encodeURIComponent(first.slug) + '">' +
+        '<a class="lead-card" href="' + artUrl(first.slug) + '">' +
           '<span class="lead-badge">' + first.category + '</span>' +
           '<h2 class="lead-title">' + first.title[curLang] + '</h2>' +
           '<p class="lead-excerpt">' + first.excerpt[curLang] + '</p>' +
@@ -294,7 +316,7 @@
     var hlList = document.getElementById('id-top-headlines');
     if (hlList) {
       hlList.innerHTML = posts.slice(1, 7).map(function (p) {
-        return '<li><a href="/article/?slug=' + encodeURIComponent(p.slug) + '">' + p.title[curLang] + '</a></li>';
+        return '<li><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></li>';
       }).join('');
     }
 
@@ -303,7 +325,7 @@
       if (!ul) return;
       var list = posts.filter(function (p) { return p.labels.indexOf(label) >= 0; }).slice(0, 4);
       ul.innerHTML = list.map(function (p) {
-        return '<li><a href="/article/?slug=' + encodeURIComponent(p.slug) + '">' + p.title[curLang] + '</a></li>';
+        return '<li><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></li>';
       }).join('');
     }
     fillBand('band-list-news', 'News');
@@ -313,6 +335,9 @@
 
     var latestGrid = document.getElementById('id-latest-grid');
     if (latestGrid) latestGrid.innerHTML = posts.slice(0, 6).map(makeCard).join('');
+
+    var allArtGrid = document.getElementById('id-all-articles');
+    if (allArtGrid) allArtGrid.innerHTML = posts.map(makeCard).join('');
 
     /* Category / Search Page */
     var catGrid = document.getElementById('id-cat-results');
@@ -326,17 +351,31 @@
         var okQ = !q || (p.title.en + ' ' + p.title.hi + ' ' + p.excerpt.en + ' ' + p.excerpt.hi + ' ' + p.labels.join(' ')).toLowerCase().indexOf(q) >= 0;
         return okL && okQ;
       });
+      var calcMatches = q ? calcIndex.filter(function (c) {
+        return (c.name + ' ' + c.nameHi + ' ' + c.kw).toLowerCase().indexOf(q) >= 0;
+      }) : [];
       if (titleEl) titleEl.textContent = q ? ('Search: ' + params.get('q')) : (lbl || dict[curLang].latest_updates);
-      catGrid.innerHTML = filtered.length
-        ? filtered.map(makeCard).join('')
+      var calcCardsHtml = calcMatches.map(function (c) {
+        return '<article class="post-card">' +
+          '<div class="post-card-bar c-sch"></div>' +
+          '<div class="post-card-body">' +
+            '<div class="post-labels"><span class="label-tag c-sch">' + (curLang === 'hi' ? 'कैलकुलेटर' : 'Calculator') + '</span></div>' +
+            '<h3 class="post-card-title"><a href="' + c.url + '">' + (curLang === 'hi' ? c.nameHi : c.name) + '</a></h3>' +
+            '<p class="post-card-snippet">' + (curLang === 'hi' ? 'मुफ़्त ऑनलाइन भारतीय वित्तीय कैलकुलेटर — तुरंत सटीक गणना।' : 'Free browser-based Indian calculator with instant results.') + '</p>' +
+            '<div class="post-card-footer"><span>' + (curLang === 'hi' ? 'टूल' : 'Tool') + '</span><a class="read-more" href="' + c.url + '">' + (curLang === 'hi' ? 'खोलें →' : 'Open →') + '</a></div>' +
+          '</div></article>';
+      }).join('');
+      var combined = calcCardsHtml + filtered.map(makeCard).join('');
+      catGrid.innerHTML = combined
+        ? combined
         : '<div class="empty-state" style="grid-column:1/-1;"><h2>No articles found</h2><p>Try another keyword or explore our 109 financial calculators.</p><div class="empty-actions"><a class="btn-primary" href="/calculators/">Open Calculators</a><a class="btn-secondary" href="/">Back Home</a></div></div>';
     }
 
-    /* Article Reader Page */
+    /* Static / Dynamic Article Reader Page */
     var artRoot = document.getElementById('id-article-view');
     if (artRoot) {
       var ap = new URLSearchParams(window.location.search);
-      var slug = ap.get('slug') || '';
+      var slug = artRoot.getAttribute('data-article-slug') || ap.get('slug') || '';
       var post = posts.find(function (p) { return p.slug === slug; }) || posts[0];
       document.title = post.title[curLang] + ' – IndiDesk.in';
       document.getElementById('id-art-bc-cat').textContent = post.category;
@@ -362,7 +401,7 @@
       var relGrid = document.getElementById('id-related-grid');
       if (relGrid) {
         relGrid.innerHTML = posts.filter(function (x) { return x.slug !== post.slug; }).slice(0, 3).map(function (x) {
-          return '<a class="related-item" href="/article/?slug=' + encodeURIComponent(x.slug) + '">' + x.title[curLang] + '</a>';
+          return '<a class="related-item" href="' + artUrl(x.slug) + '">' + x.title[curLang] + '</a>';
         }).join('');
       }
     }
