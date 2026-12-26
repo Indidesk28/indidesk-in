@@ -726,25 +726,161 @@
     .then(function (data) { postsCache = data; renderPostsUI(data); })
     .catch(function () {});
 
-  /* Explicitly trigger OneSignal v16 slidedown in Custom Code mode */
+  /* Branded bilingual push alert prompt wired directly to OneSignal v16 */
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(function (OneSignal) {
     try {
-      if (typeof Notification === 'undefined' || Notification.permission !== 'default') return;
-      if (sessionStorage.getItem('indidesk_push_prompted')) return;
+      if (typeof Notification === 'undefined') return;
       if (OneSignal.Notifications && OneSignal.Notifications.isPushSupported && !OneSignal.Notifications.isPushSupported()) return;
-      if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn) return;
-      setTimeout(function () {
+
+      var COOLDOWN_MS = 24 * 60 * 60 * 1000;
+      var LATER_KEY = 'indidesk_push_later_at';
+      var promptText = {
+        en: {
+          title: 'Breaking News & Job Alerts',
+          msg: 'Get instant verified updates from IndiDesk.in for news, govt jobs, schemes & tax rules.',
+          allow: 'Allow Alerts',
+          later: 'Later',
+          close: 'Close',
+          loading: 'Enabling...',
+          ok: 'Subscribed! You will receive instant updates from IndiDesk.in.',
+          denied: 'Blocked in browser settings. Tap the icon in the address bar → Notifications → Allow.'
+        },
+        hi: {
+          title: 'ताज़ा ख़बरें और नौकरी अलर्ट',
+          msg: 'IndiDesk.in से समाचार, सरकारी नौकरी, योजनाओं और टैक्स नियमों के तुरंत सत्यापित अपडेट पाएँ।',
+          allow: 'अलर्ट चालू करें',
+          later: 'बाद में',
+          close: 'बंद करें',
+          loading: 'चालू हो रहा है...',
+          ok: 'अलर्ट चालू हो गए! अब आपको IndiDesk.in से तुरंत अपडेट मिलेंगे।',
+          denied: 'ब्राउज़र सेटिंग में नोटिफ़िकेशन ब्लॉक हैं। एड्रेस बार आइकन → Notifications → Allow करें।'
+        }
+      };
+
+      var box = null;
+      var statusState = 'idle';
+
+      function getLangText() {
+        return promptText[curLang === 'hi' ? 'hi' : 'en'];
+      }
+
+      function hidePrompt() {
+        if (!box) return;
+        box.classList.remove('show');
+        setTimeout(function () { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }, 260);
+      }
+
+      function syncPromptCopy() {
+        if (!box) return;
+        var pt = getLangText();
+        var tEl = box.querySelector('.id-push-title');
+        var mEl = box.querySelector('.id-push-msg');
+        var aEl = box.querySelector('.id-push-btn-allow');
+        var lEl = box.querySelector('.id-push-btn-later');
+        if (tEl) tEl.textContent = pt.title;
+        if (mEl) {
+          mEl.textContent = statusState === 'ok' ? pt.ok : (statusState === 'denied' ? pt.denied : pt.msg);
+        }
+        if (aEl) aEl.textContent = aEl.disabled ? pt.loading : pt.allow;
+        if (lEl) lEl.textContent = statusState === 'denied' ? pt.close : pt.later;
+      }
+
+      function showPrompt() {
+        if (box) return;
+        if (Notification.permission !== 'default') return;
+        if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn) return;
         try {
-          if (typeof Notification !== 'undefined' && Notification.permission !== 'default') return;
-          if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn) return;
-          if (document.getElementById('onesignal-slidedown-container')) return;
-          sessionStorage.setItem('indidesk_push_prompted', '1');
-          if (OneSignal.Slidedown && OneSignal.Slidedown.promptPush) {
-            OneSignal.Slidedown.promptPush();
-          }
+          var lastLater = parseInt(localStorage.getItem(LATER_KEY) || '0', 10);
+          if (lastLater && (Date.now() - lastLater) < COOLDOWN_MS) return;
         } catch (e) {}
-      }, 3500);
+
+        var pt = getLangText();
+        box = document.createElement('div');
+        box.className = 'id-push-prompt';
+        box.id = 'id-push-prompt';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-live', 'polite');
+        box.innerHTML =
+          '<div class="id-push-row">' +
+            '<span class="id-push-ico">' + logoSvg(36, '#101D35') + '</span>' +
+            '<div class="id-push-copy">' +
+              '<p class="id-push-title">' + pt.title + '</p>' +
+              '<p class="id-push-msg">' + pt.msg + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="id-push-actions">' +
+            '<button class="id-push-btn-later" type="button">' + pt.later + '</button>' +
+            '<button class="id-push-btn-allow" type="button">' + pt.allow + '</button>' +
+          '</div>';
+        document.body.appendChild(box);
+        requestAnimationFrame(function () { if (box) box.classList.add('show'); });
+
+        var laterBtn = box.querySelector('.id-push-btn-later');
+        var allowBtn = box.querySelector('.id-push-btn-allow');
+        var msgEl = box.querySelector('.id-push-msg');
+
+        laterBtn.addEventListener('click', function () {
+          try { localStorage.setItem(LATER_KEY, String(Date.now())); } catch (e) {}
+          hidePrompt();
+        });
+
+        allowBtn.addEventListener('click', async function () {
+          var cur = getLangText();
+          allowBtn.disabled = true;
+          allowBtn.textContent = cur.loading;
+          try {
+            if (OneSignal.Notifications && OneSignal.Notifications.requestPermission) {
+              await OneSignal.Notifications.requestPermission();
+            } else {
+              await Notification.requestPermission();
+            }
+            if (Notification.permission === 'granted') {
+              try {
+                if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) {
+                  await OneSignal.User.PushSubscription.optIn();
+                }
+              } catch (e) {}
+              statusState = 'ok';
+              msgEl.className = 'id-push-msg ok';
+              msgEl.textContent = getLangText().ok;
+              var act = box.querySelector('.id-push-actions');
+              if (act) act.style.display = 'none';
+              setTimeout(hidePrompt, 2200);
+            } else if (Notification.permission === 'denied') {
+              statusState = 'denied';
+              msgEl.className = 'id-push-msg err';
+              msgEl.textContent = getLangText().denied;
+              allowBtn.style.display = 'none';
+              laterBtn.textContent = getLangText().close;
+            } else {
+              allowBtn.disabled = false;
+              allowBtn.textContent = getLangText().allow;
+            }
+          } catch (err) {
+            allowBtn.disabled = false;
+            allowBtn.textContent = getLangText().allow;
+            if (Notification.permission === 'denied') {
+              statusState = 'denied';
+              msgEl.className = 'id-push-msg err';
+              msgEl.textContent = getLangText().denied;
+              allowBtn.style.display = 'none';
+              laterBtn.textContent = getLangText().close;
+            }
+          }
+        });
+      }
+
+      window.addEventListener('indidesk:langchange', syncPromptCopy);
+      if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener) {
+        OneSignal.User.PushSubscription.addEventListener('change', function (ev) {
+          if (ev && ev.current && ev.current.optedIn) hidePrompt();
+        });
+      }
+
+      if (Notification.permission === 'default') {
+        setTimeout(showPrompt, 2500);
+      }
     } catch (e) {}
   });
 })();

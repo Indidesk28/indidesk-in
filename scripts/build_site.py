@@ -24,7 +24,7 @@ ONESIGNAL_SNIPPET = '''  <script src="https://cdn.onesignal.com/sdks/web/v16/One
             prompts: [
               {
                 type: "push",
-                autoPrompt: true,
+                autoPrompt: false,
                 text: {
                   actionMessage: "Get instant breaking news, job alerts, govt schemes & tax updates from IndiDesk.in.",
                   acceptButton: "Allow",
