@@ -237,7 +237,7 @@ def build_article_pages(posts: list[dict]) -> None:
         thumb, thumb_alt = get_thumb(p)
         og_img = abs_url(thumb)
         word_count = len(strip_tags(raw_body_en).split())
-        schema_type = "NewsArticle" if category in ("News", "India") else "Article"
+        schema_type = "NewsArticle" if category in ("News", "India", "Politics") else "Article"
 
         article_ld = {
             "@context": "https://schema.org",
@@ -737,7 +737,7 @@ def build_sitemap(posts: list[dict]) -> None:
 def build_news_sitemap(posts: list[dict]) -> None:
     """Google News sitemap listing eligible recent news articles (last 48 hours)."""
     recent_cutoff = (datetime.date.fromisoformat(max(p["date"] for p in posts)) - datetime.timedelta(days=2)).isoformat()
-    news_posts = [p for p in posts if p["date"] >= recent_cutoff and p["category"] in ("News", "India", "Finance")]
+    news_posts = [p for p in posts if p["date"] >= recent_cutoff and p["category"] in ("News", "India", "Politics", "Finance")]
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">',
