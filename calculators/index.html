@@ -19,6 +19,25 @@
       await OneSignal.init({
         appId: "134d5349-ad63-491a-be81-0c759d5b0007",
         safari_web_id: "web.onesignal.auto.19aac151-6a52-4f31-b603-0bf7908b06b4",
+        promptOptions: {
+          slidedown: {
+            prompts: [
+              {
+                type: "push",
+                autoPrompt: true,
+                text: {
+                  actionMessage: "Get instant breaking news, job alerts, govt schemes & tax updates from IndiDesk.in.",
+                  acceptButton: "Allow",
+                  cancelButton: "Later"
+                },
+                delay: {
+                  pageViews: 1,
+                  timeDelay: 3
+                }
+              }
+            ]
+          }
+        },
         notifyButton: {
           enable: true,
         },
