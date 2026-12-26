@@ -725,4 +725,27 @@
     .then(function (r) { return r.json(); })
     .then(function (data) { postsCache = data; renderPostsUI(data); })
     .catch(function () {});
+
+  /* Explicitly trigger OneSignal v16 slidedown in Custom Code mode */
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(function (OneSignal) {
+    try {
+      if (typeof Notification === 'undefined' || Notification.permission !== 'default') return;
+      if (sessionStorage.getItem('indidesk_push_prompted')) return;
+      if (OneSignal.Notifications && OneSignal.Notifications.isPushSupported && !OneSignal.Notifications.isPushSupported()) return;
+      if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn) return;
+      setTimeout(function () {
+        try {
+          if (typeof Notification !== 'undefined' && Notification.permission !== 'default') return;
+          if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn) return;
+          if (document.getElementById('onesignal-slidedown-container')) return;
+          sessionStorage.setItem('indidesk_push_prompted', '1');
+          if (OneSignal.Slidedown && OneSignal.Slidedown.promptPush) {
+            OneSignal.Slidedown.promptPush();
+          }
+        } catch (e) {}
+      }, 3500);
+    } catch (e) {}
+  });
 })();
+
