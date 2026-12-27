@@ -16,5 +16,23 @@
     "category": "Finance",
     "sourcesCount": 2,
     "notes": "Verified against official incometax.gov.in FAQs and tax filing rules."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T12:02:00+05:30",
+    "status": "published",
+    "slug": "mann-ki-baat-141st-episode-highlights-december-27-2026",
+    "category": "News",
+    "sourcesCount": 4,
+    "notes": "Verified against official PIB PRID=2355621, TOI, ANI News, and The Indian Express."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T12:02:00+05:30",
+    "status": "published",
+    "slug": "india-exports-2026-record-862-billion-fy26-eu-fta",
+    "category": "Finance",
+    "sourcesCount": 5,
+    "notes": "Verified against PIB PRID=2355607 & PRID=2353688, The Tribune, Council of the EU, and EY India."
   }
 ]
