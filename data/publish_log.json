@@ -78,5 +78,27 @@
     "category": "News",
     "sourcesCount": 5,
     "notes": "Verified against The Hindu (2 reports), The Guardian, New Indian Express, and India Today (Dec 27)."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T18:02:00+05:30",
+    "slot": "18:00",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "mohammed-shami-joins-rld-jayant-chaudhary-amroha-up-polls-2027",
+    "category": "Politics",
+    "sourcesCount": 5,
+    "notes": "Verified against The Hindu, Indian Express, Economic Times, TOI, and News On AIR (Dec 27)."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T18:02:00+05:30",
+    "slot": "18:00",
+    "postRole": "post2",
+    "status": "published",
+    "slug": "india-315-billion-it-industry-ai-disruption-visa-curbs-2027",
+    "category": "Tech",
+    "sourcesCount": 4,
+    "notes": "Verified against PTI/Economic Times, Rediff Money, Daily Excelsior, and Siasat (Dec 27)."
   }
 ]
