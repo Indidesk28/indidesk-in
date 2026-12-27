@@ -98,6 +98,9 @@ CALC_SLUGS = [
 TRUST_SLUGS = [
     ("jobs", "0.9"),
     ("about", "0.6"),
+    ("author", "0.6"),
+    ("editor", "0.6"),
+    ("ownership", "0.6"),
     ("contact", "0.6"),
     ("editorial-policy", "0.6"),
     ("fact-checking-policy", "0.6"),
@@ -178,6 +181,8 @@ def build_category_pages(posts: list[dict]) -> None:
         )
         if not matching:
             metadata += '\n  <meta name="robots" content="noindex,follow"/>'
+        else:
+            metadata += '\n  <meta name="robots" content="index,follow,max-image-preview:large"/>'
         cards = "".join(make_post_card(p) for p in matching)
         if not cards:
             cards = '<div class="empty-state" style="grid-column:1/-1;"><p>No articles published in this section yet.</p><a href="/">Back to Home</a></div>'
@@ -340,35 +345,77 @@ def build_article_pages(posts: list[dict]) -> None:
             if k and k not in kw_list:
                 kw_list.append(k)
 
+        pub_time = p.get("publishedAt") or f"{date_iso}T00:00:00+05:30"
+        mod_time = p.get("modifiedAt") or f"{updated_iso}T00:00:00+05:30"
         article_ld = {
             "@context": "https://schema.org",
             "@type": schema_type,
+            "@id": f"{canonical}#article",
             "headline": title_en,
             "description": meta_desc,
-            "image": [og_img],
-            "datePublished": f"{date_iso}T00:00:00+05:30",
-            "dateModified": f"{updated_iso}T00:00:00+05:30",
+            "image": [{
+                "@type": "ImageObject",
+                "url": og_img,
+                "width": 1200,
+                "height": 675,
+            }],
+            "datePublished": pub_time,
+            "dateModified": mod_time,
             "wordCount": word_count,
             "inLanguage": "en-IN",
+            "isAccessibleForFree": True,
             "articleSection": category,
             "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
             "author": {
                 "@type": "Organization",
-                "name": "IndiDesk Editorial Desk",
-                "url": f"{SITE_URL}/about/",
+                "@id": f"{SITE_URL}/author/#team",
+                "name": "Team IndiDesk",
+                "url": f"{SITE_URL}/author/",
+            },
+            "editor": {
+                "@type": "Person",
+                "@id": f"{SITE_URL}/editor/#person",
+                "name": "Mr. Nayak",
+                "jobTitle": "Founder and Editor-in-Chief",
+                "url": f"{SITE_URL}/editor/",
             },
             "publisher": {
                 "@type": "Organization",
-                "name": "IndiDesk.in",
+                "@id": f"{SITE_URL}/#organization",
+                "name": "IndiDesk",
                 "url": f"{SITE_URL}/",
                 "logo": {
                     "@type": "ImageObject",
                     "url": f"{SITE_URL}/assets/indidesk-og.jpg",
+                    "width": 1344,
+                    "height": 756,
                 },
             },
         }
         if kw_list:
             article_ld["keywords"] = ", ".join(kw_list)
+
+        thumb_credit = (p.get("thumbCredit") or "").strip()
+        thumb_license = (p.get("thumbLicense") or "").strip()
+        thumb_license_url = (p.get("thumbLicenseUrl") or "").strip()
+        thumb_source_url = (p.get("thumbSourceUrl") or "").strip()
+        credit_html = ""
+        if thumb_credit:
+            credit_parts = [html.escape(thumb_credit)]
+            if thumb_source_url:
+                credit_parts = [f'<a href="{html.escape(thumb_source_url)}" target="_blank" rel="noopener noreferrer">{html.escape(thumb_credit)}</a>']
+            if thumb_license:
+                if thumb_license_url:
+                    credit_parts.append(f' · <a href="{html.escape(thumb_license_url)}" target="_blank" rel="noopener noreferrer">{html.escape(thumb_license)}</a>')
+                else:
+                    credit_parts.append(f" · {html.escape(thumb_license)}")
+            credit_html = f'<figcaption class="thumb-credit">{"".join(credit_parts)}</figcaption>'
+
+        corr_note = (p.get("correctionNote") or "").strip()
+        corr_html = (
+            f'<div class="correction-note" role="note"><strong>Correction Note:</strong> {html.escape(corr_note)}</div>'
+            if corr_note else ""
+        )
 
         breadcrumb_ld = {
             "@context": "https://schema.org",
@@ -450,14 +497,15 @@ def build_article_pages(posts: list[dict]) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>{html.escape(seo_title)} – IndiDesk.in</title>
   <meta name="description" content="{html.escape(meta_desc)}"/>{meta_kw_tag}
+  <meta name="robots" content="index,follow,max-image-preview:large"/>
   <meta property="og:type" content="article"/>
   <meta property="og:site_name" content="IndiDesk.in"/>
   <meta property="og:title" content="{html.escape(seo_title)}"/>
   <meta property="og:description" content="{html.escape(meta_desc)}"/>
   <meta property="og:image" content="{html.escape(og_img)}"/>
   <meta property="og:url" content="{canonical}"/>
-  <meta property="article:published_time" content="{date_iso}T00:00:00+05:30"/>
-  <meta property="article:modified_time" content="{updated_iso}T00:00:00+05:30"/>
+  <meta property="article:published_time" content="{pub_time}"/>
+  <meta property="article:modified_time" content="{mod_time}"/>
   <meta property="article:section" content="{html.escape(category)}"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="{html.escape(seo_title)}"/>
@@ -494,7 +542,7 @@ def build_article_pages(posts: list[dict]) -> None:
           <h1 class="article-title" id="id-art-title">{html.escape(title_en)}</h1>
           <p class="article-standfirst" id="id-art-standfirst">{html.escape(excerpt_en)}</p>
           <div class="article-meta">
-            <span data-i18n="by_team">By IndiDesk Editorial</span>
+            <span><a href="/author/" data-i18n="by_team">By Team IndiDesk</a></span>
             <span>·</span>
             <span><span data-i18n="pub_lbl">Published:</span> <time id="id-art-date" datetime="{date_iso}">{fmt_date_en(date_iso)}</time></span>
             <span>·</span>
@@ -503,14 +551,21 @@ def build_article_pages(posts: list[dict]) -> None:
             <span id="id-art-read">{html.escape(read_time)}</span>
           </div>
           <figure class="article-hero-fig">
-            <img src="{html.escape(thumb)}" alt="{html.escape(thumb_alt)}" width="640" height="360" decoding="async" fetchpriority="high"/>
+            <img src="{html.escape(thumb)}" alt="{html.escape(thumb_alt)}" width="1200" height="675" decoding="async" fetchpriority="high"/>
+            {credit_html}
           </figure>
+          {corr_html}
           {toc_html}
           <div class="ad-slot-reserve" data-ad-slot="in-article" aria-hidden="true"></div>
           <div class="article-body" id="id-art-body">{body_en}</div>
           <div class="verify-box" data-i18n="verify_note">Always verify final job, exam, tax, and scheme details on official .gov.in portals before applying or making financial decisions.</div>
           <div class="author-card" id="id-author-card">
-            <strong data-i18n="author_desk_title">IndiDesk Editorial Desk</strong> — <span data-i18n="author_desk_text">Independent bilingual reporting &amp; citizen guides cross-checked against official circulars and primary sources. Review our</span> <a href="/fact-checking-policy/" data-i18n="fact_pol">Fact-Checking Policy</a>, <a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a>, <span data-i18n="author_flag_text">or flag a correction via</span> <a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>.
+            <a href="/author/"><strong data-i18n="author_desk_title">Team IndiDesk</strong></a> — <span data-i18n="author_desk_text">Independent, self-funded bilingual reporting &amp; citizen guides overseen by Founder and Editor-in-Chief Mr. Nayak (M.Com., 10 years in accounting). Review our</span> <a href="/fact-checking-policy/" data-i18n="fact_pol">Fact-Checking Policy</a>, <a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a>, <span data-i18n="author_flag_text">or flag a correction via</span> <a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>.
+            <div class="author-card-links">
+              <a href="/editor/" data-i18n="editor_profile">Editor-in-Chief</a>
+              <a href="/ownership/" data-i18n="ownership_disc">Ownership &amp; Funding</a>
+              <a href="/corrections-policy/" data-i18n="corrections_pol">Corrections Policy</a>
+            </div>
           </div>
           <div class="ad-slot-reserve" data-ad-slot="article-end" aria-hidden="true"></div>
           <div class="share-bar">
@@ -560,6 +615,7 @@ def build_legacy_article_index(posts: list[dict]) -> None:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/assets/styles.css"/>
+  <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "All Articles – IndiDesk.in", "url": f"{SITE_URL}/article/", "inLanguage": ["en-IN", "hi-IN"], "isPartOf": {"@id": f"{SITE_URL}/#website"}}, ensure_ascii=False)}</script>
   <script>
     (function () {{
       var valid = {slug_list};
@@ -677,8 +733,12 @@ def build_homepage(posts: list[dict]) -> None:
     website_ld = {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "IndiDesk.in",
+        "@id": f"{SITE_URL}/#website",
+        "name": "IndiDesk",
+        "alternateName": "IndiDesk.in",
         "url": f"{SITE_URL}/",
+        "inLanguage": ["en-IN", "hi-IN"],
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
         "potentialAction": {
             "@type": "SearchAction",
             "target": f"{SITE_URL}/category/?q={{search_term_string}}",
@@ -688,11 +748,39 @@ def build_homepage(posts: list[dict]) -> None:
     org_ld = {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "IndiDesk.in",
+        "@id": f"{SITE_URL}/#organization",
+        "name": "IndiDesk",
+        "alternateName": "IndiDesk.in",
         "url": f"{SITE_URL}/",
-        "logo": f"{SITE_URL}/assets/indidesk-og.jpg",
+        "logo": {
+            "@type": "ImageObject",
+            "url": f"{SITE_URL}/assets/indidesk-og.jpg",
+            "width": 1344,
+            "height": 756,
+        },
         "email": "indidesk28@gmail.com",
-        "description": "IndiDesk.in — Indian News, Finance & Information Portal in English and Hindi.",
+        "knowsLanguage": ["en", "hi"],
+        "areaServed": {"@type": "Country", "name": "India"},
+        "founder": {"@id": f"{SITE_URL}/editor/#person"},
+        "editor": {"@id": f"{SITE_URL}/editor/#person"},
+        "publishingPrinciples": f"{SITE_URL}/editorial-policy/",
+        "correctionsPolicy": f"{SITE_URL}/corrections-policy/",
+        "ownershipFundingInfo": f"{SITE_URL}/ownership/",
+        "description": "Independent, self-funded Indian news, finance & information platform in English and Hindi.",
+    }
+    editor_ld = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": f"{SITE_URL}/editor/#person",
+        "name": "Mr. Nayak",
+        "jobTitle": "Founder and Editor-in-Chief",
+        "url": f"{SITE_URL}/editor/",
+        "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "degree",
+            "name": "Master of Commerce (M.Com.)",
+        },
+        "worksFor": {"@id": f"{SITE_URL}/#organization"},
     }
 
     index_html = f'''<!DOCTYPE html>
@@ -702,6 +790,7 @@ def build_homepage(posts: list[dict]) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>IndiDesk.in – Indian News, Finance, Calculators, Jobs &amp; Govt Schemes</title>
   <meta name="description" content="IndiDesk.in is an Indian news, finance &amp; information portal featuring verified news, 109 free financial calculators, govt job portals, schemes, and education updates in English and Hindi."/>
+  <meta name="robots" content="index,follow,max-image-preview:large"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="IndiDesk.in"/>
   <meta property="og:title" content="IndiDesk.in – Fast. Verified. Fearless News."/>
@@ -723,6 +812,7 @@ def build_homepage(posts: list[dict]) -> None:
   <link rel="stylesheet" href="/assets/styles.css"/>
   <script type="application/ld+json">{json.dumps(website_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(org_ld, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(editor_ld, ensure_ascii=False)}</script>
 {ONESIGNAL_SNIPPET}
 </head>
 <body>
@@ -921,7 +1011,7 @@ def build_news_sitemap(posts: list[dict]) -> None:
             "        <news:name>IndiDesk.in</news:name>",
             "        <news:language>en</news:language>",
             "      </news:publication>",
-            f"      <news:publication_date>{p['date']}T00:00:00+05:30</news:publication_date>",
+            f"      <news:publication_date>{p.get('publishedAt') or (p['date'] + 'T00:00:00+05:30')}</news:publication_date>",
             f"      <news:title>{html.escape(p['title']['en'])}</news:title>",
             "    </news:news>",
             "  </url>",
@@ -943,7 +1033,7 @@ def build_feed(posts: list[dict]) -> None:
         "    <language>en-in</language>",
     ]
     for p in posts:
-        dt = datetime.datetime.fromisoformat(f"{p['date']}T00:00:00+00:00")
+        dt = datetime.datetime.fromisoformat(p.get("publishedAt") or f"{p['date']}T00:00:00+00:00")
         url = f"{SITE_URL}/article/{p['slug']}/"
         lines.extend([
             "    <item>",
@@ -962,6 +1052,10 @@ def build_feed(posts: list[dict]) -> None:
 def main() -> None:
     with open(POSTS_PATH, "r", encoding="utf-8") as f:
         posts = json.load(f)
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_trust_pages
+    build_trust_pages.build_all()
     build_article_pages(posts)
     build_legacy_article_index(posts)
     build_homepage(posts)
@@ -969,7 +1063,7 @@ def main() -> None:
     build_sitemap(posts)
     build_news_sitemap(posts)
     build_feed(posts)
-    print(f"Built {len(posts)} static articles (with 16:9 WebP hero & author card), v4 homepage, sitemap.xml, news-sitemap.xml, and feed.xml.")
+    print(f"Built {len(posts)} static articles (with 16:9 WebP hero, attribution & E-E-A-T graph), 11 bilingual trust pages, v4 homepage, category SEO pages, sitemap.xml, news-sitemap.xml, and feed.xml.")
 
 
 if __name__ == "__main__":

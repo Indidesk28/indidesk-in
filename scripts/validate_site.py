@@ -256,6 +256,11 @@ def run_validation() -> dict:
                     elif not thumb_rel.lower().endswith(".webp"):
                         warnings.append(f"Thumbnail extension not .webp: /{thumb_rel}")
                         thumb_issues += 1
+            if p.get("thumbIsLicensedPhoto") is True:
+                if not (p.get("thumbCredit") or "").strip():
+                    warnings.append(f"Licensed photo missing thumbCredit: {slug}")
+                if not (p.get("thumbSourceUrl") or "").strip().startswith("http"):
+                    warnings.append(f"Licensed photo missing thumbSourceUrl: {slug}")
 
         # Fuzzy title similarity check within lookback window
         for i in range(len(posts)):

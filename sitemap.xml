@@ -133,7 +133,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://indidesk.in/assets/thumbs/goa-elections-2027-congress-first-list-11-candidates.webp</image:loc>
-      <image:title>Goa Elections 2027: Congress Announces First List of 11 Candidates — Check Full List</image:title>
+      <image:title>Goa Congress Candidate List 2027: All 3 Sitting MLAs Retained Among 11 Names</image:title>
     </image:image>
   </url>
   <url>
@@ -178,7 +178,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://indidesk.in/assets/thumbs/punjab-elections-2027-congress-first-list-51-candidates.webp</image:loc>
-      <image:title>Punjab Elections 2027: Congress Announces First List of 51 Candidates — Check Full List</image:title>
+      <image:title>Punjab Assembly Polls 2027: AICC Clears 51 Congress Picks Across 117 Seats</image:title>
     </image:image>
   </url>
   <url>
@@ -253,16 +253,6 @@
       <image:title>How Smart Home Loan Prepayments Can Cut Years Off Your Tenure &amp; Save Lakhs</image:title>
     </image:image>
   </url>
-  <url><loc>https://indidesk.in/jobs/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
-  <url><loc>https://indidesk.in/about/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/contact/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/editorial-policy/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/fact-checking-policy/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/corrections-policy/</loc><lastmod>2026-12-26</lastmod><priority>0.5</priority></url>
-  <url><loc>https://indidesk.in/advertise/</loc><lastmod>2026-12-26</lastmod><priority>0.5</priority></url>
-  <url><loc>https://indidesk.in/privacy-policy/</loc><lastmod>2026-12-26</lastmod><priority>0.5</priority></url>
-  <url><loc>https://indidesk.in/disclaimer/</loc><lastmod>2026-12-26</lastmod><priority>0.5</priority></url>
-  <url><loc>https://indidesk.in/terms/</loc><lastmod>2026-12-26</lastmod><priority>0.5</priority></url>
   <url><loc>https://indidesk.in/finance/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/news/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/politics/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
@@ -271,4 +261,17 @@
   <url><loc>https://indidesk.in/india/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/sports/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/entertainment/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://indidesk.in/jobs/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/about/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/author/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/editor/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/ownership/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/contact/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/editorial-policy/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/fact-checking-policy/</loc><lastmod>2026-12-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/corrections-policy/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/advertise/</loc><lastmod>2026-12-26</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/privacy-policy/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/disclaimer/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/terms/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
 </urlset>
