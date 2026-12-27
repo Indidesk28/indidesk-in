@@ -742,3 +742,69 @@ h2[id], h3[id], li[id], div[id], section[id] { scroll-margin-top: 68px; }
   }
 }
 
+/* ================================
+   E-E-A-T Editorial Credibility, Bilingual Trust Blocks & Photo Attribution
+   ================================ */
+html[data-indidesk-lang="hi"] [data-lang-block="en"] { display: none; }
+html:not([data-indidesk-lang="hi"]) [data-lang-block="hi"] { display: none; }
+
+.thumb-credit {
+  padding: 7px 12px;
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  background: var(--bg-band);
+  border-top: 1px solid var(--border);
+}
+.thumb-credit a { color: var(--schemes); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+.correction-note {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #F59E0B;
+  border-left: 4px solid #D97706;
+  border-radius: 6px;
+  background: #FFFBEB;
+  font-size: 13.2px;
+  color: #78350F;
+  line-height: 1.5;
+}
+.correction-note strong { color: #92400E; }
+
+.eeat-facts {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 14px;
+}
+.eeat-facts th, .eeat-facts td {
+  text-align: left;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.eeat-facts th {
+  width: 34%;
+  background: var(--bg-band);
+  color: var(--ink);
+  font-weight: 700;
+}
+.eeat-facts td { color: var(--ink-2); }
+.eeat-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  color: #0F766E;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.author-card-links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.6px; }
+.article-meta a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.article-meta a:hover { color: var(--schemes); }
+
+

@@ -85,13 +85,15 @@
       latest_updates: 'Latest Updates', updated_daily: 'Updated regularly',
       about_us: 'About Us', contact_us: 'Contact Us', editorial_pol: 'Editorial Policy',
       fact_pol: 'Fact-Checking Policy',
+      author_profile: 'Team IndiDesk', editor_profile: 'Editor-in-Chief', ownership_disc: 'Ownership & Funding',
+      side_trust_title: 'Editorial Standards',
       corrections_pol: 'Corrections Policy', advertise_us: 'Advertise With Us',
       privacy: 'Privacy Policy', disclaimer: 'Disclaimer', terms: 'Terms & Conditions',
       /* Article chrome */
-      read_more: 'Read →', by_team: 'By IndiDesk Editorial',
+      read_more: 'Read →', by_team: 'By Team IndiDesk',
       pub_lbl: 'Published:', upd_lbl: 'Updated:', toc_title: 'In This Article',
-      author_desk_title: 'IndiDesk Editorial Desk',
-      author_desk_text: 'Independent bilingual reporting & citizen guides cross-checked against official circulars and primary sources. Review our',
+      author_desk_title: 'Team IndiDesk',
+      author_desk_text: 'Independent, self-funded bilingual reporting & citizen guides overseen by Founder and Editor-in-Chief Mr. Nayak (M.Com., 10 years in accounting). Review our',
       author_flag_text: 'or flag a correction via',
       prev_story: '← Previous Story', next_story: 'Next Story →',
       browse_archive: 'Browse Archive', view_all_articles: 'View All Articles →',
@@ -195,13 +197,15 @@
       latest_updates: 'ताज़ा अपडेट', updated_daily: 'नियमित अपडेट',
       about_us: 'हमारे बारे में', contact_us: 'संपर्क करें', editorial_pol: 'संपादकीय नीति',
       fact_pol: 'फ़ैक्ट-चेकिंग नीति',
+      author_profile: 'Team IndiDesk', editor_profile: 'प्रधान संपादक', ownership_disc: 'स्वामित्व व वित्तपोषण',
+      side_trust_title: 'संपादकीय मानक',
       corrections_pol: 'सुधार नीति', advertise_us: 'विज्ञापन दें',
       privacy: 'प्राइवेसी पॉलिसी', disclaimer: 'अस्वीकरण (Disclaimer)', terms: 'नियम एवं शर्तें',
       /* Article chrome */
-      read_more: 'पढ़ें →', by_team: 'IndiDesk संपादकीय टीम',
+      read_more: 'पढ़ें →', by_team: 'लेखक: Team IndiDesk',
       pub_lbl: 'प्रकाशित:', upd_lbl: 'अपडेट:', toc_title: 'इस लेख में',
-      author_desk_title: 'IndiDesk संपादकीय डेस्क',
-      author_desk_text: 'आधिकारिक परिपत्रों और प्राथमिक स्रोतों से जाँची गई स्वतंत्र द्विभाषी रिपोर्टिंग व नागरिक गाइड। पढ़ें हमारी',
+      author_desk_title: 'Team IndiDesk',
+      author_desk_text: 'संस्थापक व प्रधान संपादक श्री नायक (M.Com., लेखांकन में 10 वर्ष का अनुभव) की देखरेख में स्वतंत्र, स्व-वित्तपोषित द्विभाषी रिपोर्टिंग व नागरिक गाइड। पढ़ें हमारी',
       author_flag_text: 'या सुधार सुझाएँ:',
       prev_story: '← पिछली ख़बर', next_story: 'अगली ख़बर →',
       browse_archive: 'संग्रह देखें', view_all_articles: 'सभी लेख देखें →',
@@ -346,7 +350,8 @@
           '<div class="drawer-lang-row"><button class="lang-btn active" data-lang-btn="en" type="button">English</button><button class="lang-btn" data-lang-btn="hi" type="button">हिंदी</button></div>' +
           '<div class="drawer-label" data-i18n="footer_info">Trust &amp; Legal</div>' +
           '<nav class="drawer-nav">' +
-            '<a href="/about/" data-i18n="about_us">About Us</a><a href="/contact/" data-i18n="contact_us">Contact Us</a><a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a>' +
+            '<a href="/about/" data-i18n="about_us">About Us</a><a href="/author/" data-i18n="author_profile">Team IndiDesk</a><a href="/editor/" data-i18n="editor_profile">Editor-in-Chief</a>' +
+            '<a href="/ownership/" data-i18n="ownership_disc">Ownership &amp; Funding</a><a href="/contact/" data-i18n="contact_us">Contact Us</a><a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a>' +
             '<a href="/fact-checking-policy/" data-i18n="fact_pol">Fact-Checking Policy</a><a href="/corrections-policy/" data-i18n="corrections_pol">Corrections Policy</a><a href="/advertise/" data-i18n="advertise_us">Advertise With Us</a>' +
             '<a href="/privacy-policy/" data-i18n="privacy">Privacy Policy</a><a href="/disclaimer/" data-i18n="disclaimer">Disclaimer</a><a href="/terms/" data-i18n="terms">Terms &amp; Conditions</a>' +
           '</nav>' +
@@ -395,11 +400,12 @@
           '<li><a href="/compound-interest-calculator/" data-i18n="calc_ci_short">Compound Interest</a></li><li><a href="/inflation-calculator/" data-i18n="calc_inf">Inflation Calculator</a></li>' +
         '</ul></div>' +
         '<div class="footer-col"><h4 data-i18n="footer_info">Trust &amp; Legal</h4><ul class="footer-links">' +
-          '<li><a href="/about/" data-i18n="about_us">About Us</a></li><li><a href="/contact/" data-i18n="contact_us">Contact Us</a></li>' +
-          '<li><a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a></li><li><a href="/fact-checking-policy/" data-i18n="fact_pol">Fact-Checking Policy</a></li>' +
-          '<li><a href="/corrections-policy/" data-i18n="corrections_pol">Corrections Policy</a></li><li><a href="/advertise/" data-i18n="advertise_us">Advertise With Us</a></li>' +
-          '<li><a href="/privacy-policy/" data-i18n="privacy">Privacy Policy</a></li><li><a href="/disclaimer/" data-i18n="disclaimer">Disclaimer</a></li>' +
-          '<li><a href="/terms/" data-i18n="terms">Terms &amp; Conditions</a></li>' +
+          '<li><a href="/about/" data-i18n="about_us">About Us</a></li><li><a href="/author/" data-i18n="author_profile">Team IndiDesk</a></li>' +
+          '<li><a href="/editor/" data-i18n="editor_profile">Editor-in-Chief</a></li><li><a href="/ownership/" data-i18n="ownership_disc">Ownership &amp; Funding</a></li>' +
+          '<li><a href="/contact/" data-i18n="contact_us">Contact Us</a></li><li><a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a></li>' +
+          '<li><a href="/fact-checking-policy/" data-i18n="fact_pol">Fact-Checking Policy</a></li><li><a href="/corrections-policy/" data-i18n="corrections_pol">Corrections Policy</a></li>' +
+          '<li><a href="/advertise/" data-i18n="advertise_us">Advertise With Us</a></li><li><a href="/privacy-policy/" data-i18n="privacy">Privacy Policy</a></li>' +
+          '<li><a href="/disclaimer/" data-i18n="disclaimer">Disclaimer</a></li><li><a href="/terms/" data-i18n="terms">Terms &amp; Conditions</a></li>' +
         '</ul></div>' +
       '</div><div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' IndiDesk.in. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="verify_short">Independent news &amp; information portal — verify official notices and deadlines on government websites.</span></div></div></footer>';
   }

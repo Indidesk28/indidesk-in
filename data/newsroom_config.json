@@ -196,9 +196,32 @@
       "format": "WEBP",
       "width": 1200,
       "height": 675,
-      "maxBytes": 120000,
-      "noTextOrPortraits": true
+      "maxBytes": 150000,
+      "preferUnderBytes": 120000,
+      "noTextOverlays": true,
+      "preferAuthenticLicensedPhotosForRealNews": true,
+      "neverGenerateFakePortraitsOfRealPeople": true,
+      "requireCreditAndSourceForLicensedPhotos": true,
+      "noLowResUpscaling": true
     }
+  },
+  "publisher": {
+    "brand": "IndiDesk",
+    "owner": "Mr. Nayak",
+    "founder": "Mr. Nayak",
+    "editorInChief": "Mr. Nayak",
+    "qualification": "Master of Commerce (M.Com.)",
+    "experience": "10 years in accounting",
+    "articleByline": "Team IndiDesk",
+    "location": "India",
+    "contactEmail": "indidesk28@gmail.com",
+    "editorialEmail": "indidesk28@gmail.com",
+    "languages": ["en", "hi"],
+    "ownership": "Independent",
+    "funding": "Self-funded",
+    "currentRevenue": "None",
+    "politicalAffiliation": "None",
+    "manualEditorialReviewRequired": true
   },
   "deduplication": {
     "titleSimilarityThreshold": 0.72,

@@ -54,3 +54,27 @@ To roll back to the pre-upgrade snapshot if ever needed:
 ```bash
 git checkout backup-pre-automation-upgrade
 ```
+
+## 6. Approved Publisher Info & 16-Step Future Publishing Quality Workflow
+- **Owner / Founder / Editor-in-Chief:** Mr. Nayak (M.Com., 10 years in accounting — text-only profile at `/editor/`)
+- **Collective Byline:** Team IndiDesk (`/author/`) · **Contact:** `indidesk28@gmail.com`
+- **Status:** Independent · Self-funded · Current revenue: None · Political affiliation: None
+- **Active 7 Cron Triggers:** Unchanged by this branch — switching scheduled runs to hold drafts in `data/pending_review.json` until explicit `editorialApproved: true` approval can be enabled separately once approved by Mr. Nayak.
+
+1. Identify a relevant and timely topic.
+2. Research reliable and authoritative sources.
+3. Verify facts, dates, names, and statistics.
+4. Prepare original, useful, and accurate content.
+5. Prepare accurate English and Hindi versions.
+6. Generate unique SEO titles (50–60 chars target, max 70) and meta descriptions (120–165 chars, 140–160 ideal).
+7. Select a genuine, relevant, legally usable photograph (Wikimedia Commons CC/PD/OGL, authorized press/official release) for real-world news — never generate fake portraits of public figures or assume Google Images are free. Use clean contextual illustrations only for conceptual guides when no licensed photo applies.
+8. Optimize the thumbnail to `1200×675` WebP (`< 150 KB`), preserving natural proportions with no upscaling or unnecessary text overlays.
+9. Add `thumbAlt`, `thumbCredit`, `thumbLicense`, `thumbLicenseUrl`, and `thumbSourceUrl` (plus `thumbIsLicensedPhoto: true` for licensed photos).
+10. Add relevant internal links (articles, categories, calculators) and authoritative external source links.
+11. Generate connected structured data (`Organization`, `Person`, `Team IndiDesk`, `Article`/`NewsArticle`, `BreadcrumbList`, optional `FAQPage`).
+12. Run `python3 scripts/check_future_draft.py <draft.json>` (isolated gate) plus `build_site.py` and `validate_site.py`.
+13. Obtain manual editorial review and approval (`editorialApproved: true`).
+14. Publish only approved articles.
+15. Verify category pages, `sitemap.xml`, `news-sitemap.xml`, and `feed.xml`.
+16. Generate the daily quality report (`scripts/daily_report.py`).
+
