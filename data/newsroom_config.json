@@ -1,24 +1,115 @@
 {
   "site": "https://indidesk.in",
   "brand": "IndiDesk.in",
+  "existingPostsProtection": {
+    "neverDelete": true,
+    "neverOverwrite": true,
+    "neverReplace": true,
+    "neverChangePublishedSlugs": true,
+    "neverUnpublishWithoutAuthorization": true,
+    "alwaysCreateSeparateNewPosts": true,
+    "updateOnlyWhenExplicitlyAuthorized": true
+  },
   "schedule": {
-    "cron": "0 */3 * * *",
+    "mode": "7-slot-daily",
     "timezone": "Asia/Kolkata",
-    "maxPostsPerRun": 2,
-    "skipIfNoMajorNewStory": true
+    "maxPostsPerSlot": 2,
+    "post2Conditional": true,
+    "skipIfNoMajorNewStory": true,
+    "allowImmediateBreakingOutsideSlots": true,
+    "combinedDecisionMatrix": {
+      "post1_and_post2": "Publish both posts",
+      "post1_only": "Publish Post 1 only",
+      "post2_only": "Publish Post 2 only",
+      "neither": "Publish nothing in that slot"
+    },
+    "dailySlots": [
+      {
+        "timeIst": "07:30",
+        "label": "7:30 AM",
+        "cron": "30 7 * * *",
+        "category": "Jobs & Recruitment",
+        "post1Scope": "Central and state government jobs, PSU recruitment, railway jobs, banking jobs, defence recruitment, police vacancies, teaching jobs, private-sector jobs, corporate hiring, IT jobs, fresher vacancies, walk-in interviews, internships, work-from-home jobs, admit cards, exam dates, results and recruitment announcements. Must cover BOTH government and private-sector opportunities.",
+        "post1Sources": [
+          "FreeJobAlert", "Sarkari Result", "Employment News", "IndGovtJobs",
+          "Naukrinama", "Jagran Josh", "Adda247", "National Career Service (NCS)",
+          "Indeed", "Naukri.com"
+        ],
+        "post2Scope": "Overnight trending topics, viral stories, major national and international developments, breaking news and significant early-morning announcements.",
+        "post2Sources": ["X Trending", "Google Trends", "PTI", "ANI", "NDTV", "News18", "India Today"]
+      },
+      {
+        "timeIst": "09:30",
+        "label": "9:30 AM",
+        "cron": "30 9 * * *",
+        "category": "Politics, Elections & Trending News",
+        "post1Scope": "Political developments, election updates, party activities, major statements, Parliament, political controversies, government decisions and trending political issues.",
+        "post1Sources": ["The Indian Express", "The Hindu", "India Today", "NDTV", "Times of India"],
+        "post2Scope": "Trending political and non-political topics, viral discussions, major national developments, public controversies and breaking stories across all categories.",
+        "post2Sources": ["X Trending", "Google Trends", "PTI", "ANI", "NDTV", "News18", "India Today"]
+      },
+      {
+        "timeIst": "12:30",
+        "label": "12:30 PM",
+        "cron": "30 12 * * *",
+        "category": "Finance, Banking & Government Schemes",
+        "post1Scope": "RBI decisions, banking updates, stock markets, financial policies, taxation, government schemes, subsidies, economic developments, financial benefits and major business news.",
+        "post1Sources": ["Economic Times", "Moneycontrol", "Business Standard", "Mint", "RBI", "PIB"],
+        "post2Scope": "Trending business, political, national and international news, market developments, public discussions, entertainment, sports and breaking events.",
+        "post2Sources": ["X Trending", "Google Trends", "PTI", "Reuters", "ANI", "NDTV", "News18"]
+      },
+      {
+        "timeIst": "15:30",
+        "label": "3:30 PM",
+        "cron": "30 15 * * *",
+        "category": "Sports & Technology",
+        "post1Scope": "Cricket, football, other sports, match results, tournaments, player updates, technology, AI, gadgets, startups, cybersecurity and major technology developments.",
+        "post1Sources": ["ESPNcricinfo", "Cricbuzz", "Sportstar", "Gadgets 360", "TechCrunch", "The Verge"],
+        "post2Scope": "Trending sports, technology, political and national stories, viral topics, major announcements, live developments and breaking events across all categories.",
+        "post2Sources": ["X Trending", "Google Trends", "PTI", "ANI", "NDTV", "India Today", "Reuters"]
+      },
+      {
+        "timeIst": "18:00",
+        "label": "6:00 PM",
+        "cron": "0 18 * * *",
+        "category": "Breaking News & Political Analysis",
+        "post1Scope": "Major developments of the day, political analysis, government decisions, national issues, live updates, public-impact stories, important state-level developments and significant political events.",
+        "post1Sources": ["NDTV", "News18", "India Today", "The Indian Express", "The Hindu"],
+        "post2Scope": "Independently scan all categories for trending news, political buzz, national incidents, public controversies, major announcements, viral stories and significant breaking developments.",
+        "post2Sources": ["X Trending", "Google Trends", "PTI", "ANI", "NDTV", "News18", "Times of India"]
+      },
+      {
+        "timeIst": "19:30",
+        "label": "7:30 PM",
+        "cron": "30 19 * * *",
+        "category": "Major News, Explainers & National Updates",
+        "post1Scope": "Major events of the day, important national updates, policy explainers, government decisions, public-impact stories and significant national and international developments.",
+        "post1Sources": ["The Indian Express", "The Hindu", "NDTV", "Hindustan Times", "PIB"],
+        "post2Scope": "Evening trending topics, major live headlines, political and public discussions, viral stories, national and international developments and breaking news.",
+        "post2Sources": ["X Trending", "Google Trends", "PTI", "ANI", "NDTV", "India Today", "News18"]
+      },
+      {
+        "timeIst": "20:30",
+        "label": "8:30 PM",
+        "cron": "30 20 * * *",
+        "category": "Entertainment, Movies & Trending Stories",
+        "post1Scope": "Bollywood, movie releases, OTT announcements, celebrity news, film industry developments, box office updates, entertainment trends, viral stories and major entertainment announcements.",
+        "post1Sources": ["Bollywood Hungama", "Variety", "Deadline", "NDTV Entertainment", "India Today"],
+        "post2Scope": "Late-evening trending topics across all categories, viral discussions, major entertainment developments, national and international breaking news, political developments and significant public-interest stories.",
+        "post2Sources": ["X Trending", "Google Trends", "PTI", "ANI", "NDTV", "News18", "Times of India"]
+      }
+    ]
   },
   "topics": [
-    "National news",
-    "All Indian states and Union Territories",
-    "Politics and Parliament",
-    "Business and corporate developments",
-    "Banking and finance",
-    "Government policies",
-    "Infrastructure and development",
-    "Technology and AI",
-    "Education and examinations",
-    "International affairs affecting India",
-    "Sports"
+    "Jobs & Recruitment (Government & Private)",
+    "Politics, Elections & Parliament",
+    "Finance, Banking & Government Schemes",
+    "Sports & Technology",
+    "Breaking News & Political Analysis",
+    "Major News, Explainers & National Updates",
+    "Entertainment, Movies & Trending Stories",
+    "All 36 Indian states and Union Territories",
+    "International affairs affecting India"
   ],
   "statesAndUTs": [
     "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
@@ -32,8 +123,10 @@
   "governmentJobsMonitor": {
     "bodies": [
       "UPSC", "SSC", "Railway Recruitment (RRB)", "Banking (IBPS/SBI/RBI)",
-      "Defence", "PSUs", "State Governments", "Teaching Jobs",
-      "Universities and Public Institutions"
+      "Defence", "Police", "PSUs", "State Governments", "Teaching Jobs",
+      "Universities and Public Institutions",
+      "Private-sector & IT corporate hiring", "Private banks & manufacturing",
+      "Fresher vacancies, walk-in interviews, internships & WFH jobs"
     ],
     "requiredFields": [
       "organization",
@@ -49,7 +142,7 @@
       "officialNotificationPdf",
       "officialApplicationLink"
     ],
-    "officialOnlyRule": "Verify every date, vacancy count, eligibility, and fee against the official notification PDF or .gov.in / .nic.in portal before publishing."
+    "officialOnlyRule": "Never invent missing recruitment information. Verify dates, vacancies, eligibility, salary, and fees against official notifications or official company careers pages before publishing."
   },
   "governmentSchemesMonitor": {
     "scope": ["Central Government Schemes", "State Government Schemes"],
@@ -68,13 +161,18 @@
     "primaryOfficial": [
       "pib.gov.in", "rbi.org.in", "incometax.gov.in", "sansad.in",
       "eci.gov.in", "upsc.gov.in", "ssc.gov.in", "rrbapply.gov.in",
-      "ibps.in", "sbi.co.in", "myscheme.gov.in", "pmkisan.gov.in",
-      "nsiindia.gov.in", "bcci.tv", "icc-cricket.com"
+      "ibps.in", "sbi.co.in", "ncs.gov.in", "employmentnews.gov.in",
+      "myscheme.gov.in", "pmkisan.gov.in", "nsiindia.gov.in",
+      "bcci.tv", "icc-cricket.com"
     ],
     "majorEditorial": [
       "timesofindia.indiatimes.com", "thehindu.com", "indianexpress.com",
-      "hindustantimes.com", "tribuneindia.com", "economictimes.indiatimes.com",
-      "reuters.com", "apnews.com", "ptinews.com", "aninews.in"
+      "hindustantimes.com", "ndtv.com", "news18.com", "indiatoday.in",
+      "economictimes.indiatimes.com", "moneycontrol.com", "business-standard.com",
+      "livemint.com", "tribuneindia.com", "reuters.com", "apnews.com",
+      "ptinews.com", "aninews.in", "espncricinfo.com", "cricbuzz.com",
+      "sportstar.thehindu.com", "gadgets360.com", "techcrunch.com", "theverge.com",
+      "bollywoodhungama.com", "variety.com", "deadline.com"
     ]
   },
   "manualApprovalRequiredFor": [
@@ -83,7 +181,8 @@
     "Communal or religious issues",
     "Serious criminal accusations",
     "Unverified breaking news",
-    "Conflicting financial information"
+    "Conflicting financial information",
+    "Unverified viral social media claims"
   ],
   "seoRules": {
     "titleMaxChars": 70,

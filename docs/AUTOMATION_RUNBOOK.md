@@ -1,82 +1,48 @@
-# IndiDesk.in — Upgraded 3-Hour Newsroom Automation Runbook
+# IndiDesk.in — 7-Slot Daily Newsroom Automation Runbook (IST)
 
 ## 1. Live Architecture (Verified)
 - **Domain:** `https://indidesk.in/` (GoDaddy is the domain registrar only)
 - **Hosting & Deploy:** Cloudflare Workers Static Assets, auto-deployed from GitHub `Indidesk28/indidesk-in` (`main`)
 - **Content Source:** `data/posts.json` (bilingual EN/HI articles) compiled into static HTML, `sitemap.xml`, `news-sitemap.xml`, and `feed.xml` by `scripts/build_site.py`
-- **Safety Rollback Tag:** `backup-pre-automation-upgrade` (points to commit `c16b76a`, immediately before this upgrade)
+- **Safety Rollback Tag:** `backup-pre-automation-upgrade` (points to commit `c16b76a`)
 
-## 2. Pipeline Files
+## 2. Critical Protection Rule (Existing Posts)
+- **Never** delete, remove, overwrite, replace, unpublish, or modify any previously published post, slug, URL, image, or content in `data/posts.json` without explicit owner authorization.
+- All newly researched stories are added as **separate new posts**.
+
+## 3. Active 7-Slot Daily IST Schedule (`Asia/Kolkata`)
+| Time (IST) | Cron | Scheduled Category | Trigger ID |
+| --- | --- | --- | --- |
+| **7:30 AM** | `30 7 * * *` | Jobs & Recruitment (Government + Private) | `d986105e-acf6-5ce9-959e-fb18d8c27b46` |
+| **9:30 AM** | `30 9 * * *` | Politics, Elections & Trending News | `1512f748-0671-56e3-9aec-8179cafdaebd` |
+| **12:30 PM** | `30 12 * * *` | Finance, Banking & Government Schemes | `5efe1d69-7e9c-56b2-8bde-2edb7ea4d711` |
+| **3:30 PM** | `30 15 * * *` | Sports & Technology | `c385fdb4-10b5-56af-9aec-a9d73c1c071c` |
+| **6:00 PM** | `0 18 * * *` | Breaking News & Political Analysis | `0132533c-03b4-5c82-b691-51ea5ff0827b` |
+| **7:30 PM** | `30 19 * * *` | Major News, Explainers & National Updates | `3a7d0312-77e7-5144-829c-de0e7bba334f` |
+| **8:30 PM** | `30 20 * * *` | Entertainment, Movies & Trending Stories | `b81355ba-0075-5bd7-a63a-36f091dcf89b` |
+
+Every slot runs **two independent research tasks** (full topics & specialist websites in `data/newsroom_config.json`):
+- **Post 1 (Scheduled Category):** Published only when worthwhile, verified news is available. Jobs slot strictly covers **both** government & private-sector recruitment.
+- **Post 2 (Optional General Trending & Breaking):** Independently monitors **all categories** (X Trending, Google Trends, PTI, ANI, Reuters, NDTV, India Today, News18, TOI). Never compulsory; skip minor trends or unverified viral claims.
+
+### Combined Publishing Decision Matrix
+| Situation | Action |
+| --- | --- |
+| Post 1 available + Post 2 available | Publish both posts |
+| Post 1 available + Post 2 unavailable | Publish Post 1 only |
+| Post 1 unavailable + Post 2 available | Publish Post 2 only |
+| Neither has worthwhile news | Publish nothing in that slot |
+
+## 4. Pipeline Files
 | File | Purpose |
 | --- | --- |
-| `data/newsroom_config.json` | Topics, all 36 states/UTs, Jobs 12-field & Schemes 7-field rules, trusted sources, manual-approval triggers, SEO/thumbnail rules, deduplication (`0.72` / `14` days) |
-| `data/pending_review.json` | Queue for sensitive, controversial, disputed, or unverified stories awaiting manual owner approval |
-| `data/publish_log.json` | Structured audit log of `published`, `failed`, and `duplicate_skipped` attempts |
-| `scripts/build_site.py` | Rebuilds all pages, supports optional `seoTitle`, `metaDescription`, `primaryKeyword`, `keywords`, `updated`, `faqs` (`FAQPage` JSON-LD), `isNews`, `NewsArticle` schema (including `Sports`), `sitemap.xml` `<image:image>` + `<lastmod>`, and `news-sitemap.xml` |
-| `scripts/validate_site.py` | Checks JSON, duplicate slugs & fuzzy title similarity, XML feeds, `robots.txt`, canonicals, OG tags, `favicon.ico`, JSON-LD, single `<h1>`, `autoPrompt: false`, fake `ca-pub-`, stale theme color, internal links & `#hash` anchors, thumbnails (WebP, `1200×675`, `<=120 KB`, `thumbAlt`), and `node --check` |
-| `scripts/daily_report.py` | Generates `reports/daily-YYYY-MM-DD.md` summarizing published counts, categories, failures, duplicates prevented, manual-approval queue, sitemap counts, SEO validation, and broken links |
-| `.github/workflows/validate-and-build.yml` | Runs build + validator + daily report on pushes/PRs to `main` and uploads `reports/` as an artifact |
-
-## 3. Schedule Configuration
-- **Cron:** `0 */3 * * *`
-- **Time zone:** `Asia/Kolkata` (IST — 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00 IST)
-- **Max articles per run:** `2` (skip cleanly if no major new verified story exists since the last successful run)
-
-> **Activation Note:** Automated scheduling is ready to activate using `/schedule` once Antigravity offline scheduling authorization is refreshed (previous `create_trigger` call returned an offline OAuth `unauthorized_client` error).
-
-## 4. Ready-to-Paste 3-Hour Automation Prompt
-
-```text
-Scheduled IndiDesk.in 3-hour newsroom run (cron 0 */3 * * *, Asia/Kolkata):
-
-1. Read repo config and state in /home/antigravity/Indidesk28/indidesk-in:
-   - data/newsroom_config.json
-   - data/posts.json
-   - data/pending_review.json
-   - data/publish_log.json
-   Pull latest origin/main first.
-
-2. Discover major verified Indian stories published since the previous successful run across:
-   - National news & all 36 Indian states/UTs
-   - Politics & Parliament
-   - Business, banking, finance & corporate developments
-   - Government policies & infrastructure
-   - Technology & AI
-   - Education, examinations & government jobs (UPSC, SSC, RRB, Banking, Defence, PSUs, State Govts, Teaching, Universities)
-   - Central & state government schemes
-   - International affairs affecting India
-   - Major Sports
-   Never invent facts, dates, vacancies, fees, payouts, or quotes. Never copy or scrape any single outlet verbatim. Require at least 2 independent credible sources (or 1 primary official .gov.in / .nic.in / rbi.org.in / sansad.in / eci.gov.in / bcci.tv release + editorial confirmation).
-
-3. Enforce deduplication:
-   - Skip any topic matching an existing slug or with English title similarity >= 0.72 within the last 14 days (log as status="duplicate_skipped" in data/publish_log.json).
-   - Maximum 2 new articles per run. Skip publishing if no major new verified story exists.
-
-4. Enforce editorial safety (DO NOT auto-publish):
-   - Append to data/pending_review.json (with title, slug, reason, sources, summary, timestampIst) instead of publishing if the story involves:
-     sensitive political allegations, controversial claims, communal/religious issues, serious criminal accusations, unverified breaking news, or conflicting financial information.
-
-5. For Government Jobs & Schemes articles, include all required fields from data/newsroom_config.json:
-   - Jobs (12 fields): organization, postName, vacancies, qualification, ageLimit, salary, applicationFee, startDate, lastDate, selectionProcedure, officialNotificationPdf, officialApplicationLink.
-   - Schemes (7 fields): objectives, eligibility, benefits, requiredDocuments, applicationProcess, importantDates, officialWebsite.
-
-6. For each approved story, add a bilingual (EN + HI) entry to data/posts.json with:
-   - Unique slug, category, labels, date, updated, readTime, title (en/hi), excerpt (en/hi), body (en/hi with proper H2/H3 headings, facts separated from analysis, official source links)
-   - SEO fields: seoTitle (<=70 chars), metaDescription (120-165 chars), primaryKeyword, keywords, isNews (true/false), and optional faqs (only when genuinely useful)
-   - Unique WebP thumbnail at assets/thumbs/<slug>.webp (1200x675, <=120 KB, no overlaid text or misleading politician portraits, consistent IndiDesk navy/teal editorial look) + descriptive thumbAlt.
-
-7. Append outcomes to data/publish_log.json (status: "published" | "duplicate_skipped" | "failed").
-
-8. Rebuild, validate, and report:
-   - python3 scripts/build_site.py
-   - python3 scripts/validate_site.py --json-out /tmp/validate_report.json
-   - python3 scripts/daily_report.py --validation-json /tmp/validate_report.json
-   Fix any validation errors before committing.
-
-9. Commit & push changes to origin/main, wait ~45 seconds for Cloudflare Workers Static Assets deploy, and verify HTTP 200 on the new article URLs, sitemap.xml, news-sitemap.xml, and feed.xml.
-
-10. Reply with a concise summary: published URLs (or "no new major stories"), duplicates skipped, pending review items, validation status, and daily report path.
-```
+| `data/newsroom_config.json` | 7-slot IST timetable, specialist & trending sources, govt+private Jobs (12 fields), Schemes (7 fields), Existing Posts Protection, manual-approval triggers, SEO/thumbnail rules, deduplication (`0.72` / `14` days) |
+| `data/pending_review.json` | Queue for sensitive, controversial, disputed, defamation-risk, or unverified viral stories awaiting owner approval |
+| `data/publish_log.json` | Slot-level audit log (`slot`, `postRole`, `status`: `published` / `skipped` / `duplicate_skipped` / `failed`) |
+| `scripts/build_site.py` | Compiles `data/posts.json` into static HTML, `NewsArticle` / `Article` / `BreadcrumbList` / `FAQPage` JSON-LD, `sitemap.xml` (`<image:image>` + `<lastmod>`), `news-sitemap.xml`, and `feed.xml` |
+| `scripts/validate_site.py` | Full integrity, SEO, link, anchor, XML, thumbnail, and JS syntax validator |
+| `scripts/daily_report.py` | Generates `reports/daily-YYYY-MM-DD.md` including the **7-Slot Daily Newsroom Report table** |
+| `.github/workflows/validate-and-build.yml` | CI build + validation + daily report artifact upload on pushes/PRs to `main` |
 
 ## 5. Manual Commands Reference
 ```bash

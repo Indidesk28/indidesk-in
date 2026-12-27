@@ -37,6 +37,7 @@ def generate_report(target_date: str, val_result: dict) -> str:
     posts = load_json("data/posts.json", [])
     publish_log = load_json("data/publish_log.json", [])
     pending = load_json("data/pending_review.json", [])
+    config = load_json("data/newsroom_config.json", {})
 
     day_posts = [p for p in posts if p.get("date") == target_date]
     day_cat_counts = collections.Counter(p.get("category", "Uncategorized") for p in day_posts)
@@ -67,11 +68,53 @@ def generate_report(target_date: str, val_result: dict) -> str:
         f"- **SEO validation:** {val_result.get('errorCount', 0)} errors, {val_result.get('warningCount', 0)} warnings",
         f"- **Broken internal links / anchors:** {len(val_result.get('brokenLinks', []))}",
         "",
+        "## 7-Slot Daily Newsroom Report (IST)",
+        "",
+        "| Time | Scheduled Category | Post 1 Status | Post 2 Status | Published Story / Reason for Skipping |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+
+    daily_slots = ((config.get("schedule") or {}).get("dailySlots") or [])
+    for slot_cfg in daily_slots:
+        time_key = slot_cfg.get("timeIst", "")
+        label = slot_cfg.get("label", time_key)
+        cat = slot_cfg.get("category", "")
+        slot_entries = [e for e in day_log if e.get("slot") == time_key]
+        p1 = next((e for e in slot_entries if e.get("postRole") == "post1"), None)
+        p2 = next((e for e in slot_entries if e.get("postRole") == "post2"), None)
+
+        def fmt_status(entry):
+            if not entry:
+                return "Pending"
+            st = str(entry.get("status", "")).lower()
+            if st == "published":
+                return "Published"
+            if st == "failed":
+                return "Failed"
+            return "Skipped"
+
+        details = []
+        for role_lbl, entry in (("P1", p1), ("P2", p2)):
+            if not entry:
+                continue
+            slug = entry.get("slug") or ""
+            notes = (entry.get("notes") or "").replace("|", "/").strip()
+            if entry.get("status") == "published" and slug:
+                details.append(f"{role_lbl}: `{slug}`")
+            elif notes:
+                details.append(f"{role_lbl}: {notes}")
+            else:
+                details.append(f"{role_lbl}: {entry.get('status', 'skipped')}")
+        detail_txt = " ; ".join(details) if details else "Slot not yet executed on this date"
+        lines.append(f"| {label} | {cat} | {fmt_status(p1)} | {fmt_status(p2)} | {detail_txt} |")
+
+    lines.extend([
+        "",
         "## Category-Wise Publishing Count",
         "",
         "| Category | Published on " + target_date + " | Total Live |",
         "| --- | ---: | ---: |",
-    ]
+    ])
     all_cats = sorted(set(total_cat_counts.keys()) | set(day_cat_counts.keys()))
     for cat in all_cats:
         lines.append(f"| {cat} | {day_cat_counts.get(cat, 0)} | {total_cat_counts.get(cat, 0)} |")
