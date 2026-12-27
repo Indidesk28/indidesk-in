@@ -25,3 +25,10 @@ jobs:
         run: python scripts/build_site.py
       - name: Browser checks (no production or preview site requests)
         run: python .github/seo-preview-smoke.py
+      - name: Save visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-visual-review
+          path: ${{ runner.temp }}/seo-visual-review
+          retention-days: 7

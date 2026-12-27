@@ -3,6 +3,7 @@ import functools
 import http.server
 import json
 import math
+import os
 import pathlib
 import threading
 from playwright.sync_api import sync_playwright, expect
@@ -18,6 +19,11 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Qui
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
 failures = []
+visual_dir = pathlib.Path(os.environ['RUNNER_TEMP']) / 'seo-visual-review'
+visual_dir.mkdir(exist_ok=True)
+
+def snap(page, name):
+    page.screenshot(path=str(visual_dir / (name + '.jpg')), type='jpeg', quality=86, animations='disabled')
 
 def check(label, test):
     try:
@@ -68,10 +74,12 @@ try:
                 if expected:
                     expect(cards.first).to_have_text(expected[0]["title"]["en"])
                 fits(page)
+                snap(page, f"{width}-category-{slug}-en")
                 switch(page, "hi", mobile)
                 if expected:
                     expect(cards.first).to_have_text(expected[0]["title"]["hi"])
                 fits(page)
+                snap(page, f"{width}-category-{slug}-hi")
                 switch(page, "en", mobile)
                 if expected:
                     expect(cards.first).to_have_text(expected[0]["title"]["en"])
@@ -86,11 +94,19 @@ try:
                 switch(page,"en",mobile)
                 expect(page.locator("#id-lead-container .lead-media-title")).to_have_text(posts[0]["title"]["en"])
                 fits(page)
+                snap(page, f"{width}-homepage-en")
+                if mobile:
+                    page.locator("#id-menu-open").click()
+                    expect(page.locator("#mobile-drawer")).to_have_attribute("aria-hidden", "false")
+                    snap(page, f"{width}-mobile-menu")
+                    page.locator("#id-menu-close").click()
                 page.locator("#id-lead-container a.lead-media-card").click()
                 expect(page.locator("#id-art-title")).to_have_text(posts[0]["title"]["en"])
+                snap(page, f"{width}-latest-article-en")
                 switch(page, "hi", mobile)
                 expect(page.locator("#id-art-title")).to_have_text(posts[0]["title"]["hi"])
                 fits(page)
+                snap(page, f"{width}-latest-article-hi")
                 switch(page, "en", mobile)
                 expect(page.locator("#id-art-title")).to_have_text(posts[0]["title"]["en"])
                 print("Latest article:", posts[0]["slug"], flush=True)
@@ -113,6 +129,7 @@ try:
                 actual = int("".join(c for c in page.locator("#sc-val").inner_text() if c.isdigit()))
                 assert actual == expected, (actual, expected)
                 fits(page)
+                snap(page, f"{width}-emi-calculator")
             check(f"{width}px legacy search and EMI calculation", legacy_search)
             for file in sorted(root.glob("*calculator/index.html")):
                 def calculator(f=file):
