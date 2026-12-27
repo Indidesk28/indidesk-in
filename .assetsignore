@@ -1,0 +1,10 @@
+# Keep Wrangler and repository metadata out of the static assets upload.
+/.git/
+/.github/
+/.gitignore
+/.wrangler/
+/node_modules/
+/wrangler.jsonc
+/.assetsignore
+**/__pycache__/
+**/*.pyc
