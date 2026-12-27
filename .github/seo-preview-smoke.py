@@ -23,6 +23,12 @@ visual_dir = pathlib.Path(os.environ['RUNNER_TEMP']) / 'seo-visual-review'
 visual_dir.mkdir(exist_ok=True)
 
 def snap(page, name):
+    # Wait for fonts and all currently visible, locally served images after a language re-render.
+    page.evaluate("document.fonts.ready")
+    page.wait_for_function("""() => Array.from(document.images).filter(img => {
+        const r=img.getBoundingClientRect(); return r.width>0 && r.height>0 && r.bottom>0 &&
+        r.top<innerHeight && r.right>0 && r.left<innerWidth;
+    }).every(img => img.complete && img.naturalWidth > 0)""", timeout=10000)
     page.screenshot(path=str(visual_dir / (name + '.jpg')), type='jpeg', quality=86, animations='disabled')
 
 def check(label, test):
@@ -98,6 +104,7 @@ try:
                 if mobile:
                     page.locator("#id-menu-open").click()
                     expect(page.locator("#mobile-drawer")).to_have_attribute("aria-hidden", "false")
+                    page.locator(".drawer-body").evaluate("(el) => el.scrollTop = 0")
                     snap(page, f"{width}-mobile-menu")
                     page.locator("#id-menu-close").click()
                 page.locator("#id-lead-container a.lead-media-card").click()

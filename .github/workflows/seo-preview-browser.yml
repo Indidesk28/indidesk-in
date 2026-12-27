@@ -19,6 +19,9 @@ jobs:
           python-version: '3.12'
       - name: Install browser test dependencies
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-core
+          fc-list :lang=hi | grep -m1 .
           python -m pip install pillow playwright
           python -m playwright install chromium
       - name: Rebuild local copy only
