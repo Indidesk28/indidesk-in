@@ -13,8 +13,10 @@
   "schedule": {
     "mode": "7-slot-daily",
     "timezone": "Asia/Kolkata",
-    "maxPostsPerSlot": 2,
+    "maxPostsPerSlot": 1,
     "post2Conditional": true,
+    "post2Paused": true,
+    "post2PauseNote": "Paused by owner on Dec 27, 2026 until explicitly ordered to resume. Publish Post 1 only.",
     "skipIfNoMajorNewStory": true,
     "allowImmediateBreakingOutsideSlots": true,
     "combinedDecisionMatrix": {

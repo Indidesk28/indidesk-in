@@ -23,7 +23,7 @@
 
 Every slot runs **two independent research tasks** (full topics & specialist websites in `data/newsroom_config.json`):
 - **Post 1 (Scheduled Category):** Published only when worthwhile, verified news is available. Jobs slot strictly covers **both** government & private-sector recruitment.
-- **Post 2 (Optional General Trending & Breaking):** Independently monitors **all categories** (X Trending, Google Trends, PTI, ANI, Reuters, NDTV, India Today, News18, TOI). Never compulsory; skip minor trends or unverified viral claims.
+- **Post 2 (Optional General Trending & Breaking):** Independently monitors **all categories** (X Trending, Google Trends, PTI, ANI, Reuters, NDTV, India Today, News18, TOI). Never compulsory; skip minor trends or unverified viral claims. *(Currently **paused** as of Dec 27, 2026 — see `post2Paused: true` / `maxPostsPerSlot: 1` in `data/newsroom_config.json`; Post 1 only until owner orders resume.)*
 
 ### Combined Publishing Decision Matrix
 | Situation | Action |
