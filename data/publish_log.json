@@ -100,5 +100,27 @@
     "category": "Tech",
     "sourcesCount": 4,
     "notes": "Verified against PTI/Economic Times, Rediff Money, Daily Excelsior, and Siasat (Dec 27)."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T19:31:00+05:30",
+    "slot": "19:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "indian-railways-year-end-review-2026-stations-kavach-bullet-train",
+    "category": "India",
+    "sourcesCount": 2,
+    "notes": "Verified against official PIB Year-End Review 2026 (PRID=2355519, Dec 26, 2026) and DD News (Dec 27, 2026)."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T19:31:00+05:30",
+    "slot": "19:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]
