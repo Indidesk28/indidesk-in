@@ -34,5 +34,27 @@
     "category": "Finance",
     "sourcesCount": 5,
     "notes": "Verified against PIB PRID=2355607 & PRID=2353688, The Tribune, Council of the EU, and EY India."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T12:32:00+05:30",
+    "slot": "12:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "economic-survey-2026-27-ai-safety-human-oversight-cea",
+    "category": "Finance",
+    "sourcesCount": 3,
+    "notes": "Verified against TOI, Economic Times BFSI, and ANI News (Dec 25-26 remarks by CEA)."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T12:32:00+05:30",
+    "slot": "12:30",
+    "postRole": "post2",
+    "status": "published",
+    "slug": "chinakuri-mine-blast-day-14-rescue-dgms-panel-december-2026",
+    "category": "India",
+    "sourcesCount": 5,
+    "notes": "Verified against The Hindu, LiveMint/PTI, Business Standard, and Economic Times (Dec 27)."
   }
 ]
