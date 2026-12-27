@@ -1,0 +1,106 @@
+{
+  "site": "https://indidesk.in",
+  "brand": "IndiDesk.in",
+  "schedule": {
+    "cron": "0 */3 * * *",
+    "timezone": "Asia/Kolkata",
+    "maxPostsPerRun": 2,
+    "skipIfNoMajorNewStory": true
+  },
+  "topics": [
+    "National news",
+    "All Indian states and Union Territories",
+    "Politics and Parliament",
+    "Business and corporate developments",
+    "Banking and finance",
+    "Government policies",
+    "Infrastructure and development",
+    "Technology and AI",
+    "Education and examinations",
+    "International affairs affecting India",
+    "Sports"
+  ],
+  "statesAndUTs": [
+    "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+    "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
+    "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
+    "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu",
+    "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+    "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu",
+    "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+  ],
+  "governmentJobsMonitor": {
+    "bodies": [
+      "UPSC", "SSC", "Railway Recruitment (RRB)", "Banking (IBPS/SBI/RBI)",
+      "Defence", "PSUs", "State Governments", "Teaching Jobs",
+      "Universities and Public Institutions"
+    ],
+    "requiredFields": [
+      "organization",
+      "postName",
+      "vacancies",
+      "qualification",
+      "ageLimit",
+      "salary",
+      "applicationFee",
+      "startDate",
+      "lastDate",
+      "selectionProcedure",
+      "officialNotificationPdf",
+      "officialApplicationLink"
+    ],
+    "officialOnlyRule": "Verify every date, vacancy count, eligibility, and fee against the official notification PDF or .gov.in / .nic.in portal before publishing."
+  },
+  "governmentSchemesMonitor": {
+    "scope": ["Central Government Schemes", "State Government Schemes"],
+    "requiredFields": [
+      "objectives",
+      "eligibility",
+      "benefits",
+      "requiredDocuments",
+      "applicationProcess",
+      "importantDates",
+      "officialWebsite"
+    ],
+    "officialOnlyRule": "Never invent scheme benefits, payout amounts, dates, or eligibility rules."
+  },
+  "trustedSources": {
+    "primaryOfficial": [
+      "pib.gov.in", "rbi.org.in", "incometax.gov.in", "sansad.in",
+      "eci.gov.in", "upsc.gov.in", "ssc.gov.in", "rrbapply.gov.in",
+      "ibps.in", "sbi.co.in", "myscheme.gov.in", "pmkisan.gov.in",
+      "nsiindia.gov.in", "bcci.tv", "icc-cricket.com"
+    ],
+    "majorEditorial": [
+      "timesofindia.indiatimes.com", "thehindu.com", "indianexpress.com",
+      "hindustantimes.com", "tribuneindia.com", "economictimes.indiatimes.com",
+      "reuters.com", "apnews.com", "ptinews.com", "aninews.in"
+    ]
+  },
+  "manualApprovalRequiredFor": [
+    "Sensitive political allegations",
+    "Controversial claims",
+    "Communal or religious issues",
+    "Serious criminal accusations",
+    "Unverified breaking news",
+    "Conflicting financial information"
+  ],
+  "seoRules": {
+    "titleMaxChars": 70,
+    "metaDescriptionRange": [120, 165],
+    "minWordCountEn": 220,
+    "minIndependentSources": 2,
+    "requireBilingualHi": true,
+    "thumbnail": {
+      "format": "WEBP",
+      "width": 1200,
+      "height": 675,
+      "maxBytes": 120000,
+      "noTextOrPortraits": true
+    }
+  },
+  "deduplication": {
+    "titleSimilarityThreshold": 0.72,
+    "lookbackDays": 14
+  }
+}

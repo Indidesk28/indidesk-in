@@ -226,7 +226,9 @@ def build_article_pages(posts: list[dict]) -> None:
     for i, p in enumerate(posts):
         slug = p["slug"]
         title_en = p["title"]["en"]
+        seo_title = (p.get("seoTitle") or title_en).strip()
         excerpt_en = p["excerpt"]["en"]
+        meta_desc = (p.get("metaDescription") or excerpt_en).strip()
         raw_body_en = p["body"]["en"]
         body_en, toc_html = add_toc_to_body(raw_body_en)
         date_iso = p["date"]
@@ -237,13 +239,24 @@ def build_article_pages(posts: list[dict]) -> None:
         thumb, thumb_alt = get_thumb(p)
         og_img = abs_url(thumb)
         word_count = len(strip_tags(raw_body_en).split())
-        schema_type = "NewsArticle" if category in ("News", "India", "Politics") else "Article"
+        is_news = p.get("isNews")
+        if is_news is None:
+            is_news = category in ("News", "India", "Politics", "Sports")
+        schema_type = "NewsArticle" if is_news else "Article"
+
+        kw_list = []
+        if p.get("primaryKeyword"):
+            kw_list.append(str(p["primaryKeyword"]).strip())
+        for kw in (p.get("keywords") or []):
+            k = str(kw).strip()
+            if k and k not in kw_list:
+                kw_list.append(k)
 
         article_ld = {
             "@context": "https://schema.org",
             "@type": schema_type,
             "headline": title_en,
-            "description": excerpt_en,
+            "description": meta_desc,
             "image": [og_img],
             "datePublished": f"{date_iso}T00:00:00+05:30",
             "dateModified": f"{updated_iso}T00:00:00+05:30",
@@ -266,6 +279,9 @@ def build_article_pages(posts: list[dict]) -> None:
                 },
             },
         }
+        if kw_list:
+            article_ld["keywords"] = ", ".join(kw_list)
+
         breadcrumb_ld = {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
@@ -275,6 +291,39 @@ def build_article_pages(posts: list[dict]) -> None:
                 {"@type": "ListItem", "position": 3, "name": title_en, "item": canonical},
             ],
         }
+
+        faqs = p.get("faqs") or []
+        faq_html = ""
+        faq_ld_tag = ""
+        if faqs:
+            faq_items = []
+            faq_entities = []
+            for item in faqs:
+                q_txt = str(item.get("q", "")).strip()
+                a_txt = str(item.get("a", "")).strip()
+                if not q_txt or not a_txt:
+                    continue
+                faq_items.append(
+                    f'<details class="seo-faq"><summary>{html.escape(q_txt)}</summary>'
+                    f'<p>{html.escape(a_txt)}</p></details>'
+                )
+                faq_entities.append({
+                    "@type": "Question",
+                    "name": q_txt,
+                    "acceptedAnswer": {"@type": "Answer", "text": a_txt},
+                })
+            if faq_entities:
+                faq_html = '<h2>Frequently Asked Questions</h2>' + "".join(faq_items)
+                faq_ld = {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": faq_entities,
+                }
+                faq_ld_tag = f'\n  <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>'
+
+        meta_kw_tag = f'\n  <meta name="keywords" content="{html.escape(", ".join(kw_list))}"/>' if kw_list else ""
+        if faq_html:
+            body_en = body_en + faq_html
 
         labels_html = "".join(
             f'<a class="label-tag {cat_class(lbl)}" href="/category/?label={quote(lbl)}">{html.escape(lbl)}</a>'
@@ -311,20 +360,20 @@ def build_article_pages(posts: list[dict]) -> None:
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>{html.escape(title_en)} – IndiDesk.in</title>
-  <meta name="description" content="{html.escape(excerpt_en)}"/>
+  <title>{html.escape(seo_title)} – IndiDesk.in</title>
+  <meta name="description" content="{html.escape(meta_desc)}"/>{meta_kw_tag}
   <meta property="og:type" content="article"/>
   <meta property="og:site_name" content="IndiDesk.in"/>
-  <meta property="og:title" content="{html.escape(title_en)}"/>
-  <meta property="og:description" content="{html.escape(excerpt_en)}"/>
+  <meta property="og:title" content="{html.escape(seo_title)}"/>
+  <meta property="og:description" content="{html.escape(meta_desc)}"/>
   <meta property="og:image" content="{html.escape(og_img)}"/>
   <meta property="og:url" content="{canonical}"/>
   <meta property="article:published_time" content="{date_iso}T00:00:00+05:30"/>
   <meta property="article:modified_time" content="{updated_iso}T00:00:00+05:30"/>
   <meta property="article:section" content="{html.escape(category)}"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="{html.escape(title_en)}"/>
-  <meta name="twitter:description" content="{html.escape(excerpt_en)}"/>
+  <meta name="twitter:title" content="{html.escape(seo_title)}"/>
+  <meta name="twitter:description" content="{html.escape(meta_desc)}"/>
   <meta name="twitter:image" content="{html.escape(og_img)}"/>
   <meta name="theme-color" content="#101D35"/>
   <link rel="icon" href="/favicon.ico" sizes="any"/>
@@ -336,7 +385,7 @@ def build_article_pages(posts: list[dict]) -> None:
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/assets/styles.css"/>
   <script type="application/ld+json">{json.dumps(article_ld, ensure_ascii=False)}</script>
-  <script type="application/ld+json">{json.dumps(breadcrumb_ld, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(breadcrumb_ld, ensure_ascii=False)}</script>{faq_ld_tag}
 {ONESIGNAL_SNIPPET}
 </head>
 <body>
@@ -714,23 +763,44 @@ def build_homepage(posts: list[dict]) -> None:
         f.write(index_html)
 
 
+def file_lastmod(rel_path: str, fallback: str) -> str:
+    full = os.path.join(ROOT, rel_path)
+    if os.path.exists(full):
+        try:
+            return datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
+        except Exception:
+            pass
+    return fallback
+
+
 def build_sitemap(posts: list[dict]) -> None:
-    latest_date = max(p["date"] for p in posts) if posts else "2026-12-26"
+    latest_date = max(p["date"] for p in posts) if posts else "2026-12-27"
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
         f'  <url><loc>{SITE_URL}/</loc><lastmod>{latest_date}</lastmod><priority>1.0</priority></url>',
-        f'  <url><loc>{SITE_URL}/calculators/</loc><lastmod>{latest_date}</lastmod><priority>0.95</priority></url>',
+        f'  <url><loc>{SITE_URL}/calculators/</loc><lastmod>{file_lastmod("calculators/index.html", latest_date)}</lastmod><priority>0.95</priority></url>',
     ]
     for c in CALC_SLUGS:
-        lines.append(f'  <url><loc>{SITE_URL}/{c}/</loc><priority>0.9</priority></url>')
+        lm = file_lastmod(os.path.join(c, "index.html"), latest_date)
+        lines.append(f'  <url><loc>{SITE_URL}/{c}/</loc><lastmod>{lm}</lastmod><priority>0.9</priority></url>')
     for p in posts:
-        prio = "0.9" if p["category"] in ("News", "Finance") and p["date"] >= "2026-12-25" else "0.8"
-        lines.append(
-            f'  <url><loc>{SITE_URL}/article/{p["slug"]}/</loc><lastmod>{p.get("updated", p["date"])}</lastmod><priority>{prio}</priority></url>'
-        )
+        prio = "0.9" if p["category"] in ("News", "Finance", "Politics", "Sports") and p["date"] >= "2026-12-25" else "0.8"
+        thumb, thumb_alt = get_thumb(p)
+        lines.extend([
+            "  <url>",
+            f"    <loc>{SITE_URL}/article/{p['slug']}/</loc>",
+            f"    <lastmod>{p.get('updated', p['date'])}</lastmod>",
+            f"    <priority>{prio}</priority>",
+            "    <image:image>",
+            f"      <image:loc>{html.escape(abs_url(thumb))}</image:loc>",
+            f"      <image:title>{html.escape(p['title']['en'])}</image:title>",
+            "    </image:image>",
+            "  </url>",
+        ])
     for t, prio in TRUST_SLUGS:
-        lines.append(f'  <url><loc>{SITE_URL}/{t}/</loc><priority>{prio}</priority></url>')
+        lm = file_lastmod(os.path.join(t, "index.html"), latest_date)
+        lines.append(f'  <url><loc>{SITE_URL}/{t}/</loc><lastmod>{lm}</lastmod><priority>{prio}</priority></url>')
     lines.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
@@ -739,7 +809,11 @@ def build_sitemap(posts: list[dict]) -> None:
 def build_news_sitemap(posts: list[dict]) -> None:
     """Google News sitemap listing eligible recent news articles (last 48 hours)."""
     recent_cutoff = (datetime.date.fromisoformat(max(p["date"] for p in posts)) - datetime.timedelta(days=2)).isoformat()
-    news_posts = [p for p in posts if p["date"] >= recent_cutoff and p["category"] in ("News", "India", "Politics", "Finance")]
+    news_cats = ("News", "India", "Politics", "Finance", "Sports")
+    news_posts = [
+        p for p in posts
+        if p["date"] >= recent_cutoff and (p.get("isNews") is True or (p.get("isNews") is not False and p["category"] in news_cats))
+    ]
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">',
