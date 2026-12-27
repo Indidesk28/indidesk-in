@@ -20,6 +20,8 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
+from build_site import CATEGORY_PAGES, category_posts
+
 try:
     from PIL import Image
 except ImportError:
@@ -423,6 +425,38 @@ def run_validation() -> dict:
                 if mlen < meta_range[0] or mlen > meta_range[1]:
                     warnings.append(f"Meta description length {mlen} outside {meta_range[0]}-{meta_range[1]}: {rpath}")
 
+    # Category regressions: validate generated pages and the ordinary sitemap.
+    if isinstance(posts, list) and os.path.isfile(sm_path):
+        try:
+            sitemap_locs = [el.text for el in ET.parse(sm_path).findall(".//sm:loc", ns_sm)]
+            legacy_page = parsed_pages.get(os.path.join(ROOT, "category", "index.html"))
+            if not legacy_page or not legacy_page.is_noindex:
+                errors.append("Legacy category/search page must remain noindex")
+            for label, (slug, _, description) in CATEGORY_PAGES.items():
+                url = f"https://{SITE_HOST}/{slug}/"
+                fp = os.path.join(ROOT, slug, "index.html")
+                page = parsed_pages.get(fp)
+                matching = category_posts(posts, label)
+                if not page:
+                    errors.append(f"Missing generated category page: {slug}")
+                    continue
+                if page.canonical != url or page.h1_count != 1 or page.meta_description != description:
+                    errors.append(f"Incorrect canonical, heading or meta description: {slug}")
+                if page.is_noindex != (not matching) or sitemap_locs.count(url) != int(bool(matching)):
+                    errors.append(f"Category robots/sitemap policy mismatch: {slug}")
+                expected = {f"/article/{post['slug']}/" for post in matching}
+                actual = {link for link in page.links if link.startswith("/article/")}
+                if actual != expected:
+                    errors.append(f"Category article link mismatch: {slug}")
+                schemas = {json.loads(block).get("@type") for block in page.json_ld_blocks}
+                if not {"CollectionPage", "BreadcrumbList"}.issubset(schemas):
+                    errors.append(f"Missing category structured data: {slug}")
+                markup = open(fp, encoding="utf-8").read()
+                if f'data-category="{label}"' not in markup:
+                    errors.append(f"Missing category filter binding: {slug}")
+        except Exception as exc:
+            errors.append(f"Category validation failed: {exc}")
+
     # 5. Internal link & #hash anchor check
     checked_links = 0
     for fp, parser in parsed_pages.items():
@@ -555,3 +589,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

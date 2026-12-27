@@ -122,6 +122,94 @@ TOP_10_CALCS = [
 ]
 
 
+
+# Keep the same labels as the legacy category filter. The routes are always
+# generated; empty desks remain noindex and are omitted from the XML sitemap.
+CATEGORY_PAGES = {
+    "Finance": ("finance", "Finance News & Guides", "Browse IndiDesk finance news, tax updates, savings and personal finance guides."),
+    "News": ("news", "Latest News", "Browse the latest news reports and current affairs updates from IndiDesk."),
+    "Politics": ("politics", "Politics & Elections", "Browse politics, election news and political explainers from IndiDesk."),
+    "Tech": ("technology", "Technology News & Guides", "Browse technology news, digital safety guides and public digital platform explainers."),
+    "Govt Schemes": ("government-schemes", "Government Schemes", "Browse government scheme updates, eligibility information and citizen guides from IndiDesk."),
+    "India": ("india", "India & National News", "Browse national news, public policy updates and India-focused reporting from IndiDesk."),
+    "Sports": ("sports", "Sports News", "Browse sports news, match reports and updates from IndiDesk."),
+    "Entertainment": ("entertainment", "Entertainment News", "Browse entertainment, cinema and film news from IndiDesk."),
+}
+
+
+def category_posts(posts: list[dict], label: str) -> list[dict]:
+    return [p for p in posts if label in p["labels"] or p["category"] == label]
+
+
+def build_category_pages(posts: list[dict]) -> None:
+    # Reuse the existing category template: CSS, sidebar, language switch and
+    # OneSignal are shared with the search page, not duplicated in a new design.
+    with open(os.path.join(ROOT, "category", "index.html"), encoding="utf-8") as f:
+        template = f.read()
+    for label, (slug, title, description) in CATEGORY_PAGES.items():
+        matching = category_posts(posts, label)
+        canonical = f"{SITE_URL}/{slug}/"
+        title_text = f"{title} – IndiDesk.in"
+        breadcrumb = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": label, "item": canonical},
+            ],
+        }
+        collection = {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": title_text,
+            "description": description,
+            "url": canonical,
+            "inLanguage": "en-IN",
+        }
+        metadata = (
+            f'<meta property="og:type" content="website"/>\n  '
+            f'<meta property="og:title" content="{html.escape(title_text)}"/>\n  '
+            f'<meta property="og:description" content="{html.escape(description)}"/>\n  '
+            f'<meta property="og:url" content="{canonical}"/>\n  '
+            f'<meta property="og:image" content="{SITE_URL}/assets/indidesk-og.jpg"/>\n  '
+            f'<meta name="twitter:card" content="summary_large_image"/>\n  '
+            f'<script type="application/ld+json">{json.dumps(collection, ensure_ascii=False)}</script>\n  '
+            f'<script type="application/ld+json">{json.dumps(breadcrumb, ensure_ascii=False)}</script>'
+        )
+        if not matching:
+            metadata += '\n  <meta name="robots" content="noindex,follow"/>'
+        cards = "".join(make_post_card(p) for p in matching)
+        if not cards:
+            cards = '<div class="empty-state" style="grid-column:1/-1;"><p>No articles published in this section yet.</p><a href="/">Back to Home</a></div>'
+        page = template.replace(
+            "<title>Browse Sections &amp; Search – IndiDesk.in</title>",
+            f"<title>{html.escape(title_text)}</title>",
+        ).replace(
+            '<meta name="description" content="Browse India news, business &amp; finance guides, tech updates, job vacancies, and govt schemes on IndiDesk.in."/>',
+            f'<meta name="description" content="{html.escape(description)}"/>',
+        ).replace(
+            '<meta name="robots" content="noindex,follow"/>', metadata,
+        ).replace(
+            f'<link rel="canonical" href="{SITE_URL}/category/"/>',
+            f'<link rel="canonical" href="{canonical}"/>',
+        ).replace(
+            '<h1 id="id-cat-heading">Latest Updates</h1>',
+            f'<h1 id="id-cat-heading">{html.escape(label)}</h1>',
+        ).replace(
+            '<div class="posts-grid" id="id-cat-results"></div>',
+            f'<div class="posts-grid" id="id-cat-results" data-category="{html.escape(label)}">{cards}</div>',
+        ).replace(
+            '<div class="col-head" style="margin-bottom:16px;">',
+            f'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/" data-i18n="nav_home">Home</a><span>›</span><span id="id-cat-breadcrumb">{html.escape(label)}</span></nav>\n          <div class="col-head" style="margin-bottom:16px;">',
+        )
+        for dest_label, (dest_slug, _, _) in CATEGORY_PAGES.items():
+            page = page.replace(f'href="/category/?label={quote(dest_label)}"', f'href="/{dest_slug}/"')
+        out_dir = os.path.join(ROOT, slug)
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
+
+
 def cat_class(cat: str) -> str:
     return {
         "Finance": "c-fin",
@@ -580,10 +668,10 @@ def build_homepage(posts: list[dict]) -> None:
         return [p for p in posts if label in p["labels"] or p["category"] == label]
 
     cat_grid_html = "".join([
-        build_ed_cat_card("India & National News", "desk_india", "crimson", "/category/?label=India", "ed-cat-india", by_label("India"), "Verified India reports appear here."),
-        build_ed_cat_card("Politics & Elections", "desk_politics", "politics", "/category/?label=Politics", "ed-cat-politics", by_label("Politics"), "Verified election updates appear here."),
-        build_ed_cat_card("Business & Finance", "desk_finance", "blue", "/category/?label=Finance", "ed-cat-finance", by_label("Finance"), "RBI rules, tax slabs & SIP guides appear here."),
-        build_ed_cat_card("Technology", "desk_tech", "indigo", "/category/?label=Tech", "ed-cat-tech", by_label("Tech"), "Digital safety & public tech guides appear here."),
+        build_ed_cat_card("India & National News", "desk_india", "crimson", "/india/", "ed-cat-india", by_label("India"), "Verified India reports appear here."),
+        build_ed_cat_card("Politics & Elections", "desk_politics", "politics", "/politics/", "ed-cat-politics", by_label("Politics"), "Verified election updates appear here."),
+        build_ed_cat_card("Business & Finance", "desk_finance", "blue", "/finance/", "ed-cat-finance", by_label("Finance"), "RBI rules, tax slabs & SIP guides appear here."),
+        build_ed_cat_card("Technology", "desk_tech", "indigo", "/technology/", "ed-cat-tech", by_label("Tech"), "Digital safety & public tech guides appear here."),
     ])
 
     website_ld = {
@@ -649,7 +737,7 @@ def build_homepage(posts: list[dict]) -> None:
           <div>
             <div class="col-head crimson">
               <h2 data-i18n="top_headlines">Top Headlines</h2>
-              <a class="col-more" data-i18n="more_link" href="/category/?label=News">More →</a>
+              <a class="col-more" data-i18n="more_link" href="/news/">More →</a>
             </div>
             <ol class="numbered-headlines" id="id-top-headlines">{hl_html}</ol>
           </div>
@@ -702,7 +790,7 @@ def build_homepage(posts: list[dict]) -> None:
       <div class="container">
         <div class="col-head teal">
           <h2 data-i18n="nav_sch_full">Government Schemes</h2>
-          <a class="col-more" data-i18n="view_all" href="/category/?label=Govt%20Schemes">View All →</a>
+          <a class="col-more" data-i18n="view_all" href="/government-schemes/">View All →</a>
         </div>
         <div class="jobs-scheme-grid">
           <a class="js-link-card teal" href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/"><span data-i18n="gs_pmk">PM-KISAN Eligibility &amp; e-KYC</span><span>→</span></a>
@@ -798,6 +886,12 @@ def build_sitemap(posts: list[dict]) -> None:
             "    </image:image>",
             "  </url>",
         ])
+    for label, (slug, _, _) in CATEGORY_PAGES.items():
+        matching = category_posts(posts, label)
+        if matching:
+            # Membership and article updates determine the section's lastmod.
+            lm = max(p.get("updated", p["date"]) for p in matching)
+            lines.append(f'  <url><loc>{SITE_URL}/{slug}/</loc><lastmod>{lm}</lastmod><priority>0.8</priority></url>')
     for t, prio in TRUST_SLUGS:
         lm = file_lastmod(os.path.join(t, "index.html"), latest_date)
         lines.append(f'  <url><loc>{SITE_URL}/{t}/</loc><lastmod>{lm}</lastmod><priority>{prio}</priority></url>')
@@ -871,6 +965,7 @@ def main() -> None:
     build_article_pages(posts)
     build_legacy_article_index(posts)
     build_homepage(posts)
+    build_category_pages(posts)
     build_sitemap(posts)
     build_news_sitemap(posts)
     build_feed(posts)

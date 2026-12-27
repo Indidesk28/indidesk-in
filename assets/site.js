@@ -243,6 +243,17 @@
     'Entertainment': 'मनोरंजन'
   };
 
+  var categoryRoutes = {
+    'Finance': '/finance/', 'News': '/news/', 'Politics': '/politics/',
+    'Tech': '/technology/', 'Govt Schemes': '/government-schemes/',
+    'India': '/india/', 'Sports': '/sports/', 'Entertainment': '/entertainment/'
+  };
+
+  function categoryHref(label) {
+    return Object.prototype.hasOwnProperty.call(categoryRoutes, label)
+      ? categoryRoutes[label] : '/category/?label=' + encodeURIComponent(label);
+  }
+
   function catLabel(cat) {
     return (curLang === 'hi' && catNamesHi[cat]) ? catNamesHi[cat] : cat;
   }
@@ -294,17 +305,17 @@
       '<div class="nav-bar"><div class="container nav-inner">' +
         '<nav class="primary-nav" aria-label="Primary navigation">' +
           '<a href="/" data-i18n="nav_home">Home</a>' +
-          '<div class="nav-item"><a href="/category/?label=News"><span data-i18n="nav_news">News</span><span class="nav-caret">▾</span></a>' +
-            '<div class="nav-dd-menu"><a href="/category/?label=News" data-i18n="dd_latest_news">Latest News</a><a href="/category/?label=India" data-i18n="dd_india_nat">India &amp; National</a><a href="/article/" data-i18n="dd_all_articles">All Articles Archive</a></div></div>' +
-          '<a href="/category/?label=Politics" data-i18n="nav_politics">Politics</a>' +
-          '<a href="/category/?label=Finance" data-i18n="nav_business">Business</a>' +
-          '<div class="nav-item"><a href="/category/?label=Finance"><span data-i18n="nav_fin_short">Finance</span><span class="nav-caret">▾</span></a>' +
+          '<div class="nav-item"><a href="/news/"><span data-i18n="nav_news">News</span><span class="nav-caret">▾</span></a>' +
+            '<div class="nav-dd-menu"><a href="/news/" data-i18n="dd_latest_news">Latest News</a><a href="/india/" data-i18n="dd_india_nat">India &amp; National</a><a href="/article/" data-i18n="dd_all_articles">All Articles Archive</a></div></div>' +
+          '<a href="/politics/" data-i18n="nav_politics">Politics</a>' +
+          '<a href="/finance/" data-i18n="nav_business">Business</a>' +
+          '<div class="nav-item"><a href="/finance/"><span data-i18n="nav_fin_short">Finance</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/article/rbi-100-daily-compensation-failed-upi-payments/" data-i18n="dd_rbi_upi">RBI ₹100/Day UPI Rule</a><a href="/article/income-tax-fy-2026-27-new-vs-old-regime/" data-i18n="dd_inc_tax">Income Tax FY 26-27</a><a href="/article/small-savings-rates-q3-fy-2026-27/" data-i18n="dd_ssr_q3">Small Savings Rates Q3</a><a href="/article/step-up-sip-vs-regular-sip-guide/" data-i18n="dd_sip_stepup">SIP &amp; Step-Up Guide</a><a href="/article/how-to-reduce-home-loan-interest-prepayment/" data-i18n="dd_hl_prepay">Home Loan Prepayment</a></div></div>' +
           '<div class="nav-item"><a href="/jobs/"><span data-i18n="nav_jobs_full">Government Jobs</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/jobs/" data-i18n="dd_all_portals">All Official Portals</a><a href="/jobs/#ssc" data-i18n="dd_ssc">SSC Recruitment</a><a href="/jobs/#upsc" data-i18n="dd_upsc">UPSC Recruitment</a><a href="/jobs/#railway" data-i18n="dd_rrb">Railway (RRB) Jobs</a><a href="/jobs/#banking" data-i18n="dd_bank">Banking (IBPS / SBI)</a><a href="/jobs/#odisha" data-i18n="dd_odisha">Odisha Govt Jobs</a></div></div>' +
-          '<div class="nav-item"><a href="/category/?label=Govt%20Schemes"><span data-i18n="nav_sch_full">Government Schemes</span><span class="nav-caret">▾</span></a>' +
-            '<div class="nav-dd-menu"><a href="/category/?label=Govt%20Schemes" data-i18n="dd_all_schemes">All Schemes</a><a href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/" data-i18n="dd_pmk">PM-KISAN Guide</a><a href="/article/small-savings-rates-q3-fy-2026-27/" data-i18n="dd_ssr">Small Savings Rates</a><a href="/article/india-public-digital-platforms-citizens/" data-i18n="dd_myscheme">myScheme &amp; UMANG</a><a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="dd_nsp">Scholarships (NSP) ↗</a></div></div>' +
-          '<a href="/category/?label=Tech" data-i18n="nav_tech_full">Technology</a>' +
+          '<div class="nav-item"><a href="/government-schemes/"><span data-i18n="nav_sch_full">Government Schemes</span><span class="nav-caret">▾</span></a>' +
+            '<div class="nav-dd-menu"><a href="/government-schemes/" data-i18n="dd_all_schemes">All Schemes</a><a href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/" data-i18n="dd_pmk">PM-KISAN Guide</a><a href="/article/small-savings-rates-q3-fy-2026-27/" data-i18n="dd_ssr">Small Savings Rates</a><a href="/article/india-public-digital-platforms-citizens/" data-i18n="dd_myscheme">myScheme &amp; UMANG</a><a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="dd_nsp">Scholarships (NSP) ↗</a></div></div>' +
+          '<a href="/technology/" data-i18n="nav_tech_full">Technology</a>' +
           '<div class="nav-item"><a href="/jobs/#admit-cards"><span data-i18n="nav_edu">Education</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/jobs/#admit-cards" data-i18n="dd_admit">Admit Cards</a><a href="/jobs/#results" data-i18n="dd_results">Exam Results &amp; Keys</a><a href="/jobs/#scholarships" data-i18n="dd_nsp_short">Scholarships (NSP)</a><a href="/age-calculator/" data-i18n="dd_age">Exam Age Calculator</a></div></div>' +
           '<div class="nav-item"><a href="/calculators/" class="nav-calc"><span data-i18n="nav_calc">Calculators</span><span class="nav-caret">▾</span></a>' +
@@ -326,10 +337,10 @@
         '<div class="drawer-body">' +
           '<form action="/category/" class="drawer-search" method="get"><input data-i18n-placeholder="search_ph" id="drawer-search-input" name="q" placeholder="Search news, jobs..." type="search"/><button data-i18n="go_btn" type="submit">Go</button></form>' +
           '<nav class="drawer-nav">' +
-            '<a href="/" data-i18n="nav_home">Home</a><a href="/category/?label=News" data-i18n="nav_news">News</a><a href="/category/?label=India" data-i18n="nav_india">India</a>' +
-            '<a href="/category/?label=Politics" data-i18n="nav_politics_full">Politics &amp; Elections</a><a href="/category/?label=Finance" data-i18n="nav_fin">Business &amp; Finance</a><a href="/category/?label=Tech" data-i18n="nav_tech_full">Technology</a>' +
-            '<a href="/jobs/" data-i18n="nav_jobs_full">Government Jobs</a><a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch_full">Government Schemes</a><a href="/jobs/#admit-cards" data-i18n="nav_edu_full">Education &amp; Results</a>' +
-            '<a href="/calculators/" data-i18n="nav_calc_109">Calculators (109)</a><a href="/category/?label=Sports" data-i18n="nav_sports">Sports</a><a href="/category/?label=Entertainment" data-i18n="nav_ent">Entertainment</a>' +
+            '<a href="/" data-i18n="nav_home">Home</a><a href="/news/" data-i18n="nav_news">News</a><a href="/india/" data-i18n="nav_india">India</a>' +
+            '<a href="/politics/" data-i18n="nav_politics_full">Politics &amp; Elections</a><a href="/finance/" data-i18n="nav_fin">Business &amp; Finance</a><a href="/technology/" data-i18n="nav_tech_full">Technology</a>' +
+            '<a href="/jobs/" data-i18n="nav_jobs_full">Government Jobs</a><a href="/government-schemes/" data-i18n="nav_sch_full">Government Schemes</a><a href="/jobs/#admit-cards" data-i18n="nav_edu_full">Education &amp; Results</a>' +
+            '<a href="/calculators/" data-i18n="nav_calc_109">Calculators (109)</a><a href="/sports/" data-i18n="nav_sports">Sports</a><a href="/entertainment/" data-i18n="nav_ent">Entertainment</a>' +
           '</nav>' +
           '<div class="drawer-label" data-i18n="lang_title">Language</div>' +
           '<div class="drawer-lang-row"><button class="lang-btn active" data-lang-btn="en" type="button">English</button><button class="lang-btn" data-lang-btn="hi" type="button">हिंदी</button></div>' +
@@ -371,11 +382,11 @@
           '</div>' +
         '</div>' +
         '<div class="footer-col"><h4 data-i18n="footer_sections">Sections</h4><ul class="footer-links">' +
-          '<li><a href="/category/?label=India" data-i18n="nav_india">India</a></li><li><a href="/category/?label=News" data-i18n="nav_news">News</a></li>' +
-          '<li><a href="/category/?label=Politics" data-i18n="nav_politics_full">Politics &amp; Elections</a></li><li><a href="/category/?label=Finance" data-i18n="nav_fin">Business &amp; Finance</a></li>' +
-          '<li><a href="/category/?label=Tech" data-i18n="nav_tech_full">Technology</a></li><li><a href="/jobs/" data-i18n="nav_jobs_full">Government Jobs</a></li>' +
-          '<li><a href="/category/?label=Govt%20Schemes" data-i18n="nav_sch_full">Government Schemes</a></li><li><a href="/jobs/#admit-cards" data-i18n="nav_edu_full">Education &amp; Results</a></li>' +
-          '<li><a href="/category/?label=Sports" data-i18n="nav_sports">Sports</a></li><li><a href="/category/?label=Entertainment" data-i18n="nav_ent">Entertainment</a></li>' +
+          '<li><a href="/india/" data-i18n="nav_india">India</a></li><li><a href="/news/" data-i18n="nav_news">News</a></li>' +
+          '<li><a href="/politics/" data-i18n="nav_politics_full">Politics &amp; Elections</a></li><li><a href="/finance/" data-i18n="nav_fin">Business &amp; Finance</a></li>' +
+          '<li><a href="/technology/" data-i18n="nav_tech_full">Technology</a></li><li><a href="/jobs/" data-i18n="nav_jobs_full">Government Jobs</a></li>' +
+          '<li><a href="/government-schemes/" data-i18n="nav_sch_full">Government Schemes</a></li><li><a href="/jobs/#admit-cards" data-i18n="nav_edu_full">Education &amp; Results</a></li>' +
+          '<li><a href="/sports/" data-i18n="nav_sports">Sports</a></li><li><a href="/entertainment/" data-i18n="nav_ent">Entertainment</a></li>' +
         '</ul></div>' +
         '<div class="footer-col"><h4 data-i18n="nav_calc">Calculators</h4><ul class="footer-links">' +
           '<li><a href="/emi-calculator/" data-i18n="calc_emi">EMI Calculator</a></li><li><a href="/sip-calculator/" data-i18n="calc_sip">SIP Calculator</a></li>' +
@@ -488,7 +499,7 @@
       '<div class="post-card-bar ' + cls + '"></div>' +
       '<div class="post-card-body">' +
         '<div class="post-labels">' + p.labels.slice(0, 2).map(function (l) {
-          return '<a class="label-tag ' + catClass(l) + '" href="/category/?label=' + encodeURIComponent(l) + '">' + catLabel(l) + '</a>';
+          return '<a class="label-tag ' + catClass(l) + '" href="' + categoryHref(l) + '">' + catLabel(l) + '</a>';
         }).join('') + '</div>' +
         '<h3 class="post-card-title"><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></h3>' +
         '<p class="post-card-snippet">' + p.excerpt[curLang] + '</p>' +
@@ -591,8 +602,11 @@
     var catGrid = document.getElementById('id-cat-results');
     if (catGrid) {
       var params = new URLSearchParams(window.location.search);
-      var lbl = params.get('label') || '';
-      var q = (params.get('q') || '').trim().toLowerCase();
+      var deskLabel = catGrid.getAttribute('data-category');
+      var lbl = deskLabel || params.get('label') || '';
+      var q = deskLabel ? '' : (params.get('q') || '').trim().toLowerCase();
+      var breadcrumb = document.getElementById('id-cat-breadcrumb');
+      if (breadcrumb) breadcrumb.textContent = catLabel(lbl);
       var titleEl = document.getElementById('id-cat-heading');
       var filtered = posts.filter(function (p) {
         var okL = !lbl || p.labels.indexOf(lbl) >= 0 || p.category === lbl;
@@ -630,10 +644,10 @@
       var post = posts.find(function (p) { return p.slug === slug; }) || posts[0];
       document.title = post.title[curLang] + ' – IndiDesk.in';
       document.getElementById('id-art-bc-cat').textContent = catLabel(post.category);
-      document.getElementById('id-art-bc-cat').href = '/category/?label=' + encodeURIComponent(post.category);
+      document.getElementById('id-art-bc-cat').href = categoryHref(post.category);
       document.getElementById('id-art-bc-title').textContent = post.title[curLang];
       document.getElementById('id-art-labels').innerHTML = post.labels.map(function (l) {
-        return '<a class="label-tag ' + catClass(l) + '" href="/category/?label=' + encodeURIComponent(l) + '">' + catLabel(l) + '</a>';
+        return '<a class="label-tag ' + catClass(l) + '" href="' + categoryHref(l) + '">' + catLabel(l) + '</a>';
       }).join('');
       document.getElementById('id-art-title').textContent = post.title[curLang];
       var sfEl = document.getElementById('id-art-standfirst');
@@ -890,4 +904,5 @@
     } catch (e) {}
   });
 })();
+
 
