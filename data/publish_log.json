@@ -122,5 +122,27 @@
     "category": null,
     "sourcesCount": 0,
     "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T20:32:00+05:30",
+    "slot": "20:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "salman-khan-monster-title-glimpse-release-date-may-27-2027",
+    "category": "Entertainment",
+    "sourcesCount": 3,
+    "notes": "Verified against The Indian Express, ANI News, and The Economic Times (Dec 27, 2026)."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T20:32:00+05:30",
+    "slot": "20:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]
