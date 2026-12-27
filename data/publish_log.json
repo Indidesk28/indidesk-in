@@ -56,5 +56,27 @@
     "category": "India",
     "sourcesCount": 5,
     "notes": "Verified against The Hindu, LiveMint/PTI, Business Standard, and Economic Times (Dec 27)."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T15:32:00+05:30",
+    "slot": "15:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "ind-vs-sl-3rd-t20i-pune-december-27-2026-squads-live-streaming",
+    "category": "Sports",
+    "sourcesCount": 5,
+    "notes": "Verified against BCCI.tv, India Today, LiveMint, The Hans India, and ICC (Dec 27)."
+  },
+  {
+    "date": "2026-12-27",
+    "timestampIst": "2026-12-27T15:32:00+05:30",
+    "slot": "15:30",
+    "postRole": "post2",
+    "status": "published",
+    "slug": "petrapole-benapole-border-security-hasina-arrest-warning-dec-27-2026",
+    "category": "News",
+    "sourcesCount": 5,
+    "notes": "Verified against The Hindu (2 reports), The Guardian, New Indian Express, and India Today (Dec 27)."
   }
 ]
