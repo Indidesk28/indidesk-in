@@ -1,0 +1,11 @@
+/* Only the original canonical calculator widgets. */
+#seo-calc-mount .sc-grid>*{min-width:0}
+#seo-calc-mount .sc-res-val{display:block;overflow-wrap:anywhere}
+#seo-calc-mount .sc-stat{flex-wrap:wrap;overflow-wrap:anywhere}
+#seo-calc-mount .sc-leg{flex-wrap:wrap}
+#seo-calc-mount #sc-note{font-size:13px;line-height:1.5;margin:14px 0;color:#475569}
+#seo-calc-mount .currency-actions{display:flex;gap:8px;flex-wrap:wrap}
+#seo-calc-mount button{font:inherit;font-size:13px;font-weight:600;min-height:42px;padding:8px 12px;border:1px solid #a1b1c3;border-radius:7px;color:#101d35;background:white;cursor:pointer}
+#seo-calc-mount #sc-copy{background:#174f68;color:white;border-color:#174f68}
+#seo-calc-mount button:disabled{opacity:.5;cursor:default}
+#seo-calc-mount [role=status]{font-size:13px;margin:6px 0 0;overflow-wrap:anywhere}

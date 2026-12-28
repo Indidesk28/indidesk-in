@@ -1,0 +1,10 @@
+.general-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:8px 0 20px}
+.general-fields .full{grid-column:1/-1}
+.general-fields label{margin:8px 0 5px}
+.general-fields select{width:100%;background:white;border:1px solid #92a3b8;border-radius:8px;min-height:48px;padding:10px;font:inherit}
+.general-fields input{min-width:0}
+.general-example{background:#f5f7fa;border:1px solid #d7e0ea;border-radius:9px;padding:14px 18px}
+.general-example dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 12px;margin:12px 0}
+.general-example dt{font-weight:600;overflow-wrap:anywhere}.general-example dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.general-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:12px 0;padding-left:18px}
+@media(max-width:560px){.general-fields,.general-related{grid-template-columns:1fr}}

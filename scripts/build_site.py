@@ -71,7 +71,7 @@ SIDEBAR_HTML = '''        <aside class="sidebar">
           </div>
           <div class="side-card">
             <div class="col-head crimson"><h3 data-i18n="side_about_title">About IndiDesk</h3></div>
-            <p class="side-note" data-i18n="side_about_text">IndiDesk.in delivers fast, verified, fearless news alongside practical finance guides, job alerts, govt scheme explainers, and 109 free calculators in English and Hindi.</p>
+            <p class="side-note" data-i18n="side_about_text">IndiDesk.in delivers fast, verified, fearless news alongside practical finance guides, job alerts, govt scheme explainers, and free calculators in English and Hindi.</p>
           </div>
         </aside>'''
 
@@ -93,7 +93,12 @@ CALC_SLUGS = [
     "age-calculator",
     "compound-interest-calculator",
     "inflation-calculator",
+    "inr-to-words",
+    "words-to-inr",
 ]
+# Standalone general calculators are generated separately; leave the news builder's article logic unchanged.
+with open(os.path.join(ROOT, "calculators", "standalone-slugs.json"), encoding="utf-8") as calc_registry:
+    CALC_SLUGS.extend("calculators/" + slug for slug in json.load(calc_registry))
 
 TRUST_SLUGS = [
     ("jobs", "0.9"),
@@ -518,7 +523,7 @@ def build_article_pages(posts: list[dict]) -> None:
             f'<span class="pn-lbl" data-i18n="next_story">Next Story →</span>'
             f'<span class="pn-title">{html.escape(newer_post["title"]["en"])}</span></a>'
             if newer_post
-            else '<a class="pn-link next" href="/calculators/"><span class="pn-lbl" data-i18n="tools_hub">Tools Hub</span><span class="pn-title" data-i18n="open_109_calcs">Open 109 Free Calculators →</span></a>'
+            else '<a class="pn-link next" href="/calculators/"><span class="pn-lbl" data-i18n="tools_hub">Tools Hub</span><span class="pn-title" data-i18n="open_109_calcs">Open Free Calculators →</span></a>'
         )
 
         share_url = quote(canonical, safe="")
@@ -823,17 +828,17 @@ def build_homepage(posts: list[dict]) -> None:
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>IndiDesk.in – Indian News, Finance, Calculators, Jobs &amp; Govt Schemes</title>
-  <meta name="description" content="IndiDesk.in is an Indian news, finance &amp; information portal featuring verified news, 109 free financial calculators, govt job portals, schemes, and education updates in English and Hindi."/>
+  <meta name="description" content="IndiDesk.in is an Indian news, finance &amp; information portal featuring verified news, free financial and general calculators, govt job portals, schemes, and education updates in English and Hindi."/>
   <meta name="robots" content="index,follow,max-image-preview:large"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="IndiDesk.in"/>
   <meta property="og:title" content="IndiDesk.in – Fast. Verified. Fearless News."/>
-  <meta property="og:description" content="Indian News, Finance &amp; Information Portal — verified reporting, 109 calculators, govt jobs &amp; schemes."/>
+  <meta property="og:description" content="Indian News, Finance &amp; Information Portal — verified reporting, free calculators, govt jobs &amp; schemes."/>
   <meta property="og:image" content="{SITE_URL}/assets/indidesk-og.jpg"/>
   <meta property="og:url" content="{SITE_URL}/"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="IndiDesk.in – Fast. Verified. Fearless News."/>
-  <meta name="twitter:description" content="Indian News, Finance &amp; Information Portal — verified reporting, 109 calculators, govt jobs &amp; schemes."/>
+  <meta name="twitter:description" content="Indian News, Finance &amp; Information Portal — verified reporting, free calculators, govt jobs &amp; schemes."/>
   <meta name="twitter:image" content="{SITE_URL}/assets/indidesk-og.jpg"/>
   <meta name="theme-color" content="#101D35"/>
   <link rel="icon" href="/favicon.ico" sizes="any"/>
@@ -885,7 +890,7 @@ def build_homepage(posts: list[dict]) -> None:
       <div class="container">
         <div class="col-head teal">
           <h2 data-i18n="home_calc_title">Financial Calculators</h2>
-          <a class="col-more" data-i18n="all_109_cta" href="/calculators/">All 109 Tools →</a>
+          <a class="col-more" data-i18n="all_109_cta" href="/calculators/">All Calculator Tools →</a>
         </div>
         <div class="calc-hub-grid">{calc_tiles_html}</div>
       </div>
@@ -1064,7 +1069,7 @@ def build_feed(posts: list[dict]) -> None:
         "    <title>IndiDesk.in – Fast. Verified. Fearless News.</title>",
         f"    <link>{SITE_URL}/</link>",
         f'    <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>',
-        "    <description>Indian News, Finance &amp; Information Portal — verified reporting, 109 calculators, govt jobs &amp; schemes.</description>",
+        "    <description>Indian News, Finance &amp; Information Portal — verified reporting, free calculators, govt jobs &amp; schemes.</description>",
         "    <language>en-in</language>",
     ]
     for p in posts:
