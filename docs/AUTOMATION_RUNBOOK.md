@@ -67,10 +67,10 @@ git checkout backup-pre-automation-upgrade
 4. Prepare original, useful, and accurate content.
 5. Prepare accurate English and Hindi versions.
 6. Generate unique SEO titles (50–60 chars target, max 70) and meta descriptions (120–165 chars, 140–160 ideal).
-7. Select a genuine, relevant, legally usable photograph (Wikimedia Commons CC/PD/OGL, authorized press/official release) for real-world news — never generate fake portraits of public figures or assume Google Images are free. Use clean contextual illustrations only for conceptual guides when no licensed photo applies.
+7. Select a genuine, relevant, legally usable photograph (Wikimedia Commons CC/PD/OGL, authorized press/official release) for real-world news — never generate fake portraits of public figures or assume Google Images are free. Use clearly labelled AI-generated contextual illustrations for generic news and conceptual guides when suitable; never imply an illustration documents an actual person, location or event. Prefer genuine licensed photographs for specific public figures or events.
 8. Optimize the thumbnail to `1200×675` WebP (`< 150 KB`), preserving natural proportions with no upscaling or unnecessary text overlays.
-9. Add `thumbAlt`, `thumbCredit`, `thumbLicense`, `thumbLicenseUrl`, and `thumbSourceUrl` (plus `thumbIsLicensedPhoto: true` for licensed photos).
-10. Add relevant internal links (articles, categories, calculators) and authoritative external source links.
+9. For licensed photos, retain `thumbAlt`, `thumbCredit`, `thumbLicense`, `thumbLicenseUrl`, `thumbSourceUrl` and `thumbIsLicensedPhoto: true`, including any required archive or modification disclosure. For AI-generated contextual illustrations, set `thumbIsAiGenerated: true` (not `thumbIsLicensedPhoto: true`), and describe the illustration in `thumbAlt`. Never invent attribution or omit licence-required credit.
+10. Add relevant internal links (articles, categories, calculators) and authoritative external source links. Research and synthesize independently in original wording; attribute quotations, exclusive reporting, allegations and reported claims inline with direct links in both languages. A separate reference section is optional if the inline links cover the material sources; when needed, use a concise Sources / स्रोत list with descriptive link labels. Retain all existing citations and official application links.
 11. Generate connected structured data (`Organization`, `Person`, `Team IndiDesk`, `Article`/`NewsArticle`, `BreadcrumbList`, optional `FAQPage`).
 12. Run `python3 scripts/check_future_draft.py <draft.json>` (isolated gate) plus `build_site.py` and `validate_site.py`.
 13. Obtain manual editorial review and approval (`editorialApproved: true`).
