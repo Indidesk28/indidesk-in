@@ -88,7 +88,8 @@ try:
             language(page, "en", width)
             expect(page.locator("#ich-ws-title")).to_have_text("EMI Calculator")
             verify(page, f"{width}px preserved EMI hash")
-            visit(page, "/calculators/#inflation")
+            page.goto(BASE + "/calculators/#inflation")
+            page.wait_for_url(BASE + "/inflation-calculator/", wait_until="load")
             assert page.url == BASE + "/inflation-calculator/"
             verify(page, f"{width}px preserved inflation redirect")
             assert not errors, errors
