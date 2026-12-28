@@ -41,7 +41,7 @@
       },
       calc(v,lang='en'){
         const h=lang==='hi';
-        try{const out=this.calculate(v);return {mainLbl:h?'परिणाम':'Result',mainVal:fmt(out.value)+(out.unit?' '+out.unit:''),stats:[],note:h?descHi:desc};}
+        try{const out=this.calculate(v);if(out.calendar)return datePresentation(out,lang);return {mainLbl:h?'परिणाम':'Result',mainVal:fmt(out.value)+(out.unit?' '+out.unit:''),stats:[],note:h?descHi:desc};}
         catch(e){return {mainLbl:h?'अमान्य मान':'Invalid input',mainVal:'—',stats:[],note:h?'सभी मान और उनकी सीमाएँ जाँचें।':'Check all values and their allowed ranges.'};}
       }};
     tools.push(tool);examples.push({id,expected});
@@ -164,7 +164,42 @@
   const day=86400000,dt=s=>Date.parse(s),iso=x=>{const s=new Date(x).toISOString();requireThat(/^\d{4}-/.test(s)&&!s.startsWith('0000-'));return s.slice(0,10);};
   const dates=[date('a','Start date','प्रारंभ की तारीख','2024-02-28'),date('b','End date','अंत की तारीख','2024-03-02')];
   const days=(a,b)=>(dt(b)-dt(a))/day;
-  add('time','days-between','Days between dates','दो तारीखों के बीच दिन','Signed calendar days; excludes the start date.','कैलेंडर दिनों का अंतर; प्रारंभ दिन शामिल नहीं।',dates,v=>r(days(v.a,v.b),'d'),3);
+  // Date duration is based on actual calendar months, clamped to the last
+  // day of the destination month when the start day does not exist there.
+  function monthAnchor(start,months){
+    const d=new Date(start),dayOfMonth=d.getUTCDate();
+    d.setUTCDate(1);
+    d.setUTCMonth(d.getUTCMonth()+months);
+    const last=new Date(d);
+    last.setUTCMonth(last.getUTCMonth()+1,0);
+    d.setUTCDate(Math.min(dayOfMonth,last.getUTCDate()));
+    return d.getTime();
+  }
+  function dateDuration(a,b){
+    const value=days(a,b),total=Math.abs(value),start=Math.min(dt(a),dt(b)),end=Math.max(dt(a),dt(b));
+    const first=new Date(start),last=new Date(end);
+    let months=(last.getUTCFullYear()-first.getUTCFullYear())*12+last.getUTCMonth()-first.getUTCMonth();
+    if(monthAnchor(start,months)>end)months--;
+    const remainingDays=(end-monthAnchor(start,months))/day;
+    return {value,unit:'d',calendar:{weeks:Math.floor(total/7),weekDays:total%7,months,remainingDays,years:Math.floor(months/12),yearMonths:months%12}};
+  }
+  function datePresentation(out,lang){
+    const hi=lang==='hi',c=out.calendar,negative=out.value<0;
+    const unit=(value,one,many,hindi)=>fmt(value)+' '+(hi?hindi:value===1?one:many);
+    const D=v=>unit(v,'day','days','दिन'),W=v=>unit(v,'week','weeks','सप्ताह'),M=v=>unit(v,'month','months','महीने'),Y=v=>unit(v,'year','years','वर्ष');
+    const signed=parts=>negative?'−('+parts.join(', ')+')':parts.join(', ');
+    const mainLbl=hi?'कुल दिन':'Total days';
+    const mainVal=(negative?'−':'')+D(Math.abs(out.value));
+    const stats=[
+      [hi?'कुल सप्ताह':'Total weeks',signed([W(c.weeks),D(c.weekDays)])],
+      [hi?'कैलेंडर महीने':'Calendar months',signed([M(c.months),D(c.remainingDays)])],
+      [hi?'कैलेंडर वर्ष':'Calendar years',signed([Y(c.years),M(c.yearMonths),D(c.remainingDays)])]
+    ];
+    const basis=hi?'प्रारंभ की तारीख नहीं गिनी जाती। छोटे महीने में अंतिम वैध तारीख ली जाती है।':'Start date excluded. For shorter months, the last valid date is used.';
+    const note=negative?(hi?'अंतिम तारीख प्रारंभ से पहले है; इसलिए अंतर ऋणात्मक है। ':'End date is before the start date, so the duration is negative. ')+basis:basis;
+    return {mainLbl,mainVal,stats,note,copyText:[[mainLbl,mainVal],...stats].map(([k,v])=>k+': '+v).join('\n')};
+  }
+  add('time','days-between','Days between dates','दो तारीखों के बीच दिन','Calculate total days, full weeks with remaining days, calendar months and calendar years between two dates.','दो तारीखों के बीच कुल दिन, पूरे सप्ताह और शेष दिन, कैलेंडर महीने और वर्ष की गणना करें।',dates,v=>dateDuration(v.a,v.b),3);
   add('time','weeks-between','Weeks between dates','दो तारीखों के बीच सप्ताह','Calendar day difference divided by seven.','कैलेंडर दिन अंतर को सात से भाग दें।',dates,v=>r(days(v.a,v.b)/7,'wk'),3/7);
   add('time','add-days','Add days to date','तारीख में दिन जोड़ें','Add a signed number of calendar days.','तारीख में धनात्मक या ऋणात्मक दिन जोड़ें।',[dates[0],int('n','Days to add','जोड़ने के दिन',2,-365000,365000)],v=>r(iso(dt(v.a)+v.n*day)),'2024-03-01');
   add('time','weekday','Day of week','सप्ताह का दिन','Find the weekday for a calendar date.','कैलेंडर तारीख का सप्ताह दिन जानें।',[dates[0]],v=>r(['Sun / रविवार','Mon / सोमवार','Tue / मंगलवार','Wed / बुधवार','Thu / गुरुवार','Fri / शुक्रवार','Sat / शनिवार'][new Date(v.a).getUTCDay()]),'Wed / बुधवार');
