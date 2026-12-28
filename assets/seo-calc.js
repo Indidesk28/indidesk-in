@@ -8,6 +8,7 @@
  let lang='en';try{lang=localStorage.getItem('indidesk_lang')==='hi'?'hi':'en';}catch(e){}
  const legacy=window.IndiDeskLegacy, i18n=window.IndiDeskLegacyI18n;
  const tool=legacy.tools.find(t=>t.id===kind);
+ const heading=document.querySelector('h1.article-title'), originalTitle=heading?.textContent;
  // Preserve original root defaults and control order; NSC's root page always uses 5 years.
  const defaults={'compound-interest':{amt:100000,rate:8.5,yrs:10},'in-hand-salary':{ctc:1200000}};
  let fields=tool?tool.fields.filter(f=>kind!=='nsc'||f.k!=='yrs').map(f=>({...f,v:defaults[kind]?.[f.k]??f.v})):[
@@ -50,6 +51,7 @@
  }
  function apply(next){
   lang=next==='hi'?'hi':'en';
+  if(heading)heading.textContent=lang==='hi'?(tool?.hi||'मुद्रास्फीति कैलकुलेटर'):originalTitle;
   fields.forEach((f,i)=>{labels[i].textContent=tr(f.l,f.lHi||i18n.label(f.l));if(f.type==='select')f.opts.forEach((o,j)=>controls[i].options[j].textContent=tr(o[1],o[2]||i18n.label(o[1])));});
   copy.textContent=tr('Copy result','परिणाम कॉपी करें');reset.textContent=tr('Reset','रीसेट');render();
  }
