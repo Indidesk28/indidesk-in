@@ -1033,7 +1033,7 @@ def build_feed(posts: list[dict]) -> None:
         "    <language>en-in</language>",
     ]
     for p in posts:
-        dt = datetime.datetime.fromisoformat(p.get("publishedAt") or f"{p['date']}T00:00:00+00:00")
+        dt = datetime.datetime.fromisoformat(p.get("publishedAt") or f"{p['date']}T00:00:00+00:00").astimezone(datetime.timezone.utc)
         url = f"{SITE_URL}/article/{p['slug']}/"
         lines.extend([
             "    <item>",

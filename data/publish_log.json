@@ -144,5 +144,27 @@
     "category": null,
     "sourcesCount": 0,
     "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T07:32:00+05:30",
+    "slot": "07:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "uiic-assistant-recruitment-2026-27-400-vacancies-apply-online",
+    "category": "Jobs",
+    "sourcesCount": 3,
+    "notes": "Verified against official UIIC Advt. HO:HRM:REC:ASST:1:2026 (uiic.co.in, Dec 24, 2026), Jagran Josh (Dec 25), and BankersAdda/Adda247 (Dec 26)."
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T07:32:00+05:30",
+    "slot": "07:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]
