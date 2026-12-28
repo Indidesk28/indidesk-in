@@ -207,6 +207,7 @@
       "neverPresentAiIllustrationsAsAuthenticPhotos": true,
       "neverGenerateFakePortraitsOfRealPeople": true,
       "requireCreditAndSourceForLicensedPhotos": true,
+      "compactCreditStyle": "Keep licensed-photo captions concise and discreet (e.g. 'Photo: PMO India · GODL-India'), retaining the mandatory source/licence attribution link without verbose text.",
       "noLowResUpscaling": true
     }
   },
