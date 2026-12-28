@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>IndiDesk • Editorial desk</title>
+<link rel="stylesheet" href="/styles.css"><script type="module" src="/app.mjs"></script></head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="IndiDesk Admin home"><span class="brandmark">ID</span><span>IndiDesk <small>Editorial desk</small></span></a><a class="logout" href="/cdn-cgi/access/logout">Sign out</a></header>
+<div class="layout">
+<aside class="sidebar"><nav aria-label="Workspace"><button type="button" data-view="editor" class="active">Create post</button><button type="button" data-view="drafts">Drafts &amp; schedule</button><button type="button" data-view="published">Published articles</button></nav><div class="sidebar-note"><span class="dot"></span> Private workspace<br><small>Existing site publishing pipeline</small></div></aside>
+<main>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<section id="editor" class="view">
+<div class="pageheading"><div><p class="eyebrow">POST EDITOR</p><h1>Create a post</h1><p class="muted">Write once, review both languages, then publish.</p></div><span id="state" class="pill">Unsaved draft</span></div>
+<form id="postForm" novalidate>
+<div class="editor-grid"><div class="maincol">
+<section class="panel"><div class="sectionhead"><h2>Article details</h2><span class="subtle">Required fields marked *</span></div>
+<div class="fields two"><label>Category *<select name="category" required><option>News</option><option>India</option><option>Politics</option><option>Finance</option><option>Tech</option><option>Jobs</option><option>Govt Schemes</option><option>Sports</option><option>Entertainment</option></select></label>
+<label>Article type<select name="type"><option value="news">News report</option><option value="guide">Guide / evergreen article</option></select></label>
+<label>Tags<input name="tags" placeholder="Budget, Tax, India"></label><label>Byline<input value="Team IndiDesk" readonly></label></div>
+<div class="fields two template"><label>Insert content template<select id="template"><option value="">Select template</option><option value="stock">Stock market &amp; IPO</option><option value="calculator">Calculator guide</option><option value="jobs">Job recruitment</option><option value="scheme">Government scheme</option></select></label><button type="button" class="secondary" id="insertTemplate">Insert outline</button></div></section>
+<section class="panel"><div class="sectionhead"><h2>Article content</h2><div class="tabs"><button type="button" class="tab selected" data-lang="en">English</button><button type="button" class="tab" data-lang="hi">हिंदी</button></div></div>
+<div id="languageEditor"><label>Headline *<input id="title" placeholder="Enter your headline" maxlength="300"></label>
+<label>Short summary *<textarea id="excerpt" rows="3" maxlength="600" placeholder="A concise summary for article listings"></textarea></label>
+<label>Article body *</label>
+<div class="toolbar" aria-label="Formatting"><button type="button" data-insert="## ">H2</button><button type="button" data-insert="### ">H3</button><button type="button" data-insert="- ">• List</button><button type="button" data-insert="[Link text](https://example.com)">Link</button><button type="button" data-insert="| Field | Value |\n| --- | --- |\n| Item | Details |">Table</button></div>
+<textarea id="body" class="body-editor" rows="14" maxlength="45000" placeholder="Write your original article here. Use headings, paragraphs and links."></textarea>
+<p class="hint">Use ## for headings, - for bullet points, and [label](https://...) for links. Source links belong naturally in both versions. Raw HTML is not supported.</p>
+<div class="actions left"><button type="button" id="translate" class="secondary">Translate to Hindi</button><span id="translateState" class="hint">Review the translated text before publishing.</span></div></div></section>
+<section class="panel"><div class="sectionhead"><h2>Featured image</h2><span class="subtle">1200 × 675 WebP</span></div>
+<label id="dropzone" class="upload"><input id="file" type="file" accept="image/jpeg,image/png,image/webp"><span class="upload-icon">↑</span><strong>Choose featured image</strong><span>JPG, PNG or WebP · up to 20 MB</span></label>
+<img id="imagePreview" alt="Featured image preview" hidden><p id="imageStatus" class="hint"></p>
+<label>Image alt text in current language *<input id="alt" placeholder="Describe what the image shows"></label>
+<label>Image ownership *<select name="imageKind"><option value="">Select rights</option><option value="original">My own photo or original artwork</option><option value="ai">AI-generated illustration</option><option value="licensed">Licensed photograph / artwork</option></select></label>
+<div id="licenceFields" hidden><div class="fields two"><label>Credit *<input name="credit"></label><label>Licence *<input name="licence"></label><label>Source URL *<input name="sourceUrl" type="url"></label><label>Licence URL *<input name="licenceUrl" type="url"></label></div></div></section>
+<section class="panel"><div class="sectionhead"><h2>FAQs</h2><button type="button" id="addFaq" class="secondary">+ Add FAQ</button></div><div id="faqs"></div><p class="hint">English questions use existing site FAQ schema. Hindi questions are displayed in the Hindi article.</p></section>
+<section class="panel"><h2>Editorial approval</h2><label class="check"><input name="sourceVerified" type="checkbox">I verified the information, dates and source links.</label><label class="check"><input name="translationReviewed" type="checkbox">I reviewed the English and Hindi versions, including translated facts and numbers.</label><label class="check"><input name="approval" type="checkbox">I approve the complete article and have the rights to publish its image.</label></section>
+</div><aside class="rightcol">
+<section class="panel sticky"><div class="sectionhead"><h2>Publishing</h2><button class="textbutton" id="previewBtn" type="button">Preview ↗</button></div><label>URL slug *<input name="slug" placeholder="article-title" maxlength="100"></label><div id="canonical" class="url">https://indidesk.in/article/…/</div>
+<label>Publish when<select id="mode"><option value="now">Immediately</option><option value="schedule">Schedule for later</option></select></label>
+<label id="schedule" hidden>Date and time (IST)<input id="dateTime" type="datetime-local"></label>
+<div class="actions"><button type="button" id="save" class="secondary">Save draft</button><button type="button" id="publish" class="primary" disabled>Publish</button></div><p class="hint" id="publishHint">Publishing is locked until production setup is approved.</p></section>
+<section class="panel"><h2>Search appearance</h2><label>Focus keyword<input name="keyword" placeholder="Main search phrase"></label><label>SEO title * <small id="titleCount"></small><input id="seoTitle" maxlength="300"></label><label>Meta description * <small id="descCount"></small><textarea id="metaDescription" rows="4" maxlength="300"></textarea></label><button type="button" class="textbutton" id="suggestSeo">Use headline and summary</button>
+<div class="searchpreview"><small>IndiDesk · indidesk.in</small><strong id="searchTitle">Article title</strong><p id="searchDesc">Your description will appear here.</p></div></section>
+<section class="panel"><h2>SEO and editorial checks</h2><div class="score"><strong id="score">0</strong><span>/ 100 internal checklist</span></div><progress id="progress" max="100" value="0"></progress><ul id="checks"></ul><p class="hint">Internal quality score, not a Google ranking score. The server runs IndiDesk's existing full validator again before publication.</p></section>
+</aside></div>
+</form>
+</section>
+<section id="drafts" class="view" hidden><div class="pageheading"><div><h1>Drafts &amp; schedule</h1><p class="muted">Review drafts and monitor publication progress.</p></div><button type="button" class="primary" id="newDraft">New post</button></div><div id="draftList" class="panel"></div></section>
+<section id="published" class="view" hidden><div class="pageheading"><div><h1>Published articles</h1><p class="muted">Articles from the existing production repository.</p></div></div><section class="panel"><label>Search articles<input id="searchPosts" placeholder="Search headline, category or slug"></label><div id="postsList"></div></section></section>
+</main></div>
+<dialog id="preview"><div class="dialog-head"><strong>Article preview</strong><button type="button" id="closePreview" class="secondary">Close</button></div><div id="previewContent" class="article-preview"></div></dialog>
+</body></html>

@@ -1,0 +1,77 @@
+name: IndiDesk approved manual publication
+run-name: Admin publish ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        required: true
+        type: string
+      request_sha:
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: indidesk-manual-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install --no-cache-dir pillow
+      - name: Fetch pinned owner-approved request and validate
+        id: prepare
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          REQUEST_SHA: ${{ inputs.request_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REQUEST_ID" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          [[ "$REQUEST_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git fetch --depth=1 origin "refs/heads/admin-request/$REQUEST_ID"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$REQUEST_SHA" ]]
+          git show "FETCH_HEAD:admin-portal/requests/$REQUEST_ID.json" > "$RUNNER_TEMP/admin-request.json"
+          status=0
+          python3 admin-portal/apply_request.py "$RUNNER_TEMP/admin-request.json" "$REQUEST_ID" "$RUNNER_TEMP/admin-post.json" || status=$?
+          if [[ "$status" == "10" ]]; then echo "already=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [[ "$status" == "0" ]]
+          # Existing isolated validator compares against live posts, so temporarily
+          # restore the exact old source while checking the candidate and its image.
+          cp data/posts.json "$RUNNER_TEMP/admin-updated.json"
+          git show HEAD:data/posts.json > data/posts.json
+          python3 scripts/check_future_draft.py "$RUNNER_TEMP/admin-post.json"
+          cp "$RUNNER_TEMP/admin-updated.json" data/posts.json
+      - name: Build and validate existing website
+        if: steps.prepare.outputs.already != 'true'
+        run: |
+          set -euo pipefail
+          python3 scripts/build_site.py
+          # Manual publishing must not revise the editor, trust or policy content.
+          git restore -- about advertise author editor ownership contact editorial-policy fact-checking-policy corrections-policy privacy-policy disclaimer terms
+          python3 scripts/validate_site.py --json-out "$RUNNER_TEMP/admin-validation.json"
+      - name: Commit and push fast-forward only
+        if: steps.prepare.outputs.already != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          slug="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["slug"])' "$RUNNER_TEMP/admin-post.json")"
+          git add -- data/posts.json "assets/thumbs/$slug.webp" article index.html sitemap.xml news-sitemap.xml feed.xml jobs finance news politics technology government-schemes india sports entertainment
+          git diff --cached --quiet && { echo "No changes to publish"; exit 1; }
+          git config user.name 'IndiDesk manual publisher'
+          git config user.email 'indidesk28@gmail.com'
+          git commit -m "Publish approved article: $slug"
+          # A competing Antigravity commit makes this push fail instead of overwriting it.
+          git push origin HEAD:main

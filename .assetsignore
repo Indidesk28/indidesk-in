@@ -3,8 +3,10 @@
 /.github/
 /.gitignore
 /.wrangler/
-/node_modules/
-/wrangler.jsonc
+node_modules/
+wrangler.jsonc
 /.assetsignore
 **/__pycache__/
 **/*.pyc
+# Admin source and staged publication requests must never be served by the public site.
+/admin-portal/
