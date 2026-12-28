@@ -1,0 +1,121 @@
+# Calculator inventory
+
+Source: calculators/index.html on calculator-platform-upgrade.
+
+Static extraction found 109 declarations and 109 unique IDs. Runtime availability and formula accuracy are not yet verified.
+
+- sip
+- mutual-fund
+- compound-interest
+- simple-interest
+- cagr
+- xirr
+- roi
+- stock-returns
+- dividend-yield
+- stock-pnl
+- capital-gains
+- investment-growth
+- wealth-creation
+- one-crore
+- monthly-investment
+- step-up-sip
+- emi
+- home-loan-emi
+- personal-loan-emi
+- car-loan-emi
+- bike-loan-emi
+- education-loan
+- gold-loan
+- business-loan-emi
+- loan-eligibility
+- loan-tenure
+- loan-interest
+- loan-prepayment
+- part-payment
+- loan-balance
+- fd
+- rd
+- ppf
+- epf
+- nps
+- savings-interest
+- bank-interest
+- post-office-savings
+- nsc
+- kvp
+- scss
+- ssy
+- mis
+- deposit-returns
+- salary
+- in-hand-salary
+- gross-salary
+- salary-hike
+- increment
+- da
+- hra
+- bonus
+- commission
+- gratuity
+- pf-deduction
+- income-tax
+- old-tax-regime
+- new-tax-regime
+- old-vs-new-tax
+- gst
+- gst-inclusive
+- gst-exclusive
+- tds
+- capital-gains-tax
+- ltcg
+- stcg
+- tax-saving
+- advance-tax
+- retirement
+- retirement-corpus
+- monthly-pension
+- epf-retirement
+- nps-pension
+- fire
+- retirement-age
+- post-retirement-expenses
+- annuity
+- credit-card-interest
+- credit-score
+- debt-payoff
+- debt-snowball
+- debt-to-income
+- balance-transfer
+- total-debt
+- business-profit
+- profit-margin
+- break-even
+- business-roi
+- revenue
+- cash-flow
+- business-loan
+- startup-cost
+- home-affordability
+- home-loan-prop
+- house-construction
+- rental-yield
+- property-investment
+- stamp-duty
+- property-tax
+- monthly-budget
+- savings-goal
+- financial-goal
+- emergency-fund
+- net-worth
+- family-budget
+- travel-budget
+- financial-health
+- age
+- percentage
+
+## Next steps
+- Preserve existing tools and URLs.
+- Verify runtime inventory and formulas.
+- Complete INR conversion, then add nonduplicate categories.
+- Keep production and publishing automation unchanged.
