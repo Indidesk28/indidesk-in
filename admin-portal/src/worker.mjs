@@ -4,7 +4,7 @@ import { passwordAuth, passwordRoute, showPasswordLogin, cleanPasswordAuth } fro
 const REPO='https://api.github.com/repos/Indidesk28/indidesk-in';
 const ID=/^[a-f0-9-]{36}$/;
 const enc=new TextEncoder(),dec=new TextDecoder();
-const security={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
+const security={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
 const json=(o,status=200)=>new Response(JSON.stringify(o),{status,headers:{...security,'Content-Type':'application/json; charset=utf-8'}});
 const b64decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const readB64=s=>dec.decode(b64decode(s.replace(/\s/g,'')));
