@@ -224,5 +224,16 @@
     "category": "Finance",
     "sourcesCount": 19,
     "notes": "Owner-approved manual market report outside Antigravity slots. Timestamped benchmark and Nifty 50 mover snapshots, IPO status and BSE postponement rechecked; AI-generated illustration disclosed. Existing posts and schedule retained."
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T12:22:00+05:30",
+    "slot": "12:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "up-cm-kamal-yojana-2026-how-to-apply-eligibility-up-election-2027",
+    "category": "Govt Schemes",
+    "sourcesCount": 8,
+    "notes": "Owner-requested UP CM Kamal Yojana guide + UP Election 2027 context (cross-verified via myScheme, PIB PRID=2353371, DD News, Indian Express, Statesman, Mint, The Hindu, Kotak Bank). New rules applied: original writing, inline attribution, AI-generated illustration caption. Placed under 12:30 slot window."
   }
 ]
