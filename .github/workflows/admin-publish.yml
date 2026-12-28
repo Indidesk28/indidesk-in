@@ -1,0 +1,166 @@
+name: IndiDesk approved manual publication
+run-name: Admin publication ${{ inputs.preflight_only && 'preflight' || inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      preflight_only:
+        description: Validate without publishing or pushing any changes
+        type: boolean
+        default: false
+      request_id:
+        required: false
+        type: string
+      request_sha:
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: indidesk-manual-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && !inputs.preflight_only
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install --no-cache-dir pillow
+      - name: Fetch pinned owner-approved request and validate
+        id: prepare
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          REQUEST_SHA: ${{ inputs.request_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REQUEST_ID" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          [[ "$REQUEST_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git fetch --depth=1 origin "refs/heads/admin-request/$REQUEST_ID"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$REQUEST_SHA" ]]
+          git show "FETCH_HEAD:admin-portal/requests/$REQUEST_ID.json" > "$RUNNER_TEMP/admin-request.json"
+          status=0
+          python3 .github/admin-apply-request.py "$RUNNER_TEMP/admin-request.json" "$REQUEST_ID" "$RUNNER_TEMP/admin-post.json" || status=$?
+          if [[ "$status" == "10" ]]; then echo "already=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [[ "$status" == "0" ]]
+          # Existing isolated validator compares against live posts, so temporarily
+          # restore the exact old source while checking the candidate and its image.
+          cp data/posts.json "$RUNNER_TEMP/admin-updated.json"
+          git show HEAD:data/posts.json > data/posts.json
+          python3 scripts/check_future_draft.py "$RUNNER_TEMP/admin-post.json"
+          cp "$RUNNER_TEMP/admin-updated.json" data/posts.json
+      - name: Build and validate existing website
+        if: steps.prepare.outputs.already != 'true'
+        run: |
+          set -euo pipefail
+          python3 scripts/build_site.py
+          # Manual publishing must not revise the editor, trust or policy content.
+          git restore -- about advertise author editor ownership contact editorial-policy fact-checking-policy corrections-policy privacy-policy disclaimer terms
+          python3 scripts/validate_site.py --json-out "$RUNNER_TEMP/admin-validation.json"
+      - name: Commit and push fast-forward only
+        if: steps.prepare.outputs.already != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          slug="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["slug"])' "$RUNNER_TEMP/admin-post.json")"
+          git add -- data/posts.json "assets/thumbs/$slug.webp" article index.html sitemap.xml news-sitemap.xml feed.xml jobs finance news politics technology government-schemes india sports entertainment
+          git diff --cached --quiet && { echo "No changes to publish"; exit 1; }
+          git config user.name 'IndiDesk manual publisher'
+          git config user.email 'indidesk28@gmail.com'
+          git commit -m "Publish approved article: $slug"
+          # A competing Antigravity commit makes this push fail instead of overwriting it.
+          git push origin HEAD:main
+  preflight:
+    if: github.ref == 'refs/heads/main' && inputs.preflight_only
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install --no-cache-dir pillow
+      - name: Validate a synthetic request in the disposable checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, io, json, os, pathlib, runpy, uuid
+          from PIL import Image
+          root = pathlib.Path.cwd()
+          temp = pathlib.Path(os.environ['RUNNER_TEMP'])
+          apply = runpy.run_path('.github/admin-apply-request.py')['apply']
+          request_id = str(uuid.uuid4())
+          slug = 'qa-admin-preflight-' + request_id
+          title = 'Unpublished administrative validation fixture ' + request_id[:8]
+          desc = 'This synthetic internal validation fixture checks the publishing pipeline in a disposable checkout. It is never intended for public release.'
+          marker = '<span data-admin-request="' + request_id + '" hidden></span>'
+          post = {
+              'slug': slug, 'category': 'India', 'labels': ['India'], 'readTime': '2 min', 'isNews': False,
+              'title': {'en': title, 'hi': 'अप्रकाशित प्रशासनिक परीक्षण'},
+              'excerpt': {'en': desc, 'hi': 'यह केवल आंतरिक परीक्षण है।'},
+              'body': {'en': '<h2>Internal test</h2><p>Validation fixture. <a href="https://www.india.gov.in/">Official portal</a></p>' + marker,
+                       'hi': '<h2>आंतरिक परीक्षण</h2><p>परीक्षण सामग्री। <a href="https://www.india.gov.in/">सरकारी पोर्टल</a></p>'},
+              'seoTitle': title, 'seoTitleHi': 'अप्रकाशित प्रशासनिक परीक्षण',
+              'metaDescription': desc, 'metaDescriptionHi': 'यह सामग्री केवल प्रशासनिक प्रकाशन प्रक्रिया के आंतरिक परीक्षण के लिए है।',
+              'primaryKeyword': 'internal validation fixture', 'keywords': ['internal validation fixture'],
+              'thumb': '/assets/thumbs/' + slug + '.webp', 'thumbAlt': 'Synthetic test image', 'thumbAltHi': 'परीक्षण चित्र',
+              'thumbIsAiGenerated': False, 'thumbIsLicensedPhoto': False, 'faqs': [],
+              'adminRequestId': request_id, 'editorialApproved': True,
+          }
+          image = io.BytesIO()
+          Image.new('RGB', (1200,675), (30,90,120)).save(image, 'WEBP')
+          request = {'id': request_id, 'post': post, 'image': 'data:image/webp;base64,' + base64.b64encode(image.getvalue()).decode()}
+          request_file = temp / 'qa-admin-request.json'
+          source = root / 'data/posts.json'
+          initial = source.read_bytes()
+          old = json.loads(initial)
+          request['post']['editorialApproved'] = False
+          request_file.write_text(json.dumps(request, ensure_ascii=False), encoding='utf-8')
+          try:
+              apply(request_file, request_id)
+          except ValueError:
+              pass
+          else:
+              raise AssertionError('Unapproved request was accepted')
+          assert source.read_bytes() == initial
+          assert not (root / post['thumb'].lstrip('/')).exists()
+          request['post']['editorialApproved'] = True
+          request_file.write_text(json.dumps(request, ensure_ascii=False), encoding='utf-8')
+          candidate = apply(request_file, request_id)
+          assert json.loads(source.read_text(encoding='utf-8')) == [candidate, *old]
+          assert apply(request_file, request_id) is None
+          (temp / 'qa-admin-post.json').write_text(json.dumps(candidate, ensure_ascii=False), encoding='utf-8')
+          (temp / 'qa-admin-updated.json').write_bytes(source.read_bytes())
+          source.write_bytes(initial)
+          print('Approval, idempotency and existing-content preservation verified.')
+          PY
+          python3 scripts/check_future_draft.py "$RUNNER_TEMP/qa-admin-post.json"
+          cp "$RUNNER_TEMP/qa-admin-updated.json" data/posts.json
+      - name: Build and validate without committing or deploying
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/build_site.py
+          git restore -- about advertise author editor ownership contact editorial-policy fact-checking-policy corrections-policy privacy-policy disclaimer terms
+          python3 scripts/validate_site.py --json-out "$RUNNER_TEMP/admin-validation.json"
+          echo 'Preflight finished; no changes have been pushed.'
