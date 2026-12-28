@@ -1,5 +1,6 @@
 import { normalize, check, makePost, CATEGORIES } from './model.mjs';
 import { githubAuth, oauthRoute, showLogin } from './oauth.mjs';
+import { passwordAuth, passwordRoute, showPasswordLogin, cleanPasswordAuth } from './password.mjs';
 const REPO='https://api.github.com/repos/Indidesk28/indidesk-in';
 const ID=/^[a-f0-9-]{36}$/;
 const enc=new TextEncoder(),dec=new TextDecoder();
@@ -168,7 +169,13 @@ export default {
   async fetch(req,env,ctx){
     const path=new URL(req.url).pathname;
     try{
-      if(env.AUTH_MODE==='github'){
+      if(env.AUTH_MODE==='password'){
+        if(path.startsWith('/auth/'))return await passwordRoute(req,env,security);
+        if(!await passwordAuth(req,env)){
+          if(path==='/'&&req.method==='GET')return showPasswordLogin(env,security);
+          return json({error:'Administrator authentication required.'},403);
+        }
+      }else if(env.AUTH_MODE==='github'){
         if(path.startsWith('/auth/'))return await oauthRoute(req,env,security);
         if(!await githubAuth(req,env)){
           if(path.startsWith('/api/'))return json({error:'Administrator authentication required. Sign in with GitHub.'},403);
@@ -184,6 +191,7 @@ export default {
     }catch(e){return json({error:e.status?e.message:'Unexpected server error. Please retry.'},e.status||500);}
   },
   async scheduled(event,env,ctx){
+    if(env.AUTH_MODE==='password'&&env.DB)try{await cleanPasswordAuth(env);}catch{/* fail closed on login, do not interrupt publishing reconciliation */}
     if(!env.DB||env.PUBLISH_ENABLED!=='true'||!env.GITHUB_TOKEN)return;
     const {results}=await env.DB.prepare("SELECT id FROM drafts WHERE state IN ('queued','scheduled') AND scheduled_at<=? ORDER BY scheduled_at LIMIT 3").bind(now()).all();
     for(const r of results)await processDraft(env,r.id);
