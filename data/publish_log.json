@@ -235,5 +235,16 @@
     "category": "Govt Schemes",
     "sourcesCount": 8,
     "notes": "Owner-requested UP CM Kamal Yojana guide + UP Election 2027 context (cross-verified via myScheme, PIB PRID=2353371, DD News, Indian Express, Statesman, Mint, The Hindu, Kotak Bank). New rules applied: original writing, inline attribution, AI-generated illustration caption. Placed under 12:30 slot window."
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T12:30:00+05:30",
+    "slot": "12:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]
