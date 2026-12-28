@@ -166,5 +166,14 @@
     "category": null,
     "sourcesCount": 0,
     "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T07:48:38+05:30",
+    "status": "published",
+    "slug": "pm-modi-chief-secretaries-conference-2026",
+    "category": "Politics",
+    "sourcesCount": 6,
+    "notes": "Manually approved by owner, outside scheduled slots; official PIB/PMO coverage, PTI, official export review and PM-SETU status. Archive photo attributed; no trigger changes."
   }
 ]
