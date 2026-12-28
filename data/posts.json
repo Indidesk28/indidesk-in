@@ -14,9 +14,9 @@
     "readTime": "5 min read",
     "isNews": true,
     "thumb": "/assets/thumbs/up-cm-kamal-yojana-2026-how-to-apply-eligibility-up-election-2027.webp",
-    "thumbAlt": "AI-generated editorial illustration showing a woman tailoring workshop, ledger and smartphone representing self-employment under UP CM Kamal Yojana 2026",
-    "thumbIsAiGenerated": true,
-    "thumbIsLicensedPhoto": false,
+    "thumbAlt": "PM Narendra Modi and UP CM Yogi Adityanath at the December 22, 2026 Nari Samman Karyakram in Varanasi launching CM Kamal Yojana, with headline overlay",
+    "thumbIsAiGenerated": false,
+    "thumbIsLicensedPhoto": true,
     "seoTitle": "UP CM Kamal Yojana 2026: How to Apply, Eligibility & UP Polls",
     "metaDescription": "Apply free for UP CM Kamal Yojana 2026 at cmkamal.up.gov.in: ₹20,000 grant, optional ₹10L loan, eligibility, documents, status check & UP Election 2027 impact.",
     "primaryKeyword": "CM Kamal Yojana 2026 how to apply",
@@ -59,7 +59,11 @@
         "q": "Can more than one woman in the same household apply?",
         "a": "No. Only one eligible woman per family (generally husband, wife and minor children) can receive benefits under the scheme guidelines."
       }
-    ]
+    ],
+    "thumbCredit": "Prime Minister's Office, Government of India — 22 December 2026, Varanasi (cropped, headline overlay added)",
+    "thumbLicense": "Government Open Data License – India (GODL-India)",
+    "thumbLicenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "thumbSourceUrl": "https://www.pmindia.gov.in/wp-content/uploads/2026/12/H20261222223795.jpg"
   },
   {
     "slug": "stock-market-today-sensex-nifty-december-28-2026",
