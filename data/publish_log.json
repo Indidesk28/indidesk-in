@@ -175,5 +175,27 @@
     "category": "Politics",
     "sourcesCount": 6,
     "notes": "Manually approved by owner, outside scheduled slots; official PIB/PMO coverage, PTI, official export review and PM-SETU status. Archive photo attributed; no trigger changes."
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T09:32:00+05:30",
+    "slot": "09:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "lok-sabha-tribal-rights-debate-december-28-2026-rule-193",
+    "category": "Politics",
+    "sourcesCount": 6,
+    "notes": "Cross-verified against The Hindu (Dec 27), The New Indian Express (Dec 27), Hindustan Times (Dec 28), Economic Times/ANI/PTI (Dec 27), PRS India, and Digital Sansad."
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T09:32:00+05:30",
+    "slot": "09:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]
