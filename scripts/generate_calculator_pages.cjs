@@ -15,7 +15,10 @@ function render(tool){
  const defaults=Object.fromEntries(tool.fields.map(f=>[f.k,f.v]));
  const output=tool.calc(defaults,'en'),hindi=tool.calc(defaults,'hi'),result=output.mainVal;
  if (result==='—') throw Error('Invalid default '+tool.id);
- const legacyDetail=tool.legacyTool?'<div class="general-example"><dl id="general-stats">'+output.stats.map(([k,v],i)=>tr('dt',k,hindi.stats[i][0])+tr('dd',v,hindi.stats[i][1])).join('')+'</dl></div><p id="general-note" class="general-note">'+esc(output.note)+'</p>':'';
+ const hasDetails=tool.legacyTool||output.stats.length>0;
+ const legacyDetail=hasDetails?'<div class="general-example"><dl id="general-stats">'+output.stats.map(([k,v],i)=>tr('dt',k,hindi.stats[i][0])+tr('dd',v,hindi.stats[i][1])).join('')+'</dl></div><p id="general-note" class="general-note">'+esc(output.note)+'</p>':'';
+ const exampleResult=tool.legacyTool||!output.stats.length?esc(result):tr('span',result,hindi.mainVal);
+ const exampleDetail=!tool.legacyTool&&output.stats.length?'<dl>'+output.stats.map(([k,v],i)=>tr('dt',k,hindi.stats[i][0])+tr('dd',v,hindi.stats[i][1])).join('')+'</dl>':'';
  const legacyScripts=tool.legacyTool?'<script src="/assets/calculator-tax.js"></script><script src="/assets/calculator-legacy-i18n.js"></script><script src="/assets/calculator-legacy.js"></script>':'';
  const fields=tool.fields.map(f=>{
   let input;
@@ -35,10 +38,10 @@ function render(tool){
 <article class="currency-tool">${tr('p',cat.en,cat.hi)}${tr('h1',tool.en,tool.hi)}${tr('p',tool.desc,tool.descHi)}
 <div class="currency-switch" aria-label="Language"><button id="general-en" data-lang-btn="en" type="button" aria-pressed="true">English</button><button id="general-hi" data-lang-btn="hi" type="button" aria-pressed="false">हिंदी</button></div>
 <div class="general-fields">${fields}</div>
-<p id="general-result-label">${tool.legacyTool?esc(output.mainLbl):"Result"}</p><output id="general-result" aria-live="polite">${esc(result)}</output>${legacyDetail}
+<p id="general-result-label">${hasDetails?esc(output.mainLbl):"Result"}</p><output id="general-result" aria-live="polite">${esc(result)}</output>${legacyDetail}
 <div class="currency-actions">${tr('button','Copy result','परिणाम कॉपी करें','type="button" id="general-copy"')}${tr('button','Reset','रीसेट','type="button" id="general-reset"')}${tr('button','Print','प्रिंट','type="button" id="general-print"')}</div><p id="general-status" role="status"></p>
 <noscript><p>Enable JavaScript to calculate with your own values. The worked example below remains available.</p></noscript>
-${tr('h2','Worked example','उदाहरण')}<div class="general-example"><dl>${example}</dl><p><strong>${tr('span','Result','परिणाम')}: ${esc(result)}</strong></p></div>
+${tr('h2','Worked example','उदाहरण')}<div class="general-example"><dl>${example}</dl><p><strong>${tr('span','Result','परिणाम')}: ${exampleResult}</strong></p>${exampleDetail}</div>
 ${limit}
 ${tr('h2','Related calculators','संबंधित कैलकुलेटर')}<ul class="general-related">${related}</ul><p><a href="/calculators/">All calculators</a></p>
 </article></main><div id="site-footer-mount"></div><script src="/assets/site.js"></script><script src="/assets/calculator-expansion.js"></script>${legacyScripts}<script src="/assets/general-calculator-ui.js"></script></body></html>

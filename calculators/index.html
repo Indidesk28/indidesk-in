@@ -840,6 +840,7 @@
     var curLang = 'en';
     var activeCat = 'all';
     var activeId = 'sip';
+    var currentCopyText = '';
     var searchQuery = '';
 
     var CATS = window.IndiDeskLegacy.cats.slice(), TOOLS = window.IndiDeskLegacy.tools.slice();
@@ -876,6 +877,7 @@
 
     function renderResult(tool) {
       var res = tool.calc(readVals(tool), curLang);
+      currentCopyText = res.copyText || res.mainVal;
       document.getElementById('ich-res-lbl').textContent = res.mainLbl;
       document.getElementById('ich-res-val').textContent = res.mainVal;
       var stBox = document.getElementById('ich-stats');
@@ -1118,7 +1120,7 @@
       }
     });
     document.getElementById('ich-copy-result').addEventListener('click', function () {
-      var btn = this, val = document.getElementById('ich-res-val').textContent;
+      var btn = this, val = currentCopyText;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(function(){
           btn.textContent = curLang === 'hi' ? 'कॉपी हो गया!' : 'Copied!';
