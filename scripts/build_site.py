@@ -864,6 +864,7 @@ def build_homepage(posts: list[dict]) -> None:
           <h2 data-i18n="nav_jobs_full">Government Jobs</h2>
           <a class="col-more" data-i18n="open_jobs_hub" href="/jobs/">Open Jobs Hub →</a>
         </div>
+        <div class="posts-grid cols-3" id="id-home-jobs-grid" style="margin-bottom:16px;">{"".join(make_post_card(p) for p in category_posts(posts, "Jobs")[:3])}</div>
         <div class="jobs-scheme-grid">
           <a class="js-link-card" href="/jobs/#ssc"><span data-i18n="gj_ssc">SSC Recruitment (ssc.gov.in)</span><span>→</span></a>
           <a class="js-link-card" href="/jobs/#upsc"><span data-i18n="gj_upsc">UPSC Civil Services &amp; NDA</span><span>→</span></a>
@@ -1049,6 +1050,26 @@ def build_feed(posts: list[dict]) -> None:
         f.write("\n".join(lines) + "\n")
 
 
+def build_jobs_page(posts: list[dict]) -> None:
+    """Inject the latest Jobs articles into jobs/index.html while preserving all static portal links."""
+    jobs_path = os.path.join(ROOT, "jobs", "index.html")
+    if not os.path.exists(jobs_path):
+        return
+    with open(jobs_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    start_marker = "<!-- AUTO_JOBS_LIST_START -->"
+    end_marker = "<!-- AUTO_JOBS_LIST_END -->"
+    if start_marker not in content or end_marker not in content:
+        return
+    jobs_posts = category_posts(posts, "Jobs")
+    cards_html = "".join(make_post_card(p) for p in jobs_posts)
+    before, rest = content.split(start_marker, 1)
+    _, after = rest.split(end_marker, 1)
+    updated = f"{before}{start_marker}{cards_html}{end_marker}{after}"
+    with open(jobs_path, "w", encoding="utf-8") as f:
+        f.write(updated)
+
+
 def main() -> None:
     with open(POSTS_PATH, "r", encoding="utf-8") as f:
         posts = json.load(f)
@@ -1059,11 +1080,12 @@ def main() -> None:
     build_article_pages(posts)
     build_legacy_article_index(posts)
     build_homepage(posts)
+    build_jobs_page(posts)
     build_category_pages(posts)
     build_sitemap(posts)
     build_news_sitemap(posts)
     build_feed(posts)
-    print(f"Built {len(posts)} static articles (with 16:9 WebP hero, attribution & E-E-A-T graph), 11 bilingual trust pages, v4 homepage, category SEO pages, sitemap.xml, news-sitemap.xml, and feed.xml.")
+    print(f"Built {len(posts)} static articles (with 16:9 WebP hero, attribution & E-E-A-T graph), 11 bilingual trust pages, v4 homepage, Jobs hub auto-list, category SEO pages, sitemap.xml, news-sitemap.xml, and feed.xml.")
 
 
 if __name__ == "__main__":

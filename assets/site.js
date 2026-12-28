@@ -39,7 +39,7 @@
       top_headlines: 'Top Headlines', more_link: 'More →', all_link: 'All', view_all: 'View All →',
       latest_news_guides: 'Latest News & Guides', all_articles_cta: 'All Articles →',
       home_calc_title: 'Financial Calculators', all_109_cta: 'All 109 Tools →', calc_cta: 'Calculate →',
-      open_jobs_hub: 'Open Jobs Hub →', news_desks_title: 'News Desks', full_archive_cta: 'Full Archive →',
+      open_jobs_hub: 'Open Jobs Hub →', latest_jobs_title: 'Latest Jobs & Recruitment Updates', news_desks_title: 'News Desks', full_archive_cta: 'Full Archive →',
       edu_section_title: 'Education, Results & Admit Cards', official_links_cta: 'Official Links →',
       desk_india: 'India & National News', desk_politics: 'Politics & Elections',
       desk_finance: 'Business & Finance', desk_tech: 'Technology',
@@ -151,7 +151,7 @@
       top_headlines: 'प्रमुख ख़बरें', more_link: 'और देखें →', all_link: 'सभी', view_all: 'सभी देखें →',
       latest_news_guides: 'ताज़ा ख़बरें और गाइड', all_articles_cta: 'सभी लेख →',
       home_calc_title: 'वित्तीय कैलकुलेटर', all_109_cta: 'सभी 109 टूल →', calc_cta: 'गणना करें →',
-      open_jobs_hub: 'नौकरी हब खोलें →', news_desks_title: 'न्यूज़ डेस्क', full_archive_cta: 'पूरा संग्रह →',
+      open_jobs_hub: 'नौकरी हब खोलें →', latest_jobs_title: 'ताज़ा नौकरी और भर्ती अपडेट', news_desks_title: 'न्यूज़ डेस्क', full_archive_cta: 'पूरा संग्रह →',
       edu_section_title: 'शिक्षा, परिणाम और एडमिट कार्ड', official_links_cta: 'आधिकारिक लिंक →',
       desk_india: 'भारत और राष्ट्रीय ख़बरें', desk_politics: 'राजनीति और चुनाव',
       desk_finance: 'बिज़नेस और फ़ाइनेंस', desk_tech: 'टेक्नोलॉजी',
@@ -600,6 +600,12 @@
 
     var latestGrid = document.getElementById('id-latest-grid');
     if (latestGrid) latestGrid.innerHTML = (posts.length >= 11 ? posts.slice(5, 11) : posts.slice(0, 6)).map(makeCard).join('');
+
+    var jobsList = posts.filter(function (p) { return p.category === 'Jobs' || (p.labels && p.labels.indexOf('Jobs') >= 0); });
+    var homeJobsGrid = document.getElementById('id-home-jobs-grid');
+    if (homeJobsGrid && jobsList.length) homeJobsGrid.innerHTML = jobsList.slice(0, 3).map(makeCard).join('');
+    var jobsPageGrid = document.getElementById('id-jobs-latest');
+    if (jobsPageGrid && jobsList.length) jobsPageGrid.innerHTML = jobsList.map(makeCard).join('');
 
     var allArtGrid = document.getElementById('id-all-articles');
     if (allArtGrid) allArtGrid.innerHTML = posts.map(makeCard).join('');
