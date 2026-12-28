@@ -681,6 +681,27 @@
         if (tocBox) tocBox.style.display = 'none';
       }
 
+      // English has static reference styling; apply the same presentation when
+      // switching to Hindi or loading a legacy dynamic article. Never remove links.
+      var referenceHeadings = new Set([
+        'sources', 'sources and further reading', 'verified sources and official links',
+        'sources & official references', 'official and verified sources',
+        'official & verified sources', 'verified sources & references',
+        'official sources & references', 'sources & match records',
+        'sources & reporting notes', 'official parliamentary documents & sources',
+        'sources and references', 'references', 'reporting sources',
+        'स्रोत', 'सत्यापित स्रोत', 'सत्यापित स्रोत और आधिकारिक लिंक',
+        'स्रोत और आधिकारिक लिंक', 'आधिकारिक एवं सत्यापित स्रोत',
+        'स्रोत एवं संदर्भ', 'आधिकारिक स्रोत', 'संदर्भ'
+      ]);
+      if (bodyEl) bodyEl.querySelectorAll('h2, h3').forEach(function (heading) {
+        var list = heading.nextElementSibling;
+        if (list && /^(UL|OL)$/.test(list.tagName) &&
+            referenceHeadings.has(heading.textContent.trim().toLowerCase())) {
+          heading.classList.add('reference-heading');
+        }
+      });
+
       /* Translate Prev/Next cards */
       artRoot.querySelectorAll('.pn-link[data-pn-slug]').forEach(function (link) {
         var pnSlug = link.getAttribute('data-pn-slug');

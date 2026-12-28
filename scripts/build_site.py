@@ -250,6 +250,31 @@ def slugify_heading(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
 
 
+# Only style clearly identified reference lists; ordinary article sections and
+# official application links keep their original content and destinations.
+REFERENCE_HEADINGS = {
+    "sources", "sources and further reading", "verified sources and official links",
+    "sources & official references", "official and verified sources",
+    "official & verified sources", "verified sources & references",
+    "official sources & references", "sources & match records",
+    "sources & reporting notes", "official parliamentary documents & sources",
+    "sources and references", "references", "reporting sources",
+    "स्रोत", "सत्यापित स्रोत", "सत्यापित स्रोत और आधिकारिक लिंक",
+    "स्रोत और आधिकारिक लिंक", "आधिकारिक एवं सत्यापित स्रोत",
+    "स्रोत एवं संदर्भ", "आधिकारिक स्रोत", "संदर्भ",
+}
+
+
+def compact_reference_lists(body_html: str) -> str:
+    def repl(match: re.Match) -> str:
+        level, attrs, inner, gap, list_tag = match.groups()
+        plain = html.unescape(strip_tags(inner)).strip().lower()
+        if plain not in REFERENCE_HEADINGS or re.search(r"\bclass\s*=", attrs):
+            return match.group(0)
+        return f'<h{level}{attrs} class="reference-heading">{inner}</h{level}>{gap}<{list_tag}>'
+    return re.sub(r"<h([23])([^>]*)>((?:(?!</h[23]>).)*?)</h\1>(\s*)<(ul|ol)>", repl, body_html, flags=re.S | re.I)
+
+
 def add_toc_to_body(body_html: str) -> tuple[str, str]:
     headings: list[tuple[str, str]] = []
     seen: dict[str, int] = {}
@@ -324,6 +349,7 @@ def build_article_pages(posts: list[dict]) -> None:
         meta_desc = (p.get("metaDescription") or excerpt_en).strip()
         raw_body_en = p["body"]["en"]
         body_en, toc_html = add_toc_to_body(raw_body_en)
+        body_en = compact_reference_lists(body_en)
         date_iso = p["date"]
         updated_iso = p.get("updated", date_iso)
         read_time = p["readTime"]
@@ -410,6 +436,14 @@ def build_article_pages(posts: list[dict]) -> None:
                 else:
                     credit_parts.append(f" · {html.escape(thumb_license)}")
             credit_html = f'<figcaption class="thumb-credit">{"".join(credit_parts)}</figcaption>'
+
+        if p.get("thumbIsAiGenerated") is True:
+            ai_label = ('<span data-lang-block="en">AI-generated illustration</span>'
+                        '<span data-lang-block="hi">AI-निर्मित चित्र</span>')
+            if credit_html:
+                credit_html = credit_html.replace("</figcaption>", f" · {ai_label}</figcaption>")
+            else:
+                credit_html = f'<figcaption class="thumb-credit">{ai_label}</figcaption>'
 
         corr_note = (p.get("correctionNote") or "").strip()
         corr_html = (
