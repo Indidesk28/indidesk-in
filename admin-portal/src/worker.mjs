@@ -41,9 +41,11 @@ async function gh(env,path,method='GET',body,allow404=false){
   if(!res.ok)fail('GitHub request failed ('+res.status+'). Check repository permissions or retry.',502);
   return res.status===204?null:res.json();
 }
-async function posts(env){
-  if(!env.GITHUB_TOKEN)fail('GitHub connection is not configured',503);
-  const r=await fetch(REPO+'/contents/data/posts.json?ref=main',{headers:{Authorization:'Bearer '+env.GITHUB_TOKEN,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'IndiDesk-admin'}});
+export async function posts(env,fetcher=fetch){
+  // The production article index is public. Draft-only testing does not need write credentials.
+  const headers={Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'IndiDesk-admin'};
+  if(env.GITHUB_TOKEN)headers.Authorization='Bearer '+env.GITHUB_TOKEN;
+  const r=await fetcher(REPO+'/contents/data/posts.json?ref=main',{headers});
   if(!r.ok)fail('Cannot load the production article index ('+r.status+')',502);
   const text=await r.text();if(text.length>12000000)fail('Article index exceeds current safe processing limit',503);
   return JSON.parse(text);
@@ -68,7 +70,7 @@ async function stage(env,row){
   return commit.sha;
 }
 async function processDraft(env,id){
-  if(env.PUBLISH_ENABLED!=='true')return;
+  if(env.PUBLISH_ENABLED!=='true'||!env.GITHUB_TOKEN)return;
   const lock=await env.DB.prepare("UPDATE drafts SET state='dispatching',updated_at=? WHERE id=? AND state IN ('queued','scheduled') AND scheduled_at<=?").bind(now(),id,now()).run();
   if(!lock.meta.changes)return;
   try{
@@ -124,7 +126,7 @@ export async function translate(env,source,target,texts,fetcher=fetch){
 }
 async function api(req,env,ctx,path){
   if(req.method!=='GET'&&req.headers.get('Origin')!==new URL(req.url).origin)fail('Cross-origin request rejected',403);
-  if(path==='/api/config'&&req.method==='GET')return json({publishEnabled:env.PUBLISH_ENABLED==='true',translated:!!env.TRANSLATE_API_KEY,db:!!env.DB,categories:CATEGORIES});
+  if(path==='/api/config'&&req.method==='GET')return json({publishEnabled:env.PUBLISH_ENABLED==='true'&&!!env.GITHUB_TOKEN,translated:!!env.TRANSLATE_API_KEY,db:!!env.DB,categories:CATEGORIES});
   if(!env.DB)fail('Private draft database is not configured',503);
   if(path==='/api/posts'&&req.method==='GET')return json((await posts(env)).map(p=>({slug:p.slug,title:p.title,category:p.category,date:p.date})));
   if(path==='/api/translate'&&req.method==='POST'){const b=await readJson(req);return json({texts:await translate(env,b.source,b.target,b.texts)});}
@@ -149,7 +151,7 @@ async function api(req,env,ctx,path){
   }
   if(req.method==='POST'&&action==='cancel'){const result=await env.DB.prepare("UPDATE drafts SET state='draft',scheduled_at=NULL,revision=revision+1,updated_at=? WHERE id=? AND state='scheduled'").bind(now(),id).run();if(!result.meta.changes)fail('Only scheduled posts not yet dispatched can be cancelled',409);return json(summary(await getDraft(env,id)));}
   if(req.method==='POST'&&['submit','retry'].includes(action)){
-    if(env.PUBLISH_ENABLED!=='true')fail('Publishing is disabled until the owner approves production setup.',403);
+    if(env.PUBLISH_ENABLED!=='true'||!env.GITHUB_TOKEN)fail('Publishing is disabled until the owner approves production setup and configures the publishing credential.',403);
     const b=await readJson(req),d=JSON.parse(row.payload),p=await posts(env);
     if(action==='retry'&&p.some(x=>x.adminRequestId===id)){await env.DB.prepare("UPDATE drafts SET state='deploying',updated_at=? WHERE id=?").bind(now(),id).run();return json(summary(await getDraft(env,id)));}
     const ck=check(d,p);if(!ck.ready)return json({error:'Resolve mandatory checks before publishing',checks:ck.results},422);
@@ -182,7 +184,7 @@ export default {
     }catch(e){return json({error:e.status?e.message:'Unexpected server error. Please retry.'},e.status||500);}
   },
   async scheduled(event,env,ctx){
-    if(!env.DB||env.PUBLISH_ENABLED!=='true')return;
+    if(!env.DB||env.PUBLISH_ENABLED!=='true'||!env.GITHUB_TOKEN)return;
     const {results}=await env.DB.prepare("SELECT id FROM drafts WHERE state IN ('queued','scheduled') AND scheduled_at<=? ORDER BY scheduled_at LIMIT 3").bind(now()).all();
     for(const r of results)await processDraft(env,r.id);
   }
