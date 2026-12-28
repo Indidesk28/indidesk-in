@@ -92,6 +92,31 @@ try:
             page.wait_for_url(BASE + "/inflation-calculator/", wait_until="load")
             assert page.url == BASE + "/inflation-calculator/"
             verify(page, f"{width}px preserved inflation redirect")
+            visit(page, "/calculators/simple-interest/")
+            page.locator("#general-en").click()
+            expect(page.locator("#general-result")).to_have_text("₹11,250")
+            page.locator("#general-p").fill("10000")
+            page.locator("#general-r").fill("5")
+            page.locator("#general-t").fill("2")
+            expect(page.locator("#general-result")).to_have_text("₹1,000")
+            page.locator("#general-hi").click()
+            expect(page.locator("#general-result-label")).to_have_text("साधारण ब्याज")
+            expect(page.locator("#general-stats")).to_contain_text("₹11,000")
+            page.locator("#general-p").fill("")
+            expect(page.locator("#general-result")).to_have_text("—")
+            page.locator("#general-reset").click()
+            expect(page.locator("#general-result")).to_have_text("₹11,250")
+            screenshot(page, width, "legacy-hi")
+            verify(page, f"{width}px legacy standalone, Hindi, input validation and reset")
+            visit(page, "/emi-calculator/")
+            language(page, "en", width)
+            page.locator("#f1").fill("120000")
+            page.locator("#f2").fill("0")
+            page.locator("#f3").fill("1")
+            expect(page.locator("#sc-val")).to_have_text("₹10,000")
+            language(page, "hi", width)
+            expect(page.locator("#sc-lbl")).to_have_text("मासिक EMI")
+            verify(page, f"{width}px old canonical EMI page and Hindi")
             assert not errors, errors
             if width == 1440:
                 visit(page, "/calculators/length-converter/")
@@ -105,6 +130,13 @@ try:
                     expect(page.locator("#general-result")).not_to_have_text("—")
                     assert page.locator("link[rel=canonical]").get_attribute("href") == "https://indidesk.in/calculators/" + slug + "/"
                 print(f"PASS all {len(slugs)} new standalone pages render in Chromium")
+                for slug in ["ppf","sip","emi","home-loan-emi","income-tax","gst","fd","rd","ssy","scss","nsc","hra","gratuity","in-hand-salary","age","compound-interest","inflation"]:
+                    visit(page, f"/{slug}-calculator/")
+                    expect(page.locator("#sc-val")).not_to_have_text("—")
+                    expect(page.locator("#sc-val")).not_to_be_empty()
+                    assert page.locator("link[rel=canonical]").get_attribute("href") == f"https://indidesk.in/{slug}-calculator/"
+                    fit(page)
+                print("PASS all 17 existing root calculator pages render and preserve canonicals")
                 assert not errors, errors
             ctx.close()
         browser.close()

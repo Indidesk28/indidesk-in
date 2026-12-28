@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const tool=window.IndiDeskExpansion.tools.find(t=>t.id===document.body.dataset.calcId);
+  const tool=[...(window.IndiDeskExpansion?.tools||[]),...(window.IndiDeskLegacy?.tools||[])].find(t=>t.id===document.body.dataset.calcId);
   if(!tool)return;
   const $=id=>document.getElementById(id), result=$('general-result'),label=$('general-result-label'),status=$('general-status'),copy=$('general-copy');
   let lang='en',valid=false;
@@ -10,6 +10,9 @@
   }
   function render(){
     const out=tool.calc(values(),lang);label.textContent=out.mainLbl;result.textContent=out.mainVal;valid=out.mainVal!=='—';copy.disabled=!valid;status.textContent=valid?'':out.note;
+    const stats=$('general-stats'),note=$('general-note');
+    if(stats){stats.replaceChildren();for(const [key,val] of out.stats||[]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=val;stats.append(dt,dd);}stats.parentElement.hidden=!valid;}
+    if(note)note.textContent=valid?out.note:'';
   }
   function apply(l){
     lang=l==='hi'?'hi':'en';

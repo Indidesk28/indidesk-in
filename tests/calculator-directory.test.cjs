@@ -16,7 +16,7 @@ class El {
 const ids=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],new El()]));
 const root=ids.get('indidesk-calcs');root.appendChild(ids.get('ich-directory'));
 const document={getElementById(id){if(id.startsWith('ich-f-'))return ids.get('ich-inputs').children.flatMap(x=>x.children).find(x=>x.id===id)||null;return ids.get(id);},createElement(tag){return new El(tag);},querySelectorAll(){return [];},documentElement:{getAttribute(){return 'en';}}};
-const events={},win={IndiDeskExpansion:expansion,location:{hash:'',href:'https://indidesk.in/calculators/',replace(h){this.replaced=h;},assign(h){this.assigned=h;}},addEventListener(k,fn){events[k]=fn;}};
+const events={},win={IndiDeskLegacy:require('../assets/calculator-legacy.js'),IndiDeskExpansion:expansion,location:{hash:'',href:'https://indidesk.in/calculators/',replace(h){this.replaced=h;},assign(h){this.assigned=h;}},addEventListener(k,fn){events[k]=fn;}};
 const context={document,window:win,localStorage:{getItem(){return 'en';}},history:{replaceState(a,b,c){win.location.hash=c;}},navigator:{},console,setTimeout,Date};
 vm.runInNewContext(script.replace('    var startHash =','    window.__test = {TOOLS,CATS,openTool,readVals,renderDirectory,applyLang};\n    var startHash ='),context);
 const h=win.__test;

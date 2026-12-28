@@ -2,7 +2,7 @@
 
 Source: calculators/index.html on calculator-platform-upgrade.
 
-Static extraction found 109 declarations and 109 unique IDs. Runtime availability and formula accuracy are not yet verified.
+109 original unique IDs are retained in the shared legacy module and covered by default, invalid-input and sample numerical tests. 145 new general tools and 2 currency converters bring the directory to 256 entries. The 17th pre-existing root (inflation) is linked separately; there are 257 standalone canonical calculator URLs, including 238 generated pages.
 
 - sip
 - mutual-fund
@@ -114,8 +114,10 @@ Static extraction found 109 declarations and 109 unique IDs. Runtime availabilit
 - age
 - percentage
 
-## Next steps
-- Preserve existing tools and URLs.
-- Verify runtime inventory and formulas.
-- Complete INR conversion, then add nonduplicate categories.
-- Keep production and publishing automation unchanged.
+## Verification and limits
+- All existing hash IDs and root URLs remain available. Shared legacy calculations power existing root calculators and 93 new legacy standalone pages; the inflation root retains a separate model.
+- Financial calculations are estimates; targeted tax, deposit and other corrections are not professional certification of every financial rule.
+- English and Hindi interface labels and result translations are supplied. Formula-specific prose varies; Hindi language and financial-domain editorial review are recommended.
+- Dedicated branch-only Chromium workflow builds the checkout and checks desktop/mobile interaction, never deploying or publishing.
+- Generated calculator pages can be recreated with `node scripts/generate_calculator_pages.cjs`; verify with `--check`. Do not overwrite newly published articles during branch reconciliation.
+- Production merge and deployment require final approval.

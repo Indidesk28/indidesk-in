@@ -33,6 +33,7 @@ jobs:
           node tests/inr-words.test.cjs
           node tests/calculator-expansion.test.cjs
           node tests/calculator-directory.test.cjs
+          node tests/legacy-calculator.test.cjs
           node tests/calculator-pages.test.cjs
           node scripts/generate_calculator_pages.cjs --check
           python tests/calculator_sitemap_test.py
