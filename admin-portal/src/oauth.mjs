@@ -35,21 +35,29 @@ export async function oauthRoute(req,env,security,fetcher=fetch){
     const [state,verifier,...rest]=cookieValue(req,FLOW).split('.');
     const code=url.searchParams.get('code'),returnedState=url.searchParams.get('state');
     if(rest.length||!valid(state)||!valid(verifier)||state!==returnedState||!code||code.length>500||url.searchParams.get('error'))return response('Sign-in was not completed. Start again from the admin home page.',403,security,{'Set-Cookie':cookie(FLOW,'',0)});
+    let stage='token exchange';
+    const failed=reason=>response('GitHub sign-in failed ('+reason+'). Start again from the admin home page.',502,security,{'Set-Cookie':cookie(FLOW,'',0)});
     try{
-      const exchange=await fetcher('https://github.com/login/oauth/access_token',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:env.GITHUB_OAUTH_CLIENT_ID,client_secret:env.GITHUB_OAUTH_CLIENT_SECRET,code,redirect_uri:env.AUTH_ORIGIN+'/auth/callback',code_verifier:verifier})});
-      if(!exchange.ok)throw Error('Exchange failed');
-      const result=await exchange.json();if(!result.access_token||result.error)throw Error('No token');
+      const exchange=await fetcher('https://github.com/login/oauth/access_token',{method:'POST',redirect:'error',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded','User-Agent':'IndiDesk-admin'},body:new URLSearchParams({client_id:env.GITHUB_OAUTH_CLIENT_ID,client_secret:env.GITHUB_OAUTH_CLIENT_SECRET,code,redirect_uri:env.AUTH_ORIGIN+'/auth/callback',code_verifier:verifier})});
+      if(!exchange.ok)return failed('token exchange HTTP '+exchange.status);
+      const result=await exchange.json();
+      if(!result.access_token||result.error){
+        const known=['incorrect_client_credentials','redirect_uri_mismatch','bad_verification_code','unverified_user_email','invalid_grant'];
+        return failed(known.includes(result.error)?result.error:'token not issued');
+      }
+      stage='profile verification';
       // No repository scope is requested. The authenticated public profile returns immutable user id.
-      const user=await fetcher('https://api.github.com/user',{headers:{Authorization:'Bearer '+result.access_token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'IndiDesk-admin'}});
-      if(!user.ok)throw Error('Profile failed');
+      const user=await fetcher('https://api.github.com/user',{redirect:'error',headers:{Authorization:'Bearer '+result.access_token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'IndiDesk-admin'}});
+      if(!user.ok)return failed('profile verification HTTP '+user.status);
       const profile=await user.json();
       if(String(profile.id)!==OWNER)return response('This GitHub account is not authorized to enter the IndiDesk admin portal.',403,security,{'Set-Cookie':cookie(FLOW,'',0)});
+      stage='private session storage';
       const sid=token(),digest=await hash(sid),expiry=Math.floor(Date.now()/1000)+8*3600;
       await env.DB.prepare('INSERT INTO admin_sessions(session_hash,owner_id,expires_at) VALUES(?,?,?)').bind(digest,OWNER,expiry).run();
       const previous=cookieValue(req,SESSION);if(valid(previous))await env.DB.prepare('DELETE FROM admin_sessions WHERE session_hash=?').bind(await hash(previous)).run();
       await env.DB.prepare('DELETE FROM admin_sessions WHERE expires_at<=?').bind(Math.floor(Date.now()/1000)).run();
       return redirect(env.AUTH_ORIGIN+'/',security,[cookie(FLOW,'',0),cookie(SESSION,sid,8*3600)]);
-    }catch{return response('GitHub sign-in failed. Start again from the admin home page.',502,security,{'Set-Cookie':cookie(FLOW,'',0)});}
+    }catch{return failed(stage);}
   }
   if(path==='/auth/logout'&&req.method==='POST'){
     if(req.headers.get('Origin')!==env.AUTH_ORIGIN)return response('Cross-origin request rejected.',403,security);
