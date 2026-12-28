@@ -18,7 +18,6 @@
     }
   ],
   "vars": {
-    "PUBLISH_ENABLED": "false",
     "ADMIN_EMAIL": "indidesk28@gmail.com",
     "AUTH_MODE": "password",
     "AUTH_ORIGIN": "https://admin.indidesk.in",
