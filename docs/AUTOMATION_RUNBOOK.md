@@ -56,7 +56,7 @@ git checkout backup-pre-automation-upgrade
 ```
 
 ## 6. Approved Publisher Info & 16-Step Future Publishing Quality Workflow
-- **Owner / Founder / Editor-in-Chief:** Mr. Nayak (M.Com., 10 years in accounting — text-only profile at `/editor/`)
+- **Owner / Founder / Editor-in-Chief:** Mr. Nayak (text-only profile at `/editor/`; education and experience are not published)
 - **Collective Byline:** Team IndiDesk (`/author/`) · **Contact:** `indidesk28@gmail.com`
 - **Status:** Independent · Self-funded · Current revenue: None · Political affiliation: None
 - **Active 7 Cron Triggers:** Unchanged by this branch — switching scheduled runs to hold drafts in `data/pending_review.json` until explicit `editorialApproved: true` approval can be enabled separately once approved by Mr. Nayak.

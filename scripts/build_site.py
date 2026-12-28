@@ -599,7 +599,7 @@ def build_article_pages(posts: list[dict]) -> None:
           <div class="article-body" id="id-art-body">{body_en}</div>
           <div class="verify-box" data-i18n="verify_note">Always verify final job, exam, tax, and scheme details on official .gov.in portals before applying or making financial decisions.</div>
           <div class="author-card" id="id-author-card">
-            <a href="/author/"><strong data-i18n="author_desk_title">Team IndiDesk</strong></a> — <span data-i18n="author_desk_text">Independent, self-funded bilingual reporting &amp; citizen guides overseen by Founder and Editor-in-Chief Mr. Nayak (M.Com., 10 years in accounting). Review our</span> <a href="/fact-checking-policy/" data-i18n="fact_pol">Fact-Checking Policy</a>, <a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a>, <span data-i18n="author_flag_text">or flag a correction via</span> <a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>.
+            <a href="/author/"><strong data-i18n="author_desk_title">Team IndiDesk</strong></a> — <span data-i18n="author_desk_text">Independent, self-funded bilingual reporting &amp; citizen guides overseen by Founder and Editor-in-Chief Mr. Nayak. Review our</span> <a href="/fact-checking-policy/" data-i18n="fact_pol">Fact-Checking Policy</a>, <a href="/editorial-policy/" data-i18n="editorial_pol">Editorial Policy</a>, <span data-i18n="author_flag_text">or flag a correction via</span> <a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>.
             <div class="author-card-links">
               <a href="/editor/" data-i18n="editor_profile">Editor-in-Chief</a>
               <a href="/ownership/" data-i18n="ownership_disc">Ownership &amp; Funding</a>
@@ -814,11 +814,6 @@ def build_homepage(posts: list[dict]) -> None:
         "name": "Mr. Nayak",
         "jobTitle": "Founder and Editor-in-Chief",
         "url": f"{SITE_URL}/editor/",
-        "hasCredential": {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "degree",
-            "name": "Master of Commerce (M.Com.)",
-        },
         "worksFor": {"@id": f"{SITE_URL}/#organization"},
     }
 

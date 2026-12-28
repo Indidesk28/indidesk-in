@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate all 11 bilingual (EN + HI) IndiDesk editorial credibility, profile & transparency pages.
 
-Uses strictly owner-approved facts (Mr. Nayak, Founder & Editor-in-Chief, M.Com., 10 yrs accounting,
+Uses strictly owner-approved facts (Mr. Nayak, Founder & Editor-in-Chief,
 Team IndiDesk byline, India, indidesk28@gmail.com, independent, self-funded, current revenue: none,
 political affiliation: none, manual editorial review & approval before publication).
 """
@@ -59,14 +59,8 @@ EDITOR_ENTITY = {
     "knowsLanguage": ["en", "hi"],
     "description": (
         "Mr. Nayak is the Founder and Editor-in-Chief of IndiDesk. "
-        "He holds a Master of Commerce (M.Com.) degree and has 10 years of professional experience in accounting. "
         "He oversees editorial quality, factual accuracy and content approval at IndiDesk."
     ),
-    "hasCredential": {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "degree",
-        "name": "Master of Commerce (M.Com.)",
-    },
     "worksFor": {"@id": f"{SITE_URL}/#organization"},
 }
 
@@ -256,7 +250,7 @@ def build_all() -> None:
 <table class="eeat-facts">
   <tr><th>Brand / Website</th><td>IndiDesk (<a href="{SITE_URL}/">indidesk.in</a>)</td></tr>
   <tr><th>Owner &amp; Founder</th><td><a href="/editor/">Mr. Nayak</a></td></tr>
-  <tr><th>Editor-in-Chief</th><td><a href="/editor/">Mr. Nayak</a> (M.Com., 10 years in accounting)</td></tr>
+  <tr><th>Editor-in-Chief</th><td><a href="/editor/">Mr. Nayak</a></td></tr>
   <tr><th>Collective Byline</th><td><a href="/author/">Team IndiDesk</a></td></tr>
   <tr><th>Operating Location</th><td>India</td></tr>
   <tr><th>Languages</th><td>English and Hindi</td></tr>
@@ -285,7 +279,7 @@ def build_all() -> None:
 <table class="eeat-facts">
   <tr><th>ब्रांड / वेबसाइट</th><td>IndiDesk (<a href="{SITE_URL}/">indidesk.in</a>)</td></tr>
   <tr><th>स्वामी व संस्थापक</th><td><a href="/editor/">श्री नायक (Mr. Nayak)</a></td></tr>
-  <tr><th>प्रधान संपादक</th><td><a href="/editor/">श्री नायक</a> (M.Com., लेखांकन क्षेत्र में 10 वर्षों का अनुभव)</td></tr>
+  <tr><th>प्रधान संपादक</th><td><a href="/editor/">श्री नायक</a></td></tr>
   <tr><th>लेखक नाम (बायलाइन)</th><td><a href="/author/">Team IndiDesk</a></td></tr>
   <tr><th>संचालन स्थान</th><td>भारत</td></tr>
   <tr><th>भाषाएँ</th><td>अंग्रेज़ी और हिंदी</td></tr>
@@ -327,16 +321,16 @@ def build_all() -> None:
         slug="author",
         title_en="Team IndiDesk – Author Profile",
         title_hi="Team IndiDesk – लेखक प्रोफ़ाइल",
-        meta_desc="Team IndiDesk is the collective editorial byline of IndiDesk.in, overseen by Founder and Editor-in-Chief Mr. Nayak (M.Com., 10 years accounting experience).",
+        meta_desc="Team IndiDesk is the collective editorial byline of IndiDesk.in, overseen by Founder and Editor-in-Chief Mr. Nayak.",
         body_en="""<span class="eeat-badge">Collective Editorial Byline</span>
 <p><strong>Team IndiDesk</strong> is the collective editorial byline used for news briefs, policy explainers, personal finance guides, government scheme summaries, technology updates, sports reports, entertainment coverage, and educational guides published on <strong>IndiDesk (indidesk.in)</strong>.</p>
 
 <h2>Editorial Oversight</h2>
-<p>IndiDesk does not invent individual journalist profiles or fictional staff names. All articles carrying the <strong>Team IndiDesk</strong> byline are overseen and approved by <a href="/editor/"><strong>Mr. Nayak</strong></a>, Founder and Editor-in-Chief (Master of Commerce, M.Com.; 10 years of professional experience in accounting), under our mandatory manual editorial review process before publication.</p>
+<p>IndiDesk does not invent individual journalist profiles or fictional staff names. All articles carrying the <strong>Team IndiDesk</strong> byline are overseen and approved by <a href="/editor/"><strong>Mr. Nayak</strong></a>, Founder and Editor-in-Chief, under our mandatory manual editorial review process before publication.</p>
 
 <table class="eeat-facts">
   <tr><th>Byline Name</th><td>Team IndiDesk</td></tr>
-  <tr><th>Editor-in-Chief</th><td><a href="/editor/">Mr. Nayak</a> (M.Com., 10 years in accounting)</td></tr>
+  <tr><th>Editor-in-Chief</th><td><a href="/editor/">Mr. Nayak</a></td></tr>
   <tr><th>Publication</th><td><a href="/">IndiDesk (indidesk.in)</a></td></tr>
   <tr><th>Languages</th><td>English and Hindi</td></tr>
   <tr><th>Location</th><td>India</td></tr>
@@ -358,11 +352,11 @@ def build_all() -> None:
 <p><strong>Team IndiDesk</strong> वह सामूहिक संपादकीय नाम (बायलाइन) है जिसका उपयोग <strong>IndiDesk (indidesk.in)</strong> पर प्रकाशित समाचारों, नीति विश्लेषणों, पर्सनल फ़ाइनेंस गाइड, सरकारी योजनाओं, प्रौद्योगिकी, खेल, मनोरंजन और शैक्षिक लेखों के लिए किया जाता है।</p>
 
 <h2>संपादकीय देखरेख</h2>
-<p>IndiDesk किसी भी काल्पनिक पत्रकार या स्टाफ़ सदस्य का नाम नहीं बनाता। <strong>Team IndiDesk</strong> बायलाइन से प्रकाशित सभी लेख प्रकाशन से पहले संस्थापक व प्रधान संपादक <a href="/editor/"><strong>श्री नायक (Mr. Nayak)</strong></a> (M.Com., लेखांकन में 10 वर्षों का पेशेवर अनुभव) की देखरेख और मैनुअल संपादकीय स्वीकृति से गुजरते हैं।</p>
+<p>IndiDesk किसी भी काल्पनिक पत्रकार या स्टाफ़ सदस्य का नाम नहीं बनाता। <strong>Team IndiDesk</strong> बायलाइन से प्रकाशित सभी लेख प्रकाशन से पहले संस्थापक व प्रधान संपादक <a href="/editor/"><strong>श्री नायक (Mr. Nayak)</strong></a> की देखरेख और मैनुअल संपादकीय स्वीकृति से गुजरते हैं।</p>
 
 <table class="eeat-facts">
   <tr><th>बायलाइन नाम</th><td>Team IndiDesk</td></tr>
-  <tr><th>प्रधान संपादक</th><td><a href="/editor/">श्री नायक</a> (M.Com., लेखांकन में 10 वर्ष का अनुभव)</td></tr>
+  <tr><th>प्रधान संपादक</th><td><a href="/editor/">श्री नायक</a></td></tr>
   <tr><th>प्रकाशन</th><td><a href="/">IndiDesk (indidesk.in)</a></td></tr>
   <tr><th>भाषाएँ</th><td>अंग्रेज़ी और हिंदी</td></tr>
   <tr><th>स्थान</th><td>भारत</td></tr>
@@ -399,9 +393,9 @@ def build_all() -> None:
         slug="editor",
         title_en="Mr. Nayak – Founder & Editor-in-Chief",
         title_hi="श्री नायक – संस्थापक एवं प्रधान संपादक",
-        meta_desc="Mr. Nayak is the Founder and Editor-in-Chief of IndiDesk (M.Com., 10 years professional experience in accounting), overseeing editorial quality and approvals.",
+        meta_desc="Mr. Nayak is the Founder and Editor-in-Chief of IndiDesk, overseeing editorial quality and approvals.",
         body_en="""<span class="eeat-badge">Founder &amp; Editor-in-Chief · Text-Only Profile</span>
-<p>Mr. Nayak is the Founder and Editor-in-Chief of IndiDesk. He holds a Master of Commerce (M.Com.) degree and has 10 years of professional experience in accounting.</p>
+<p>Mr. Nayak is the Founder and Editor-in-Chief of IndiDesk.</p>
 <p>He oversees editorial quality, factual accuracy and content approval at IndiDesk. His professional background is particularly relevant to personal finance, taxation and accounting.</p>
 <p>He is committed to providing accurate, impartial and accessible information to readers in English and Hindi.</p>
 
@@ -409,8 +403,6 @@ def build_all() -> None:
 <table class="eeat-facts">
   <tr><th>Name</th><td>Mr. Nayak</td></tr>
   <tr><th>Role</th><td>Owner, Founder &amp; Editor-in-Chief, IndiDesk</td></tr>
-  <tr><th>Educational Qualification</th><td>Master of Commerce (M.Com.)</td></tr>
-  <tr><th>Professional Experience</th><td>10 years in accounting</td></tr>
   <tr><th>Areas of Oversight</th><td>Editorial quality, factual accuracy, source verification &amp; pre-publication approval</td></tr>
   <tr><th>Relevant Subject Focus</th><td>Personal finance, taxation &amp; accounting</td></tr>
   <tr><th>Languages</th><td>English and Hindi</td></tr>
@@ -422,7 +414,7 @@ def build_all() -> None:
 <p>Every article published on IndiDesk under the collective <a href="/author/">Team IndiDesk</a> byline requires manual editorial review and approval before publication. IndiDesk operates independently, is self-funded, currently earns no revenue, and holds no political affiliation.</p>
 <p>To submit feedback, editorial inquiries, or factual correction requests, email <a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>. See our <a href="/ownership/">Ownership &amp; Funding Disclosure</a>, <a href="/editorial-policy/">Editorial Policy</a>, and <a href="/corrections-policy/">Corrections Policy</a>.</p>""",
         body_hi="""<span class="eeat-badge">संस्थापक एवं प्रधान संपादक · केवल पाठ प्रोफ़ाइल</span>
-<p>श्री नायक (Mr. Nayak) IndiDesk के संस्थापक और प्रधान संपादक हैं। उनके पास मास्टर ऑफ़ कॉमर्स (M.Com.) की डिग्री है और लेखांकन (अकाउंटिंग) के क्षेत्र में 10 वर्षों का पेशेवर अनुभव है।</p>
+<p>श्री नायक (Mr. Nayak) IndiDesk के संस्थापक और प्रधान संपादक हैं।</p>
 <p>वे IndiDesk में संपादकीय गुणवत्ता, तथ्यात्मक सटीकता और प्रकाशन से पूर्व सामग्री स्वीकृति की देखरेख करते हैं। उनकी पेशेवर पृष्ठभूमि विशेष रूप से पर्सनल फ़ाइनेंस, टैक्सेशन और अकाउंटिंग से जुड़ी सामग्री के लिए प्रासंगिक है।</p>
 <p>वे अंग्रेज़ी और हिंदी में पाठकों को सटीक, निष्पक्ष और सुलभ जानकारी उपलब्ध कराने के लिए प्रतिबद्ध हैं।</p>
 
@@ -430,8 +422,6 @@ def build_all() -> None:
 <table class="eeat-facts">
   <tr><th>नाम</th><td>श्री नायक (Mr. Nayak)</td></tr>
   <tr><th>भूमिका</th><td>स्वामी, संस्थापक एवं प्रधान संपादक, IndiDesk</td></tr>
-  <tr><th>शैक्षणिक योग्यता</th><td>मास्टर ऑफ़ कॉमर्स (M.Com.)</td></tr>
-  <tr><th>पेशेवर अनुभव</th><td>लेखांकन (Accounting) में 10 वर्ष</td></tr>
   <tr><th>मुख्य दायित्व</th><td>संपादकीय गुणवत्ता, तथ्यात्मक जाँच, स्रोत सत्यापन एवं प्रकाशन स्वीकृति</td></tr>
   <tr><th>प्रासंगिक विषय क्षेत्र</th><td>पर्सनल फ़ाइनेंस, टैक्सेशन व अकाउंटिंग</td></tr>
   <tr><th>भाषाएँ</th><td>अंग्रेज़ी और हिंदी</td></tr>
@@ -467,7 +457,7 @@ def build_all() -> None:
 
 <table class="eeat-facts">
   <tr><th>Owner &amp; Founder</th><td><a href="/editor/">Mr. Nayak</a></td></tr>
-  <tr><th>Editor-in-Chief</th><td><a href="/editor/">Mr. Nayak</a> (M.Com., 10 years in accounting)</td></tr>
+  <tr><th>Editor-in-Chief</th><td><a href="/editor/">Mr. Nayak</a></td></tr>
   <tr><th>Ownership Structure</th><td>Independent (individual ownership)</td></tr>
   <tr><th>Funding Model</th><td>Self-funded</td></tr>
   <tr><th>Current Revenue</th><td>None</td></tr>
@@ -487,7 +477,7 @@ def build_all() -> None:
 
 <table class="eeat-facts">
   <tr><th>स्वामी व संस्थापक</th><td><a href="/editor/">श्री नायक (Mr. Nayak)</a></td></tr>
-  <tr><th>प्रधान संपादक</th><td><a href="/editor/">श्री नायक</a> (M.Com., लेखांकन में 10 वर्ष का अनुभव)</td></tr>
+  <tr><th>प्रधान संपादक</th><td><a href="/editor/">श्री नायक</a></td></tr>
   <tr><th>स्वामित्व संरचना</th><td>स्वतंत्र (व्यक्तिगत स्वामित्व)</td></tr>
   <tr><th>वित्तपोषण मॉडल</th><td>स्व-वित्तपोषित (Self-funded)</td></tr>
   <tr><th>वर्तमान राजस्व</th><td>कोई नहीं (शून्य)</td></tr>
@@ -529,7 +519,7 @@ def build_all() -> None:
 <p>IndiDesk is independently owned, self-funded, holds no political affiliation, and currently generates no revenue. We maintain neutral, balanced language across political, economic, and social coverage. See our <a href="/ownership/">Ownership &amp; Funding Disclosure</a>.</p>
 
 <h2>2. Manual Editorial Review &amp; Byline Transparency</h2>
-<p>Every article published on IndiDesk requires <strong>manual editorial review and approval before publication</strong>, overseen by Founder and Editor-in-Chief <a href="/editor/">Mr. Nayak</a> (M.Com., 10 years in accounting). Articles use the collective byline <a href="/author/">Team IndiDesk</a>; we do not invent individual journalists or staff profiles.</p>
+<p>Every article published on IndiDesk requires <strong>manual editorial review and approval before publication</strong>, overseen by Founder and Editor-in-Chief <a href="/editor/">Mr. Nayak</a>. Articles use the collective byline <a href="/author/">Team IndiDesk</a>; we do not invent individual journalists or staff profiles.</p>
 
 <h2>3. Content Types &amp; Standards</h2>
 <ul>
@@ -555,7 +545,7 @@ def build_all() -> None:
 <p>IndiDesk स्वतंत्र, स्व-वित्तपोषित और गैर-राजनीतिक है तथा वर्तमान में इसका कोई राजस्व नहीं है। हम सभी राजनीतिक, आर्थिक और सामाजिक खबरों में निष्पक्ष व संतुलित भाषा का पालन करते हैं। देखें <a href="/ownership/">स्वामित्व व वित्तपोषण प्रकटीकरण</a>।</p>
 
 <h2>2. मैनुअल संपादकीय समीक्षा व बायलाइन पारदर्शिता</h2>
-<p>IndiDesk पर प्रकाशित प्रत्येक लेख के लिए प्रकाशन से पहले <strong>मैनुअल संपादकीय समीक्षा और स्वीकृति</strong> आवश्यक है, जिसकी देखरेख संस्थापक व प्रधान संपादक <a href="/editor/">श्री नायक (Mr. Nayak)</a> (M.Com., लेखांकन में 10 वर्ष का अनुभव) करते हैं। सभी लेख <a href="/author/">Team IndiDesk</a> सामूहिक बायलाइन से प्रकाशित होते हैं; हम काल्पनिक पत्रकारों के नाम नहीं बनाते।</p>
+<p>IndiDesk पर प्रकाशित प्रत्येक लेख के लिए प्रकाशन से पहले <strong>मैनुअल संपादकीय समीक्षा और स्वीकृति</strong> आवश्यक है, जिसकी देखरेख संस्थापक व प्रधान संपादक <a href="/editor/">श्री नायक (Mr. Nayak)</a> करते हैं। सभी लेख <a href="/author/">Team IndiDesk</a> सामूहिक बायलाइन से प्रकाशित होते हैं; हम काल्पनिक पत्रकारों के नाम नहीं बनाते।</p>
 
 <h2>3. सामग्री मानक</h2>
 <ul>
