@@ -246,5 +246,27 @@
     "category": null,
     "sourcesCount": 0,
     "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T15:40:00+05:30",
+    "slot": "15:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "nothing-phone-4c-launched-india-price-specs-sale-date",
+    "category": "Tech",
+    "sourcesCount": 7,
+    "notes": "Fresh Dec 28 launch (replacing unpushed Dec 27 cricket result per owner 'Old news' feedback). Cross-verified via The Hindu, Mint, Business Today, FoneArena, 91mobiles, Beebom Gadgets, Android Authority. Original writing, inline attribution, AI-generated illustration caption."
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T15:40:00+05:30",
+    "slot": "15:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]
