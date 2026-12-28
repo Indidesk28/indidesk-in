@@ -1,4 +1,5 @@
 import { normalize, check, makePost, CATEGORIES } from './model.mjs';
+import { githubAuth, oauthRoute, showLogin } from './oauth.mjs';
 const REPO='https://api.github.com/repos/Indidesk28/indidesk-in';
 const ID=/^[a-f0-9-]{36}$/;
 const enc=new TextEncoder(),dec=new TextDecoder();
@@ -163,9 +164,18 @@ async function api(req,env,ctx,path){
 }
 export default {
   async fetch(req,env,ctx){
-    if(!await authenticate(req,env))return json({error:'Administrator authentication required. Sign in through the configured Cloudflare Access application.'},403);
     const path=new URL(req.url).pathname;
     try{
+      if(env.AUTH_MODE==='github'){
+        if(path.startsWith('/auth/'))return await oauthRoute(req,env,security);
+        if(!await githubAuth(req,env)){
+          if(path.startsWith('/api/'))return json({error:'Administrator authentication required. Sign in with GitHub.'},403);
+          if(path==='/'&&req.method==='GET')return showLogin(security);
+          return json({error:'Administrator authentication required.'},403);
+        }
+      }else if(env.AUTH_MODE==='access'){
+        if(!await authenticate(req,env))return json({error:'Administrator authentication required. Sign in through Cloudflare Access.'},403);
+      }else return json({error:'Administrator authentication is not configured.'},503);
       if(path.startsWith('/api/'))return await api(req,env,ctx,path);
       if(!['GET','HEAD'].includes(req.method))fail('Method not allowed',405);
       const r=await env.ASSETS.fetch(req);const h=new Headers(r.headers);for(const [k,v] of Object.entries(security))h.set(k,v);return new Response(r.body,{status:r.status,headers:h});

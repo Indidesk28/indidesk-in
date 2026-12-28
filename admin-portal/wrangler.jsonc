@@ -19,7 +19,10 @@
   ],
   "vars": {
     "PUBLISH_ENABLED": "false",
-    "ADMIN_EMAIL": "indidesk28@gmail.com"
+    "ADMIN_EMAIL": "indidesk28@gmail.com",
+    "AUTH_MODE": "github",
+    "AUTH_ORIGIN": "https://admin.indidesk.in",
+    "ADMIN_GITHUB_ID": "373588471"
   },
   "triggers": {
     "crons": [

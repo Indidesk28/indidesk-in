@@ -1,8 +1,8 @@
 # IndiDesk editorial admin (development branch)
 
-A separate, Access-protected Cloudflare Worker for creating **new** bilingual articles, private D1 drafts, image optimization in-browser, translations, live previews, scheduling and SEO checks. Public website templates, URLs, existing articles, calculator pages, newsroom configuration and Antigravity schedules remain unchanged. The existing static-site builder consumes the same post schema. No ChatGPT or Antigravity dependency.
+A separate, GitHub OAuth-protected Cloudflare Worker for creating **new** bilingual articles, private D1 drafts, image optimization in-browser, translations, live previews, scheduling and SEO checks. Public website templates, URLs, existing articles, calculator pages, newsroom configuration and Antigravity schedules remain unchanged. The existing static-site builder consumes the same post schema. No ChatGPT or Antigravity dependency.
 
-The Worker is intentionally **not deployed** and refuses publishing unless PUBLISH_ENABLED is explicitly set to true. No credentials belong in this repository.
+The Worker is initially deployed with production publication disabled and refuses publishing unless PUBLISH_ENABLED is explicitly set to true. No credentials belong in this repository.
 
 ## Preview locally
 From the repository root run:
@@ -13,13 +13,13 @@ Open http://localhost:8080. This editor preview has working form, switching betw
 
 ## One-time production setup (after owner approval)
 1. Review the branch and tests; merge only with explicit production approval after checking latest main changes and the active Antigravity job schedule. If workflow changes are rejected by the GitHub installation, the owner must install the reviewed workflow file manually from the branch.
-2. Install current Wrangler CLI using the official Cloudflare instructions. From **admin-portal/** create a private D1 database, e.g. `npx wrangler d1 create indidesk-admin-drafts`. Add its returned database_id in the separate admin wrangler.jsonc under d1_databases, binding **DB**, database_name **indidesk-admin-drafts**.
-3. Apply the draft database schema: `npx wrangler d1 execute indidesk-admin-drafts --remote --file schema.sql`. No database migration of the public site is involved.
-4. In Cloudflare Zero Trust → Access → Applications create a self-hosted application for **admin.indidesk.in**, allowing only the owner email (indidesk28@gmail.com) using email One-Time PIN. Copy the HTTPS Cloudflare Access team domain and destination Application AUD into ACCESS_TEAM_URL and ACCESS_AUD. Keep ADMIN_EMAIL set to the owner. The Worker independently verifies RSA signatures, issuer, audience, expiry, and email on **every** asset/API request, rejecting missing or invalid credentials. Do not use an unprotected workers.dev or preview hostname.
+2. The private D1 database `indidesk-admin-drafts` and its drafts table/index were created and verified on 2026-12-28. The isolated Wrangler project already binds it as **DB**. Apply the OAuth session-table migration from `schema.sql` if it is not already present. No public-site migration is involved.
+3. GitHub sign-in is now the chosen authentication mode (avoids Zero Trust payment-method enrollment). Register an OAuth App under the owner's GitHub Developer settings with homepage `https://admin.indidesk.in/` and callback `https://admin.indidesk.in/auth/callback`. Store its client ID and client secret as Cloudflare Worker secrets `GITHUB_OAUTH_CLIENT_ID` / `GITHUB_OAUTH_CLIENT_SECRET`. The app asks for identity only, no repository scope. It verifies immutable owner ID 373588471, uses S256 PKCE, state verification and 8-hour hashed D1 sessions with Secure/HttpOnly/SameSite host-only cookies. Do not substitute a publishing token for the OAuth secret.
+4. Deploy separately from `admin-panel`, root directory `admin-portal`, Worker name `indidesk-admin`. Leave `PUBLISH_ENABLED=false`. Direct assets/API requests fail closed until the owner signs in.
 5. Add custom domain **admin.indidesk.in** to the separate Worker using Cloudflare's dashboard or its route configuration. Do not replace the existing live indidesk-in Worker or its deployment settings. The previous proposed /admin address can be redirected to the subdomain separately with owner approval; using an isolated domain avoids changes to the public site's Worker.
 6. Create a fine-grained GitHub token scoped solely to Indidesk28/indidesk-in with Contents read/write, Actions read/write, and Metadata read. Store via `npx wrangler secret put GITHUB_TOKEN`. Never share it in chat or place it in HTML or the repo. Rotate when needed. Confirm the repository Actions policy allows the new workflow to obtain contents:write with the workflow's GITHUB_TOKEN.
 7. Enable Google Cloud Translation Basic API in the owner's Google Cloud project (billing/quotas as necessary), restrict its API key to Cloud Translation, and store with `npx wrangler secret put TRANSLATE_API_KEY`. Translation runs server-side, no AI agent account required. Manual bilingual entry works without a translation key. Translation is not fact checking; review every result. API fees/quotas may apply.
-8. Deploy this separate Worker with `npx wrangler deploy` **from admin-portal/**, with PUBLISH_ENABLED still false. Confirm Access protection on UI and every API, including direct worker/preview URLs. Confirm D1 drafts save, translation in both directions, image upload and preview, SEO and search listing. Do not enter private material in the local unauthenticated frontend.
+8. Deploy this separate Worker with `npx wrangler deploy` **from admin-portal/**, with PUBLISH_ENABLED still false. Confirm owner-only GitHub login protection on UI and every API, including direct worker/preview URLs. Confirm D1 drafts save, translation in both directions, image upload and preview, SEO and search listing. Do not enter private material in the local unauthenticated frontend.
 9. Test a publication against an isolated sandbox repository/staging site before enabling production: exercise the exact source JSON schema and image, existing quality gate, build, validator, duplicate slug prevention, failure status, scheduled trigger, race with a fresh main update, and live URL confirmation. Review Cloudflare's deployment settings and verify GitHub Actions pushes trigger a live deployment. The included connector-side tests do not replace this integration test.
 10. With the owner's separate approval, set PUBLISH_ENABLED=true and redeploy the admin Worker. Publish an owner-approved article and verify it in the live site, homepage, category, sitemap and Search Console.
 
@@ -38,10 +38,12 @@ Open http://localhost:8080. This editor preview has working form, switching betw
 node --test admin-portal/tests/*.test.mjs
 python3 -m unittest discover -s admin-portal/tests -p 'test_*.py'
 ```
-These tests cover safe HTML, author approval, duplicate slug, translation preservation and authentication, image validation, idempotency and append-only article source handling. Cloudflare D1, live Access/translation, CI permissions and production deployment require the setup above.
+These tests cover safe HTML, author approval, duplicate slug, translation preservation and authentication, image validation, idempotency and append-only article source handling. Cloudflare D1, live OAuth/translation, CI permissions and production deployment require the setup above.
 
 ## Development verification (2026-12-28)
 - 9 Node tests and 6 Python tests passed locally.
 - Isolated draft gate and actual static builder passed on a temporary copy of the December 28 production article index, using a test-only candidate. All 35 pre-existing post objects remained unchanged; the generated article HTML, homepage, finance category and sitemap contained the fixture post. No fixture was pushed or published.
 - The existing static builder renders the English article in HTML and supplies the Hindi version through the website’s language-switch mechanism; distinct server-rendered Hindi pages are not part of this branch.
-- Local browser smoke test could not run because the environment lacks a runnable Chromium binary. The full live-site validator, private D1, Access and real translation end-to-end checks still need the production-equivalent sandbox described above.
+- Local browser smoke test could not run because the environment lacks a runnable Chromium binary. The full live-site validator, private D1, OAuth and real translation end-to-end checks still need the production-equivalent sandbox described above.
+
+- GitHub OAuth authentication selected by owner; six additional Node tests passed (15 Node + 6 Python = 21 total). Production publication remains disabled.
