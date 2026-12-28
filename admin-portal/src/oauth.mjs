@@ -35,16 +35,25 @@ export async function oauthRoute(req,env,security,fetcher=fetch){
     const [state,verifier,...rest]=cookieValue(req,FLOW).split('.');
     const code=url.searchParams.get('code'),returnedState=url.searchParams.get('state');
     if(rest.length||!valid(state)||!valid(verifier)||state!==returnedState||!code||code.length>500||url.searchParams.get('error'))return response('Sign-in was not completed. Start again from the admin home page.',403,security,{'Set-Cookie':cookie(FLOW,'',0)});
-    let stage='token exchange';
+    let stage='token request transport';
     const failed=reason=>response('GitHub sign-in failed ('+reason+'). Start again from the admin home page.',502,security,{'Set-Cookie':cookie(FLOW,'',0)});
     try{
-      const exchange=await fetcher('https://github.com/login/oauth/access_token',{method:'POST',redirect:'error',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded','User-Agent':'IndiDesk-admin'},body:new URLSearchParams({client_id:env.GITHUB_OAUTH_CLIENT_ID,client_secret:env.GITHUB_OAUTH_CLIENT_SECRET,code,redirect_uri:env.AUTH_ORIGIN+'/auth/callback',code_verifier:verifier})});
+      const exchange=await fetcher('https://github.com/login/oauth/access_token',{method:'POST',redirect:'error',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded','User-Agent':'IndiDesk-admin'},body:new URLSearchParams({client_id:env.GITHUB_OAUTH_CLIENT_ID,client_secret:env.GITHUB_OAUTH_CLIENT_SECRET,code,redirect_uri:env.AUTH_ORIGIN+'/auth/callback',code_verifier:verifier}).toString()});
       if(!exchange.ok)return failed('token exchange HTTP '+exchange.status);
-      const result=await exchange.json();
+      stage='token response format';
+      const raw=await exchange.text();
+      let result;
+      try{result=JSON.parse(raw);}catch{
+        // GitHub documents a URL-encoded response as the default format.
+        if(!/^(?:access_token|error)=/.test(raw)||raw.length>20000)return failed('unexpected token response');
+        result=Object.fromEntries(new URLSearchParams(raw));
+      }
+      if(!result||typeof result!=='object')return failed('unexpected token response');
       if(!result.access_token||result.error){
         const known=['incorrect_client_credentials','redirect_uri_mismatch','bad_verification_code','unverified_user_email','invalid_grant'];
         return failed(known.includes(result.error)?result.error:'token not issued');
       }
+      if(typeof result.access_token!=='string'||(result.scope&&result.scope.trim()!==''))return failed('unexpected token permissions');
       stage='profile verification';
       // No repository scope is requested. The authenticated public profile returns immutable user id.
       const user=await fetcher('https://api.github.com/user',{redirect:'error',headers:{Authorization:'Bearer '+result.access_token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'IndiDesk-admin'}});
