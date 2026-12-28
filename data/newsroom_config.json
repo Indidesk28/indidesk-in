@@ -192,6 +192,8 @@
     "minWordCountEn": 220,
     "minIndependentSources": 2,
     "requireBilingualHi": true,
+    "originalContentRule": "Research and verify news from reliable sources, then write articles independently in IndiDesk's own editorial style. Never copy articles from other publishers.",
+    "inlineSourceAttributionRule": "Do not add bulky, separate source-credit sections. Integrate relevant source links and attribution naturally within the article body.",
     "thumbnail": {
       "format": "WEBP",
       "width": 1200,
@@ -199,7 +201,10 @@
       "maxBytes": 150000,
       "preferUnderBytes": 120000,
       "noTextOverlays": true,
-      "preferAuthenticLicensedPhotosForRealNews": true,
+      "preferAiGeneratedEditorialIllustrations": true,
+      "requireAiGeneratedIllustrationCaption": true,
+      "useLicensedPhotosWhenNecessary": true,
+      "neverPresentAiIllustrationsAsAuthenticPhotos": true,
       "neverGenerateFakePortraitsOfRealPeople": true,
       "requireCreditAndSourceForLicensedPhotos": true,
       "noLowResUpscaling": true
