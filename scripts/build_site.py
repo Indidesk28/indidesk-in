@@ -96,6 +96,9 @@ CALC_SLUGS = [
     "inr-to-words",
     "words-to-inr",
 ]
+# Standalone general calculators are generated separately; leave the news builder's article logic unchanged.
+with open(os.path.join(ROOT, "calculators", "standalone-slugs.json"), encoding="utf-8") as calc_registry:
+    CALC_SLUGS.extend("calculators/" + slug for slug in json.load(calc_registry))
 
 TRUST_SLUGS = [
     ("jobs", "0.9"),

@@ -26,7 +26,7 @@
   const fmt=x=>typeof x==='number'?num(x).toLocaleString('en-IN',{maximumSignificantDigits:12}):String(x);
   const r=(value,unit='')=>({value,unit});
   function add(cat,id,en,hi,desc,descHi,fields,fn,expected){
-    const tool={id,cat,en,hi,desc,descHi,fields,newTool:true,
+    const tool={id,cat,en,hi,desc,descHi,fields,newTool:true,pageHref:'/calculators/'+id+'/',
       calculate(v){
         for(const f of fields){
           const x=v[f.k];

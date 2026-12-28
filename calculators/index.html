@@ -208,6 +208,7 @@
       font-weight: 700;
       cursor: pointer;
     }
+    #indidesk-calcs .ich-btn-sm[hidden] { display: none; }
     #indidesk-calcs .ich-btn-sm:hover { border-color: #0F172A; background: #F1F5F9; }
     #indidesk-calcs .ich-calc-grid {
       display: grid;
@@ -482,7 +483,7 @@
         <p class="ich-ws-desc" id="ich-ws-desc"></p>
       </div>
       <div class="ich-ws-actions">
-        <button class="ich-btn-sm" id="ich-copy-tool" type="button">Copy Link</button>
+        <a class="ich-btn-sm" id="ich-standalone-link" hidden>Open full page</a><button class="ich-btn-sm" id="ich-copy-tool" type="button">Copy Link</button>
         <button class="ich-btn-sm" id="ich-copy-result" type="button">Copy Result</button><button class="ich-btn-sm" id="ich-reset-tool" type="button">Reset</button>
       </div>
     </div>
@@ -655,161 +656,161 @@
 <li><a class="ich-tool-btn" id="percentage" href="#percentage">Percentage Calculator</a></li>
 </ul></section>
 <section class="ich-cat-card"><div class="ich-cat-head" style="background:#334a80"><h3>Math &amp; statistics</h3></div><ul class="ich-tool-list">
-<li><a class="ich-tool-btn" id="addition" href="#addition">Addition</a></li>
-<li><a class="ich-tool-btn" id="subtraction" href="#subtraction">Subtraction</a></li>
-<li><a class="ich-tool-btn" id="multiplication" href="#multiplication">Multiplication</a></li>
-<li><a class="ich-tool-btn" id="division" href="#division">Division</a></li>
-<li><a class="ich-tool-btn" id="power" href="#power">Exponent / power</a></li>
-<li><a class="ich-tool-btn" id="square-root" href="#square-root">Square root</a></li>
-<li><a class="ich-tool-btn" id="cube-root" href="#cube-root">Cube root</a></li>
-<li><a class="ich-tool-btn" id="natural-log" href="#natural-log">Natural logarithm</a></li>
-<li><a class="ich-tool-btn" id="common-log" href="#common-log">Base 10 logarithm</a></li>
-<li><a class="ich-tool-btn" id="absolute-value" href="#absolute-value">Absolute value</a></li>
-<li><a class="ich-tool-btn" id="round-number" href="#round-number">Round to nearest integer</a></li>
-<li><a class="ich-tool-btn" id="floor-number" href="#floor-number">Floor</a></li>
-<li><a class="ich-tool-btn" id="ceiling-number" href="#ceiling-number">Ceiling</a></li>
-<li><a class="ich-tool-btn" id="reciprocal" href="#reciprocal">Reciprocal</a></li>
-<li><a class="ich-tool-btn" id="greatest-common-divisor" href="#greatest-common-divisor">GCD / HCF</a></li>
-<li><a class="ich-tool-btn" id="least-common-multiple" href="#least-common-multiple">LCM</a></li>
-<li><a class="ich-tool-btn" id="remainder" href="#remainder">Integer remainder</a></li>
-<li><a class="ich-tool-btn" id="factorial" href="#factorial">Factorial</a></li>
-<li><a class="ich-tool-btn" id="permutations" href="#permutations">Permutations</a></li>
-<li><a class="ich-tool-btn" id="combinations" href="#combinations">Combinations</a></li>
-<li><a class="ich-tool-btn" id="mean" href="#mean">Arithmetic mean</a></li>
-<li><a class="ich-tool-btn" id="median" href="#median">Median</a></li>
-<li><a class="ich-tool-btn" id="mode" href="#mode">Mode</a></li>
-<li><a class="ich-tool-btn" id="range" href="#range">Statistical range</a></li>
-<li><a class="ich-tool-btn" id="population-variance" href="#population-variance">Population variance</a></li>
-<li><a class="ich-tool-btn" id="sample-standard-deviation" href="#sample-standard-deviation">Sample standard deviation</a></li>
-<li><a class="ich-tool-btn" id="sum-list" href="#sum-list">Sum of numbers</a></li>
-<li><a class="ich-tool-btn" id="geometric-mean" href="#geometric-mean">Geometric mean</a></li>
-<li><a class="ich-tool-btn" id="harmonic-mean" href="#harmonic-mean">Harmonic mean</a></li>
-<li><a class="ich-tool-btn" id="sine" href="#sine">Sine</a></li>
-<li><a class="ich-tool-btn" id="cosine" href="#cosine">Cosine</a></li>
-<li><a class="ich-tool-btn" id="tangent" href="#tangent">Tangent</a></li>
-<li><a class="ich-tool-btn" id="quadratic-equation" href="#quadratic-equation">Quadratic equation</a></li>
-<li><a class="ich-tool-btn" id="linear-equation" href="#linear-equation">Linear equation</a></li>
-<li><a class="ich-tool-btn" id="arithmetic-series" href="#arithmetic-series">Arithmetic series sum</a></li>
-<li><a class="ich-tool-btn" id="geometric-series" href="#geometric-series">Geometric series sum</a></li>
-<li><a class="ich-tool-btn" id="fraction-simplifier" href="#fraction-simplifier">Simplify fraction</a></li>
-<li><a class="ich-tool-btn" id="fraction-add" href="#fraction-add">Add fractions</a></li>
-<li><a class="ich-tool-btn" id="weighted-average" href="#weighted-average">Weighted average</a></li>
-<li><a class="ich-tool-btn" id="ratio" href="#ratio">Ratio simplifier</a></li>
+<li><a class="ich-tool-btn" id="addition" href="/calculators/addition/">Addition</a></li>
+<li><a class="ich-tool-btn" id="subtraction" href="/calculators/subtraction/">Subtraction</a></li>
+<li><a class="ich-tool-btn" id="multiplication" href="/calculators/multiplication/">Multiplication</a></li>
+<li><a class="ich-tool-btn" id="division" href="/calculators/division/">Division</a></li>
+<li><a class="ich-tool-btn" id="power" href="/calculators/power/">Exponent / power</a></li>
+<li><a class="ich-tool-btn" id="square-root" href="/calculators/square-root/">Square root</a></li>
+<li><a class="ich-tool-btn" id="cube-root" href="/calculators/cube-root/">Cube root</a></li>
+<li><a class="ich-tool-btn" id="natural-log" href="/calculators/natural-log/">Natural logarithm</a></li>
+<li><a class="ich-tool-btn" id="common-log" href="/calculators/common-log/">Base 10 logarithm</a></li>
+<li><a class="ich-tool-btn" id="absolute-value" href="/calculators/absolute-value/">Absolute value</a></li>
+<li><a class="ich-tool-btn" id="round-number" href="/calculators/round-number/">Round to nearest integer</a></li>
+<li><a class="ich-tool-btn" id="floor-number" href="/calculators/floor-number/">Floor</a></li>
+<li><a class="ich-tool-btn" id="ceiling-number" href="/calculators/ceiling-number/">Ceiling</a></li>
+<li><a class="ich-tool-btn" id="reciprocal" href="/calculators/reciprocal/">Reciprocal</a></li>
+<li><a class="ich-tool-btn" id="greatest-common-divisor" href="/calculators/greatest-common-divisor/">GCD / HCF</a></li>
+<li><a class="ich-tool-btn" id="least-common-multiple" href="/calculators/least-common-multiple/">LCM</a></li>
+<li><a class="ich-tool-btn" id="remainder" href="/calculators/remainder/">Integer remainder</a></li>
+<li><a class="ich-tool-btn" id="factorial" href="/calculators/factorial/">Factorial</a></li>
+<li><a class="ich-tool-btn" id="permutations" href="/calculators/permutations/">Permutations</a></li>
+<li><a class="ich-tool-btn" id="combinations" href="/calculators/combinations/">Combinations</a></li>
+<li><a class="ich-tool-btn" id="mean" href="/calculators/mean/">Arithmetic mean</a></li>
+<li><a class="ich-tool-btn" id="median" href="/calculators/median/">Median</a></li>
+<li><a class="ich-tool-btn" id="mode" href="/calculators/mode/">Mode</a></li>
+<li><a class="ich-tool-btn" id="range" href="/calculators/range/">Statistical range</a></li>
+<li><a class="ich-tool-btn" id="population-variance" href="/calculators/population-variance/">Population variance</a></li>
+<li><a class="ich-tool-btn" id="sample-standard-deviation" href="/calculators/sample-standard-deviation/">Sample standard deviation</a></li>
+<li><a class="ich-tool-btn" id="sum-list" href="/calculators/sum-list/">Sum of numbers</a></li>
+<li><a class="ich-tool-btn" id="geometric-mean" href="/calculators/geometric-mean/">Geometric mean</a></li>
+<li><a class="ich-tool-btn" id="harmonic-mean" href="/calculators/harmonic-mean/">Harmonic mean</a></li>
+<li><a class="ich-tool-btn" id="sine" href="/calculators/sine/">Sine</a></li>
+<li><a class="ich-tool-btn" id="cosine" href="/calculators/cosine/">Cosine</a></li>
+<li><a class="ich-tool-btn" id="tangent" href="/calculators/tangent/">Tangent</a></li>
+<li><a class="ich-tool-btn" id="quadratic-equation" href="/calculators/quadratic-equation/">Quadratic equation</a></li>
+<li><a class="ich-tool-btn" id="linear-equation" href="/calculators/linear-equation/">Linear equation</a></li>
+<li><a class="ich-tool-btn" id="arithmetic-series" href="/calculators/arithmetic-series/">Arithmetic series sum</a></li>
+<li><a class="ich-tool-btn" id="geometric-series" href="/calculators/geometric-series/">Geometric series sum</a></li>
+<li><a class="ich-tool-btn" id="fraction-simplifier" href="/calculators/fraction-simplifier/">Simplify fraction</a></li>
+<li><a class="ich-tool-btn" id="fraction-add" href="/calculators/fraction-add/">Add fractions</a></li>
+<li><a class="ich-tool-btn" id="weighted-average" href="/calculators/weighted-average/">Weighted average</a></li>
+<li><a class="ich-tool-btn" id="ratio" href="/calculators/ratio/">Ratio simplifier</a></li>
 </ul></section>
 <section class="ich-cat-card"><div class="ich-cat-head" style="background:#0e625b"><h3>Geometry &amp; measurement</h3></div><ul class="ich-tool-list">
-<li><a class="ich-tool-btn" id="rectangle-area" href="#rectangle-area">Rectangle area</a></li>
-<li><a class="ich-tool-btn" id="rectangle-perimeter" href="#rectangle-perimeter">Rectangle perimeter</a></li>
-<li><a class="ich-tool-btn" id="rectangle-diagonal" href="#rectangle-diagonal">Rectangle diagonal</a></li>
-<li><a class="ich-tool-btn" id="square-area" href="#square-area">Square area</a></li>
-<li><a class="ich-tool-btn" id="square-perimeter" href="#square-perimeter">Square perimeter</a></li>
-<li><a class="ich-tool-btn" id="circle-area" href="#circle-area">Circle area</a></li>
-<li><a class="ich-tool-btn" id="circle-circumference" href="#circle-circumference">Circle circumference</a></li>
-<li><a class="ich-tool-btn" id="triangle-area" href="#triangle-area">Triangle area</a></li>
-<li><a class="ich-tool-btn" id="triangle-heron" href="#triangle-heron">Triangle area (Heron)</a></li>
-<li><a class="ich-tool-btn" id="triangle-perimeter" href="#triangle-perimeter">Triangle perimeter</a></li>
-<li><a class="ich-tool-btn" id="right-triangle-hypotenuse" href="#right-triangle-hypotenuse">Right triangle hypotenuse</a></li>
-<li><a class="ich-tool-btn" id="trapezium-area" href="#trapezium-area">Trapezium area</a></li>
-<li><a class="ich-tool-btn" id="parallelogram-area" href="#parallelogram-area">Parallelogram area</a></li>
-<li><a class="ich-tool-btn" id="rhombus-area" href="#rhombus-area">Rhombus area</a></li>
-<li><a class="ich-tool-btn" id="ellipse-area" href="#ellipse-area">Ellipse area</a></li>
-<li><a class="ich-tool-btn" id="sector-area" href="#sector-area">Circle sector area</a></li>
-<li><a class="ich-tool-btn" id="arc-length" href="#arc-length">Arc length</a></li>
-<li><a class="ich-tool-btn" id="regular-polygon-area" href="#regular-polygon-area">Regular polygon area</a></li>
-<li><a class="ich-tool-btn" id="cube-volume" href="#cube-volume">Cube volume</a></li>
-<li><a class="ich-tool-btn" id="cube-surface-area" href="#cube-surface-area">Cube surface area</a></li>
-<li><a class="ich-tool-btn" id="cuboid-volume" href="#cuboid-volume">Cuboid volume</a></li>
-<li><a class="ich-tool-btn" id="cuboid-surface-area" href="#cuboid-surface-area">Cuboid surface area</a></li>
-<li><a class="ich-tool-btn" id="cylinder-volume" href="#cylinder-volume">Cylinder volume</a></li>
-<li><a class="ich-tool-btn" id="cylinder-surface-area" href="#cylinder-surface-area">Closed cylinder surface area</a></li>
-<li><a class="ich-tool-btn" id="sphere-volume" href="#sphere-volume">Sphere volume</a></li>
-<li><a class="ich-tool-btn" id="sphere-surface-area" href="#sphere-surface-area">Sphere surface area</a></li>
-<li><a class="ich-tool-btn" id="cone-volume" href="#cone-volume">Cone volume</a></li>
-<li><a class="ich-tool-btn" id="cone-surface-area" href="#cone-surface-area">Closed cone surface area</a></li>
-<li><a class="ich-tool-btn" id="pyramid-volume" href="#pyramid-volume">Rectangular pyramid volume</a></li>
-<li><a class="ich-tool-btn" id="annulus-area" href="#annulus-area">Annulus area</a></li>
+<li><a class="ich-tool-btn" id="rectangle-area" href="/calculators/rectangle-area/">Rectangle area</a></li>
+<li><a class="ich-tool-btn" id="rectangle-perimeter" href="/calculators/rectangle-perimeter/">Rectangle perimeter</a></li>
+<li><a class="ich-tool-btn" id="rectangle-diagonal" href="/calculators/rectangle-diagonal/">Rectangle diagonal</a></li>
+<li><a class="ich-tool-btn" id="square-area" href="/calculators/square-area/">Square area</a></li>
+<li><a class="ich-tool-btn" id="square-perimeter" href="/calculators/square-perimeter/">Square perimeter</a></li>
+<li><a class="ich-tool-btn" id="circle-area" href="/calculators/circle-area/">Circle area</a></li>
+<li><a class="ich-tool-btn" id="circle-circumference" href="/calculators/circle-circumference/">Circle circumference</a></li>
+<li><a class="ich-tool-btn" id="triangle-area" href="/calculators/triangle-area/">Triangle area</a></li>
+<li><a class="ich-tool-btn" id="triangle-heron" href="/calculators/triangle-heron/">Triangle area (Heron)</a></li>
+<li><a class="ich-tool-btn" id="triangle-perimeter" href="/calculators/triangle-perimeter/">Triangle perimeter</a></li>
+<li><a class="ich-tool-btn" id="right-triangle-hypotenuse" href="/calculators/right-triangle-hypotenuse/">Right triangle hypotenuse</a></li>
+<li><a class="ich-tool-btn" id="trapezium-area" href="/calculators/trapezium-area/">Trapezium area</a></li>
+<li><a class="ich-tool-btn" id="parallelogram-area" href="/calculators/parallelogram-area/">Parallelogram area</a></li>
+<li><a class="ich-tool-btn" id="rhombus-area" href="/calculators/rhombus-area/">Rhombus area</a></li>
+<li><a class="ich-tool-btn" id="ellipse-area" href="/calculators/ellipse-area/">Ellipse area</a></li>
+<li><a class="ich-tool-btn" id="sector-area" href="/calculators/sector-area/">Circle sector area</a></li>
+<li><a class="ich-tool-btn" id="arc-length" href="/calculators/arc-length/">Arc length</a></li>
+<li><a class="ich-tool-btn" id="regular-polygon-area" href="/calculators/regular-polygon-area/">Regular polygon area</a></li>
+<li><a class="ich-tool-btn" id="cube-volume" href="/calculators/cube-volume/">Cube volume</a></li>
+<li><a class="ich-tool-btn" id="cube-surface-area" href="/calculators/cube-surface-area/">Cube surface area</a></li>
+<li><a class="ich-tool-btn" id="cuboid-volume" href="/calculators/cuboid-volume/">Cuboid volume</a></li>
+<li><a class="ich-tool-btn" id="cuboid-surface-area" href="/calculators/cuboid-surface-area/">Cuboid surface area</a></li>
+<li><a class="ich-tool-btn" id="cylinder-volume" href="/calculators/cylinder-volume/">Cylinder volume</a></li>
+<li><a class="ich-tool-btn" id="cylinder-surface-area" href="/calculators/cylinder-surface-area/">Closed cylinder surface area</a></li>
+<li><a class="ich-tool-btn" id="sphere-volume" href="/calculators/sphere-volume/">Sphere volume</a></li>
+<li><a class="ich-tool-btn" id="sphere-surface-area" href="/calculators/sphere-surface-area/">Sphere surface area</a></li>
+<li><a class="ich-tool-btn" id="cone-volume" href="/calculators/cone-volume/">Cone volume</a></li>
+<li><a class="ich-tool-btn" id="cone-surface-area" href="/calculators/cone-surface-area/">Closed cone surface area</a></li>
+<li><a class="ich-tool-btn" id="pyramid-volume" href="/calculators/pyramid-volume/">Rectangular pyramid volume</a></li>
+<li><a class="ich-tool-btn" id="annulus-area" href="/calculators/annulus-area/">Annulus area</a></li>
 </ul></section>
 <section class="ich-cat-card"><div class="ich-cat-head" style="background:#6b4585"><h3>Unit converters</h3></div><ul class="ich-tool-list">
-<li><a class="ich-tool-btn" id="length-converter" href="#length-converter">Length converter</a></li>
-<li><a class="ich-tool-btn" id="area-converter" href="#area-converter">Area converter</a></li>
-<li><a class="ich-tool-btn" id="mass-converter" href="#mass-converter">Mass converter</a></li>
-<li><a class="ich-tool-btn" id="volume-converter" href="#volume-converter">Volume converter</a></li>
-<li><a class="ich-tool-btn" id="duration-converter" href="#duration-converter">Duration converter</a></li>
-<li><a class="ich-tool-btn" id="speed-converter" href="#speed-converter">Speed converter</a></li>
-<li><a class="ich-tool-btn" id="pressure-converter" href="#pressure-converter">Pressure converter</a></li>
-<li><a class="ich-tool-btn" id="energy-converter" href="#energy-converter">Energy converter</a></li>
-<li><a class="ich-tool-btn" id="power-converter" href="#power-converter">Power converter</a></li>
-<li><a class="ich-tool-btn" id="angle-converter" href="#angle-converter">Angle converter</a></li>
-<li><a class="ich-tool-btn" id="digital-storage-converter" href="#digital-storage-converter">Digital storage converter</a></li>
-<li><a class="ich-tool-btn" id="frequency-converter" href="#frequency-converter">Frequency converter</a></li>
-<li><a class="ich-tool-btn" id="density-converter" href="#density-converter">Density converter</a></li>
-<li><a class="ich-tool-btn" id="acceleration-converter" href="#acceleration-converter">Acceleration converter</a></li>
-<li><a class="ich-tool-btn" id="flow-rate-converter" href="#flow-rate-converter">Volume flow converter</a></li>
-<li><a class="ich-tool-btn" id="force-converter" href="#force-converter">Force converter</a></li>
-<li><a class="ich-tool-btn" id="torque-converter" href="#torque-converter">Torque converter</a></li>
-<li><a class="ich-tool-btn" id="data-rate-converter" href="#data-rate-converter">Data transfer rate converter</a></li>
-<li><a class="ich-tool-btn" id="temperature-converter" href="#temperature-converter">Temperature converter</a></li>
-<li><a class="ich-tool-btn" id="fuel-economy-converter" href="#fuel-economy-converter">Fuel economy converter</a></li>
+<li><a class="ich-tool-btn" id="length-converter" href="/calculators/length-converter/">Length converter</a></li>
+<li><a class="ich-tool-btn" id="area-converter" href="/calculators/area-converter/">Area converter</a></li>
+<li><a class="ich-tool-btn" id="mass-converter" href="/calculators/mass-converter/">Mass converter</a></li>
+<li><a class="ich-tool-btn" id="volume-converter" href="/calculators/volume-converter/">Volume converter</a></li>
+<li><a class="ich-tool-btn" id="duration-converter" href="/calculators/duration-converter/">Duration converter</a></li>
+<li><a class="ich-tool-btn" id="speed-converter" href="/calculators/speed-converter/">Speed converter</a></li>
+<li><a class="ich-tool-btn" id="pressure-converter" href="/calculators/pressure-converter/">Pressure converter</a></li>
+<li><a class="ich-tool-btn" id="energy-converter" href="/calculators/energy-converter/">Energy converter</a></li>
+<li><a class="ich-tool-btn" id="power-converter" href="/calculators/power-converter/">Power converter</a></li>
+<li><a class="ich-tool-btn" id="angle-converter" href="/calculators/angle-converter/">Angle converter</a></li>
+<li><a class="ich-tool-btn" id="digital-storage-converter" href="/calculators/digital-storage-converter/">Digital storage converter</a></li>
+<li><a class="ich-tool-btn" id="frequency-converter" href="/calculators/frequency-converter/">Frequency converter</a></li>
+<li><a class="ich-tool-btn" id="density-converter" href="/calculators/density-converter/">Density converter</a></li>
+<li><a class="ich-tool-btn" id="acceleration-converter" href="/calculators/acceleration-converter/">Acceleration converter</a></li>
+<li><a class="ich-tool-btn" id="flow-rate-converter" href="/calculators/flow-rate-converter/">Volume flow converter</a></li>
+<li><a class="ich-tool-btn" id="force-converter" href="/calculators/force-converter/">Force converter</a></li>
+<li><a class="ich-tool-btn" id="torque-converter" href="/calculators/torque-converter/">Torque converter</a></li>
+<li><a class="ich-tool-btn" id="data-rate-converter" href="/calculators/data-rate-converter/">Data transfer rate converter</a></li>
+<li><a class="ich-tool-btn" id="temperature-converter" href="/calculators/temperature-converter/">Temperature converter</a></li>
+<li><a class="ich-tool-btn" id="fuel-economy-converter" href="/calculators/fuel-economy-converter/">Fuel economy converter</a></li>
 </ul></section>
 <section class="ich-cat-card"><div class="ich-cat-head" style="background:#8a5427"><h3>Date &amp; time</h3></div><ul class="ich-tool-list">
-<li><a class="ich-tool-btn" id="days-between" href="#days-between">Days between dates</a></li>
-<li><a class="ich-tool-btn" id="weeks-between" href="#weeks-between">Weeks between dates</a></li>
-<li><a class="ich-tool-btn" id="add-days" href="#add-days">Add days to date</a></li>
-<li><a class="ich-tool-btn" id="weekday" href="#weekday">Day of week</a></li>
-<li><a class="ich-tool-btn" id="leap-year" href="#leap-year">Leap year</a></li>
-<li><a class="ich-tool-btn" id="workdays-between" href="#workdays-between">Weekdays between dates</a></li>
-<li><a class="ich-tool-btn" id="day-of-year" href="#day-of-year">Day of year</a></li>
-<li><a class="ich-tool-btn" id="days-in-month" href="#days-in-month">Days in month</a></li>
-<li><a class="ich-tool-btn" id="clock-duration" href="#clock-duration">Clock time difference</a></li>
-<li><a class="ich-tool-btn" id="unix-timestamp" href="#unix-timestamp">Unix timestamp converter</a></li>
+<li><a class="ich-tool-btn" id="days-between" href="/calculators/days-between/">Days between dates</a></li>
+<li><a class="ich-tool-btn" id="weeks-between" href="/calculators/weeks-between/">Weeks between dates</a></li>
+<li><a class="ich-tool-btn" id="add-days" href="/calculators/add-days/">Add days to date</a></li>
+<li><a class="ich-tool-btn" id="weekday" href="/calculators/weekday/">Day of week</a></li>
+<li><a class="ich-tool-btn" id="leap-year" href="/calculators/leap-year/">Leap year</a></li>
+<li><a class="ich-tool-btn" id="workdays-between" href="/calculators/workdays-between/">Weekdays between dates</a></li>
+<li><a class="ich-tool-btn" id="day-of-year" href="/calculators/day-of-year/">Day of year</a></li>
+<li><a class="ich-tool-btn" id="days-in-month" href="/calculators/days-in-month/">Days in month</a></li>
+<li><a class="ich-tool-btn" id="clock-duration" href="/calculators/clock-duration/">Clock time difference</a></li>
+<li><a class="ich-tool-btn" id="unix-timestamp" href="/calculators/unix-timestamp/">Unix timestamp converter</a></li>
 </ul></section>
 <section class="ich-cat-card"><div class="ich-cat-head" style="background:#365d86"><h3>Everyday calculations</h3></div><ul class="ich-tool-list">
-<li><a class="ich-tool-btn" id="discount-amount" href="#discount-amount">Discount amount</a></li>
-<li><a class="ich-tool-btn" id="sale-price" href="#sale-price">Sale price after discount</a></li>
-<li><a class="ich-tool-btn" id="unit-price" href="#unit-price">Unit price comparison</a></li>
-<li><a class="ich-tool-btn" id="bill-split" href="#bill-split">Bill split</a></li>
-<li><a class="ich-tool-btn" id="tip-amount" href="#tip-amount">Tip amount</a></li>
-<li><a class="ich-tool-btn" id="fuel-cost" href="#fuel-cost">Journey fuel cost</a></li>
-<li><a class="ich-tool-btn" id="travel-time" href="#travel-time">Travel time</a></li>
-<li><a class="ich-tool-btn" id="average-speed" href="#average-speed">Average speed</a></li>
-<li><a class="ich-tool-btn" id="fuel-used" href="#fuel-used">Fuel used</a></li>
-<li><a class="ich-tool-btn" id="electricity-units" href="#electricity-units">Electricity consumption</a></li>
-<li><a class="ich-tool-btn" id="electricity-cost" href="#electricity-cost">Electricity cost estimate</a></li>
-<li><a class="ich-tool-btn" id="download-time" href="#download-time">Download time estimate</a></li>
-<li><a class="ich-tool-btn" id="storage-required" href="#storage-required">Storage required</a></li>
-<li><a class="ich-tool-btn" id="paint-quantity" href="#paint-quantity">Paint quantity estimate</a></li>
-<li><a class="ich-tool-btn" id="tile-quantity" href="#tile-quantity">Tile quantity estimate</a></li>
-<li><a class="ich-tool-btn" id="wallpaper-rolls" href="#wallpaper-rolls">Wallpaper rolls estimate</a></li>
-<li><a class="ich-tool-btn" id="rectangular-tank" href="#rectangular-tank">Rectangular tank capacity</a></li>
-<li><a class="ich-tool-btn" id="cylindrical-tank" href="#cylindrical-tank">Cylindrical tank capacity</a></li>
-<li><a class="ich-tool-btn" id="recipe-scaling" href="#recipe-scaling">Recipe scaling</a></li>
-<li><a class="ich-tool-btn" id="reading-time" href="#reading-time">Reading time</a></li>
-<li><a class="ich-tool-btn" id="typing-speed" href="#typing-speed">Typing speed</a></li>
-<li><a class="ich-tool-btn" id="exam-required-marks" href="#exam-required-marks">Required exam marks</a></li>
-<li><a class="ich-tool-btn" id="attendance" href="#attendance">Attendance percentage</a></li>
-<li><a class="ich-tool-btn" id="screen-aspect-ratio" href="#screen-aspect-ratio">Screen aspect ratio</a></li>
-<li><a class="ich-tool-btn" id="pixel-density" href="#pixel-density">Pixel density</a></li>
+<li><a class="ich-tool-btn" id="discount-amount" href="/calculators/discount-amount/">Discount amount</a></li>
+<li><a class="ich-tool-btn" id="sale-price" href="/calculators/sale-price/">Sale price after discount</a></li>
+<li><a class="ich-tool-btn" id="unit-price" href="/calculators/unit-price/">Unit price comparison</a></li>
+<li><a class="ich-tool-btn" id="bill-split" href="/calculators/bill-split/">Bill split</a></li>
+<li><a class="ich-tool-btn" id="tip-amount" href="/calculators/tip-amount/">Tip amount</a></li>
+<li><a class="ich-tool-btn" id="fuel-cost" href="/calculators/fuel-cost/">Journey fuel cost</a></li>
+<li><a class="ich-tool-btn" id="travel-time" href="/calculators/travel-time/">Travel time</a></li>
+<li><a class="ich-tool-btn" id="average-speed" href="/calculators/average-speed/">Average speed</a></li>
+<li><a class="ich-tool-btn" id="fuel-used" href="/calculators/fuel-used/">Fuel used</a></li>
+<li><a class="ich-tool-btn" id="electricity-units" href="/calculators/electricity-units/">Electricity consumption</a></li>
+<li><a class="ich-tool-btn" id="electricity-cost" href="/calculators/electricity-cost/">Electricity cost estimate</a></li>
+<li><a class="ich-tool-btn" id="download-time" href="/calculators/download-time/">Download time estimate</a></li>
+<li><a class="ich-tool-btn" id="storage-required" href="/calculators/storage-required/">Storage required</a></li>
+<li><a class="ich-tool-btn" id="paint-quantity" href="/calculators/paint-quantity/">Paint quantity estimate</a></li>
+<li><a class="ich-tool-btn" id="tile-quantity" href="/calculators/tile-quantity/">Tile quantity estimate</a></li>
+<li><a class="ich-tool-btn" id="wallpaper-rolls" href="/calculators/wallpaper-rolls/">Wallpaper rolls estimate</a></li>
+<li><a class="ich-tool-btn" id="rectangular-tank" href="/calculators/rectangular-tank/">Rectangular tank capacity</a></li>
+<li><a class="ich-tool-btn" id="cylindrical-tank" href="/calculators/cylindrical-tank/">Cylindrical tank capacity</a></li>
+<li><a class="ich-tool-btn" id="recipe-scaling" href="/calculators/recipe-scaling/">Recipe scaling</a></li>
+<li><a class="ich-tool-btn" id="reading-time" href="/calculators/reading-time/">Reading time</a></li>
+<li><a class="ich-tool-btn" id="typing-speed" href="/calculators/typing-speed/">Typing speed</a></li>
+<li><a class="ich-tool-btn" id="exam-required-marks" href="/calculators/exam-required-marks/">Required exam marks</a></li>
+<li><a class="ich-tool-btn" id="attendance" href="/calculators/attendance/">Attendance percentage</a></li>
+<li><a class="ich-tool-btn" id="screen-aspect-ratio" href="/calculators/screen-aspect-ratio/">Screen aspect ratio</a></li>
+<li><a class="ich-tool-btn" id="pixel-density" href="/calculators/pixel-density/">Pixel density</a></li>
 </ul></section>
 <section class="ich-cat-card"><div class="ich-cat-head" style="background:#5b626e"><h3>Science &amp; engineering</h3></div><ul class="ich-tool-list">
-<li><a class="ich-tool-btn" id="force-newton" href="#force-newton">Newton’s second law</a></li>
-<li><a class="ich-tool-btn" id="momentum" href="#momentum">Momentum</a></li>
-<li><a class="ich-tool-btn" id="kinetic-energy" href="#kinetic-energy">Kinetic energy</a></li>
-<li><a class="ich-tool-btn" id="potential-energy" href="#potential-energy">Gravitational potential energy</a></li>
-<li><a class="ich-tool-btn" id="final-velocity" href="#final-velocity">Final velocity</a></li>
-<li><a class="ich-tool-btn" id="motion-displacement" href="#motion-displacement">Motion displacement</a></li>
-<li><a class="ich-tool-btn" id="work-done" href="#work-done">Mechanical work</a></li>
-<li><a class="ich-tool-btn" id="average-power" href="#average-power">Average mechanical power</a></li>
-<li><a class="ich-tool-btn" id="density-formula" href="#density-formula">Density from mass and volume</a></li>
-<li><a class="ich-tool-btn" id="pressure-formula" href="#pressure-formula">Pressure from force and area</a></li>
-<li><a class="ich-tool-btn" id="ohms-law-voltage" href="#ohms-law-voltage">Ohm’s law voltage</a></li>
-<li><a class="ich-tool-btn" id="ohms-law-current" href="#ohms-law-current">Ohm’s law current</a></li>
-<li><a class="ich-tool-btn" id="electrical-resistance" href="#electrical-resistance">Ohm’s law resistance</a></li>
-<li><a class="ich-tool-btn" id="electrical-power" href="#electrical-power">Electrical DC power</a></li>
-<li><a class="ich-tool-btn" id="series-resistance" href="#series-resistance">Series resistance</a></li>
-<li><a class="ich-tool-btn" id="parallel-resistance" href="#parallel-resistance">Parallel resistance</a></li>
-<li><a class="ich-tool-btn" id="wave-speed" href="#wave-speed">Wave speed</a></li>
-<li><a class="ich-tool-btn" id="wave-period" href="#wave-period">Wave period</a></li>
-<li><a class="ich-tool-btn" id="specific-heat-energy" href="#specific-heat-energy">Sensible heat energy</a></li>
-<li><a class="ich-tool-btn" id="spring-force" href="#spring-force">Hooke’s law force</a></li>
+<li><a class="ich-tool-btn" id="force-newton" href="/calculators/force-newton/">Newton’s second law</a></li>
+<li><a class="ich-tool-btn" id="momentum" href="/calculators/momentum/">Momentum</a></li>
+<li><a class="ich-tool-btn" id="kinetic-energy" href="/calculators/kinetic-energy/">Kinetic energy</a></li>
+<li><a class="ich-tool-btn" id="potential-energy" href="/calculators/potential-energy/">Gravitational potential energy</a></li>
+<li><a class="ich-tool-btn" id="final-velocity" href="/calculators/final-velocity/">Final velocity</a></li>
+<li><a class="ich-tool-btn" id="motion-displacement" href="/calculators/motion-displacement/">Motion displacement</a></li>
+<li><a class="ich-tool-btn" id="work-done" href="/calculators/work-done/">Mechanical work</a></li>
+<li><a class="ich-tool-btn" id="average-power" href="/calculators/average-power/">Average mechanical power</a></li>
+<li><a class="ich-tool-btn" id="density-formula" href="/calculators/density-formula/">Density from mass and volume</a></li>
+<li><a class="ich-tool-btn" id="pressure-formula" href="/calculators/pressure-formula/">Pressure from force and area</a></li>
+<li><a class="ich-tool-btn" id="ohms-law-voltage" href="/calculators/ohms-law-voltage/">Ohm’s law voltage</a></li>
+<li><a class="ich-tool-btn" id="ohms-law-current" href="/calculators/ohms-law-current/">Ohm’s law current</a></li>
+<li><a class="ich-tool-btn" id="electrical-resistance" href="/calculators/electrical-resistance/">Ohm’s law resistance</a></li>
+<li><a class="ich-tool-btn" id="electrical-power" href="/calculators/electrical-power/">Electrical DC power</a></li>
+<li><a class="ich-tool-btn" id="series-resistance" href="/calculators/series-resistance/">Series resistance</a></li>
+<li><a class="ich-tool-btn" id="parallel-resistance" href="/calculators/parallel-resistance/">Parallel resistance</a></li>
+<li><a class="ich-tool-btn" id="wave-speed" href="/calculators/wave-speed/">Wave speed</a></li>
+<li><a class="ich-tool-btn" id="wave-period" href="/calculators/wave-period/">Wave period</a></li>
+<li><a class="ich-tool-btn" id="specific-heat-energy" href="/calculators/specific-heat-energy/">Sensible heat energy</a></li>
+<li><a class="ich-tool-btn" id="spring-force" href="/calculators/spring-force/">Hooke’s law force</a></li>
 </ul></section>
 <section class="ich-cat-card"><div class="ich-cat-head" style="background:#14646A"><h3>Currency words</h3></div><ul class="ich-tool-list">
 <li><a class="ich-tool-btn" id="inr-to-words" href="/inr-to-words/">INR to Words</a></li>
@@ -2244,6 +2245,10 @@
       var tool = findTool(id);
       if (tool.href) { window.location.assign(tool.href); return; }
       activeId = tool.id;
+      var pageLink = document.getElementById('ich-standalone-link');
+      pageLink.hidden = !tool.pageHref;
+      if (tool.pageHref) pageLink.href = tool.pageHref;
+      pageLink.textContent = curLang === 'hi' ? 'पूरा पेज खोलें' : 'Open full page';
       var cat = catById(tool.cat);
       var ws = document.getElementById('ich-workspace');
       ws.classList.add('open');
@@ -2358,12 +2363,12 @@
           (function (tool) {
             var li = document.createElement('li');
             var btn = document.createElement('a');
-            btn.href = tool.href || '#' + tool.id;
+            btn.href = tool.href || tool.pageHref || '#' + tool.id;
             btn.id = tool.id;
             btn.className = 'ich-tool-btn' + (tool.id === activeId ? ' active' : '');
             btn.setAttribute('data-tid', tool.id);
             btn.innerHTML = '<i class="ich-tool-dot" style="background:' + c.color + '"></i><span>' + (curLang === 'hi' ? tool.hi : tool.en) + '</span>';
-            if (!tool.href) btn.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button > 0) return; e.preventDefault(); openTool(tool.id, true); });
+            if (!tool.href && !tool.pageHref) btn.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button > 0) return; e.preventDefault(); openTool(tool.id, true); });
             li.appendChild(btn);
             ul.appendChild(li);
           })(matched[k]);
