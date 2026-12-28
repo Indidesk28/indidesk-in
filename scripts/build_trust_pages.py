@@ -396,7 +396,7 @@ def build_all() -> None:
         meta_desc="Mr. Nayak is the Founder and Editor-in-Chief of IndiDesk, overseeing editorial quality and approvals.",
         body_en="""<span class="eeat-badge">Founder &amp; Editor-in-Chief · Text-Only Profile</span>
 <p>Mr. Nayak is the Founder and Editor-in-Chief of IndiDesk.</p>
-<p>He oversees editorial quality, factual accuracy and content approval at IndiDesk. His professional background is particularly relevant to personal finance, taxation and accounting.</p>
+<p>He oversees editorial quality, factual accuracy and content approval at IndiDesk.</p>
 <p>He is committed to providing accurate, impartial and accessible information to readers in English and Hindi.</p>
 
 <h2>Profile Summary</h2>
@@ -404,7 +404,6 @@ def build_all() -> None:
   <tr><th>Name</th><td>Mr. Nayak</td></tr>
   <tr><th>Role</th><td>Owner, Founder &amp; Editor-in-Chief, IndiDesk</td></tr>
   <tr><th>Areas of Oversight</th><td>Editorial quality, factual accuracy, source verification &amp; pre-publication approval</td></tr>
-  <tr><th>Relevant Subject Focus</th><td>Personal finance, taxation &amp; accounting</td></tr>
   <tr><th>Languages</th><td>English and Hindi</td></tr>
   <tr><th>Operating Location</th><td>India</td></tr>
   <tr><th>Editorial Contact</th><td><a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a></td></tr>
@@ -415,7 +414,7 @@ def build_all() -> None:
 <p>To submit feedback, editorial inquiries, or factual correction requests, email <a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a>. See our <a href="/ownership/">Ownership &amp; Funding Disclosure</a>, <a href="/editorial-policy/">Editorial Policy</a>, and <a href="/corrections-policy/">Corrections Policy</a>.</p>""",
         body_hi="""<span class="eeat-badge">संस्थापक एवं प्रधान संपादक · केवल पाठ प्रोफ़ाइल</span>
 <p>श्री नायक (Mr. Nayak) IndiDesk के संस्थापक और प्रधान संपादक हैं।</p>
-<p>वे IndiDesk में संपादकीय गुणवत्ता, तथ्यात्मक सटीकता और प्रकाशन से पूर्व सामग्री स्वीकृति की देखरेख करते हैं। उनकी पेशेवर पृष्ठभूमि विशेष रूप से पर्सनल फ़ाइनेंस, टैक्सेशन और अकाउंटिंग से जुड़ी सामग्री के लिए प्रासंगिक है।</p>
+<p>वे IndiDesk में संपादकीय गुणवत्ता, तथ्यात्मक सटीकता और प्रकाशन से पूर्व सामग्री स्वीकृति की देखरेख करते हैं।</p>
 <p>वे अंग्रेज़ी और हिंदी में पाठकों को सटीक, निष्पक्ष और सुलभ जानकारी उपलब्ध कराने के लिए प्रतिबद्ध हैं।</p>
 
 <h2>प्रोफ़ाइल सारांश</h2>
@@ -423,7 +422,6 @@ def build_all() -> None:
   <tr><th>नाम</th><td>श्री नायक (Mr. Nayak)</td></tr>
   <tr><th>भूमिका</th><td>स्वामी, संस्थापक एवं प्रधान संपादक, IndiDesk</td></tr>
   <tr><th>मुख्य दायित्व</th><td>संपादकीय गुणवत्ता, तथ्यात्मक जाँच, स्रोत सत्यापन एवं प्रकाशन स्वीकृति</td></tr>
-  <tr><th>प्रासंगिक विषय क्षेत्र</th><td>पर्सनल फ़ाइनेंस, टैक्सेशन व अकाउंटिंग</td></tr>
   <tr><th>भाषाएँ</th><td>अंग्रेज़ी और हिंदी</td></tr>
   <tr><th>संचालन स्थान</th><td>भारत</td></tr>
   <tr><th>संपादकीय संपर्क</th><td><a href="mailto:indidesk28@gmail.com">indidesk28@gmail.com</a></td></tr>
