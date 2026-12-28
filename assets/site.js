@@ -17,7 +17,7 @@
       nav_jobs: 'Jobs', nav_jobs_full: 'Government Jobs',
       nav_sch: 'Schemes', nav_sch_full: 'Government Schemes',
       nav_edu: 'Education', nav_edu_full: 'Education & Results',
-      nav_calc: 'Calculators', nav_calc_109: 'Calculators (109)',
+      nav_calc: 'Calculators', nav_calc_109: 'Calculators',
       nav_sports: 'Sports', nav_ent: 'Entertainment',
       /* Dropdown items */
       dd_latest_news: 'Latest News', dd_india_nat: 'India & National', dd_all_articles: 'All Articles Archive',
@@ -29,7 +29,7 @@
       dd_myscheme: 'myScheme & UMANG', dd_nsp: 'Scholarships (NSP) ↗',
       dd_admit: 'Admit Cards', dd_results: 'Exam Results & Keys', dd_nsp_short: 'Scholarships (NSP)',
       dd_age: 'Exam Age Calculator',
-      dd_all_109: 'All 109 Calculators', dd_emi: 'EMI Calculator', dd_sip: 'SIP Calculator',
+      dd_all_109: 'All Calculators', dd_emi: 'EMI Calculator', dd_sip: 'SIP Calculator',
       dd_fd: 'FD Calculator', dd_rd: 'RD Calculator', dd_ppf: 'PPF Calculator',
       dd_sal: 'Salary Calculator', dd_gst: 'GST Calculator', dd_ci: 'Compound Interest',
       dd_inf: 'Inflation Calculator',
@@ -38,7 +38,7 @@
       ticker_badge: 'Breaking / Latest',
       top_headlines: 'Top Headlines', more_link: 'More →', all_link: 'All', view_all: 'View All →',
       latest_news_guides: 'Latest News & Guides', all_articles_cta: 'All Articles →',
-      home_calc_title: 'Financial Calculators', all_109_cta: 'All 109 Tools →', calc_cta: 'Calculate →',
+      home_calc_title: 'Financial Calculators', all_109_cta: 'All Calculator Tools →', calc_cta: 'Calculate →',
       open_jobs_hub: 'Open Jobs Hub →', latest_jobs_title: 'Latest Jobs & Recruitment Updates', news_desks_title: 'News Desks', full_archive_cta: 'Full Archive →',
       edu_section_title: 'Education, Results & Admit Cards', official_links_cta: 'Official Links →',
       desk_india: 'India & National News', desk_politics: 'Politics & Elections',
@@ -76,7 +76,7 @@
       side_job_portals: 'Official Recruitment Portals', side_job_odisha: 'Odisha Govt Job Portals',
       side_job_pmk: 'PM-KISAN Status & e-KYC', side_job_age: 'Exam Age Eligibility',
       side_about_title: 'About IndiDesk',
-      side_about_text: 'IndiDesk.in delivers fast, verified, fearless news alongside practical finance guides, job alerts, govt scheme explainers, and 109 free calculators in English and Hindi.',
+      side_about_text: 'IndiDesk.in delivers fast, verified, fearless news alongside practical finance guides, job alerts, govt scheme explainers, and free calculators in English and Hindi.',
       c_emi: 'EMI', c_sip: 'SIP', c_tax: 'Tax 26-27', c_gst: 'GST', c_fd: 'FD / RD', c_sal: 'Salary',
       rail_jobs_title: 'Jobs & Government Schemes Desk',
       band_news: 'India & News', band_fin: 'Business & Finance',
@@ -97,7 +97,7 @@
       author_flag_text: 'or flag a correction via',
       prev_story: '← Previous Story', next_story: 'Next Story →',
       browse_archive: 'Browse Archive', view_all_articles: 'View All Articles →',
-      tools_hub: 'Tools Hub', open_109_calcs: 'Open 109 Free Calculators →',
+      tools_hub: 'Tools Hub', open_109_calcs: 'Open Free Calculators →',
       share_lbl: 'Share:',
       copy_link: 'Copy Link', copied: 'Copied!', related_title: 'Related Updates',
       verify_note: 'Always verify final job, exam, tax, and scheme details on official .gov.in portals before applying or making financial decisions.',
@@ -129,7 +129,7 @@
       nav_jobs: 'नौकरियाँ', nav_jobs_full: 'सरकारी नौकरियाँ',
       nav_sch: 'योजनाएँ', nav_sch_full: 'सरकारी योजनाएँ',
       nav_edu: 'शिक्षा', nav_edu_full: 'शिक्षा और परिणाम',
-      nav_calc: 'कैलकुलेटर', nav_calc_109: 'कैलकुलेटर (109)',
+      nav_calc: 'कैलकुलेटर', nav_calc_109: 'कैलकुलेटर',
       nav_sports: 'खेल', nav_ent: 'मनोरंजन',
       /* Dropdown items */
       dd_latest_news: 'ताज़ा ख़बरें', dd_india_nat: 'भारत और राष्ट्रीय', dd_all_articles: 'सभी लेख संग्रह',
@@ -141,7 +141,7 @@
       dd_myscheme: 'myScheme और UMANG', dd_nsp: 'छात्रवृत्ति (NSP) ↗',
       dd_admit: 'एडमिट कार्ड', dd_results: 'परीक्षा परिणाम और उत्तर कुंजी', dd_nsp_short: 'छात्रवृत्ति (NSP)',
       dd_age: 'परीक्षा आयु कैलकुलेटर',
-      dd_all_109: 'सभी 109 कैलकुलेटर', dd_emi: 'EMI कैलकुलेटर', dd_sip: 'SIP कैलकुलेटर',
+      dd_all_109: 'सभी कैलकुलेटर', dd_emi: 'EMI कैलकुलेटर', dd_sip: 'SIP कैलकुलेटर',
       dd_fd: 'FD कैलकुलेटर', dd_rd: 'RD कैलकुलेटर', dd_ppf: 'PPF कैलकुलेटर',
       dd_sal: 'सैलरी कैलकुलेटर', dd_gst: 'GST कैलकुलेटर', dd_ci: 'चक्रवृद्धि ब्याज',
       dd_inf: 'महंगाई कैलकुलेटर',
@@ -150,7 +150,7 @@
       ticker_badge: 'ब्रेकिंग / ताज़ा',
       top_headlines: 'प्रमुख ख़बरें', more_link: 'और देखें →', all_link: 'सभी', view_all: 'सभी देखें →',
       latest_news_guides: 'ताज़ा ख़बरें और गाइड', all_articles_cta: 'सभी लेख →',
-      home_calc_title: 'वित्तीय कैलकुलेटर', all_109_cta: 'सभी 109 टूल →', calc_cta: 'गणना करें →',
+      home_calc_title: 'वित्तीय कैलकुलेटर', all_109_cta: 'सभी टूल →', calc_cta: 'गणना करें →',
       open_jobs_hub: 'नौकरी हब खोलें →', latest_jobs_title: 'ताज़ा नौकरी और भर्ती अपडेट', news_desks_title: 'न्यूज़ डेस्क', full_archive_cta: 'पूरा संग्रह →',
       edu_section_title: 'शिक्षा, परिणाम और एडमिट कार्ड', official_links_cta: 'आधिकारिक लिंक →',
       desk_india: 'भारत और राष्ट्रीय ख़बरें', desk_politics: 'राजनीति और चुनाव',
@@ -188,7 +188,7 @@
       side_job_portals: 'आधिकारिक भर्ती पोर्टल', side_job_odisha: 'ओडिशा सरकारी नौकरी पोर्टल',
       side_job_pmk: 'पीएम-किसान स्थिति व e-KYC', side_job_age: 'परीक्षा आयु पात्रता',
       side_about_title: 'IndiDesk के बारे में',
-      side_about_text: 'IndiDesk.in अंग्रेज़ी और हिंदी में तेज़, सत्यापित व निष्पक्ष ख़बरें, फ़ाइनेंस गाइड, नौकरी अलर्ट, सरकारी योजनाएँ और 109 मुफ़्त कैलकुलेटर देता है।',
+      side_about_text: 'IndiDesk.in अंग्रेज़ी और हिंदी में तेज़, सत्यापित व निष्पक्ष ख़बरें, फ़ाइनेंस गाइड, नौकरी अलर्ट, सरकारी योजनाएँ और मुफ़्त कैलकुलेटर देता है।',
       c_emi: 'EMI', c_sip: 'SIP', c_tax: 'टैक्स 26-27', c_gst: 'GST', c_fd: 'FD / RD', c_sal: 'सैलरी',
       rail_jobs_title: 'नौकरी और सरकारी योजना डेस्क',
       band_news: 'भारत और ख़बरें', band_fin: 'बिज़नेस व फ़ाइनेंस',
@@ -209,7 +209,7 @@
       author_flag_text: 'या सुधार सुझाएँ:',
       prev_story: '← पिछली ख़बर', next_story: 'अगली ख़बर →',
       browse_archive: 'संग्रह देखें', view_all_articles: 'सभी लेख देखें →',
-      tools_hub: 'टूल्स हब', open_109_calcs: 'सभी 109 मुफ़्त कैलकुलेटर खोलें →',
+      tools_hub: 'टूल्स हब', open_109_calcs: 'सभी मुफ़्त कैलकुलेटर खोलें →',
       share_lbl: 'शेयर करें:',
       copy_link: 'लिंक कॉपी करें', copied: 'कॉपी हो गया!', related_title: 'संबंधित ख़बरें',
       verify_note: 'आवेदन या आर्थिक निर्णय लेने से पहले अंतिम तिथि व नियम हमेशा आधिकारिक .gov.in वेबसाइट पर जाँचें।',
@@ -323,7 +323,7 @@
           '<div class="nav-item"><a href="/jobs/#admit-cards"><span data-i18n="nav_edu">Education</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/jobs/#admit-cards" data-i18n="dd_admit">Admit Cards</a><a href="/jobs/#results" data-i18n="dd_results">Exam Results &amp; Keys</a><a href="/jobs/#scholarships" data-i18n="dd_nsp_short">Scholarships (NSP)</a><a href="/age-calculator/" data-i18n="dd_age">Exam Age Calculator</a></div></div>' +
           '<div class="nav-item"><a href="/calculators/" class="nav-calc"><span data-i18n="nav_calc">Calculators</span><span class="nav-caret">▾</span></a>' +
-            '<div class="nav-dd-menu"><a href="/calculators/" data-i18n="dd_all_109">All 109 Calculators</a><a href="/emi-calculator/" data-i18n="dd_emi">EMI Calculator</a><a href="/sip-calculator/" data-i18n="dd_sip">SIP Calculator</a><a href="/fd-calculator/" data-i18n="dd_fd">FD Calculator</a><a href="/rd-calculator/" data-i18n="dd_rd">RD Calculator</a><a href="/ppf-calculator/" data-i18n="dd_ppf">PPF Calculator</a><a href="/income-tax-calculator/" data-i18n="dd_inc_tax">Income Tax FY 26-27</a><a href="/in-hand-salary-calculator/" data-i18n="dd_sal">Salary Calculator</a><a href="/gst-calculator/" data-i18n="dd_gst">GST Calculator</a><a href="/compound-interest-calculator/" data-i18n="dd_ci">Compound Interest</a><a href="/inflation-calculator/" data-i18n="dd_inf">Inflation Calculator</a></div></div>' +
+            '<div class="nav-dd-menu"><a href="/calculators/" data-i18n="dd_all_109">All Calculators</a><a href="/emi-calculator/" data-i18n="dd_emi">EMI Calculator</a><a href="/sip-calculator/" data-i18n="dd_sip">SIP Calculator</a><a href="/fd-calculator/" data-i18n="dd_fd">FD Calculator</a><a href="/rd-calculator/" data-i18n="dd_rd">RD Calculator</a><a href="/ppf-calculator/" data-i18n="dd_ppf">PPF Calculator</a><a href="/income-tax-calculator/" data-i18n="dd_inc_tax">Income Tax FY 26-27</a><a href="/in-hand-salary-calculator/" data-i18n="dd_sal">Salary Calculator</a><a href="/gst-calculator/" data-i18n="dd_gst">GST Calculator</a><a href="/compound-interest-calculator/" data-i18n="dd_ci">Compound Interest</a><a href="/inflation-calculator/" data-i18n="dd_inf">Inflation Calculator</a></div></div>' +
         '</nav>' +
         '<form action="/category/" class="nav-search" method="get" role="search">' +
           '<input data-i18n-placeholder="search_ph" name="q" placeholder="Search news, jobs..." type="search"/>' +
@@ -344,7 +344,7 @@
             '<a href="/" data-i18n="nav_home">Home</a><a href="/news/" data-i18n="nav_news">News</a><a href="/india/" data-i18n="nav_india">India</a>' +
             '<a href="/politics/" data-i18n="nav_politics_full">Politics &amp; Elections</a><a href="/finance/" data-i18n="nav_fin">Business &amp; Finance</a><a href="/technology/" data-i18n="nav_tech_full">Technology</a>' +
             '<a href="/jobs/" data-i18n="nav_jobs_full">Government Jobs</a><a href="/government-schemes/" data-i18n="nav_sch_full">Government Schemes</a><a href="/jobs/#admit-cards" data-i18n="nav_edu_full">Education &amp; Results</a>' +
-            '<a href="/calculators/" data-i18n="nav_calc_109">Calculators (109)</a><a href="/sports/" data-i18n="nav_sports">Sports</a><a href="/entertainment/" data-i18n="nav_ent">Entertainment</a>' +
+            '<a href="/calculators/" data-i18n="nav_calc_109">Calculators</a><a href="/sports/" data-i18n="nav_sports">Sports</a><a href="/entertainment/" data-i18n="nav_ent">Entertainment</a>' +
           '</nav>' +
           '<div class="drawer-label" data-i18n="lang_title">Language</div>' +
           '<div class="drawer-lang-row"><button class="lang-btn active" data-lang-btn="en" type="button">English</button><button class="lang-btn" data-lang-btn="hi" type="button">हिंदी</button></div>' +
@@ -472,6 +472,8 @@
   }
 
   var calcIndex = [
+    { name: 'INR to Words', nameHi: 'रुपये से शब्द', url: '/inr-to-words/', kw: 'rupees amount cheque lakh crore paise number words' },
+    { name: 'Words to INR', nameHi: 'शब्दों से रुपये', url: '/words-to-inr/', kw: 'rupees cheque lakh crore paise words numbers' },
     { name: 'PPF Calculator (7.1%)', nameHi: 'PPF कैलकुलेटर (7.1%)', url: '/ppf-calculator/', kw: 'ppf public provident fund 80c savings post office' },
     { name: 'SIP Return Calculator', nameHi: 'SIP रिटर्न कैलकुलेटर', url: '/sip-calculator/', kw: 'sip mutual fund step up wealth crore return' },
     { name: 'EMI Loan Calculator', nameHi: 'EMI लोन कैलकुलेटर', url: '/emi-calculator/', kw: 'emi loan car personal interest monthly' },
@@ -643,8 +645,8 @@
       }).join('');
       var combined = calcCardsHtml + filtered.map(makeCard).join('');
       var emptyHtml = (lbl === 'Sports' || lbl === 'Entertainment')
-        ? '<div class="empty-state" style="grid-column:1/-1;"><h2>' + catLabel(lbl) + (curLang === 'hi' ? ' डेस्क जल्द शुरू हो रहा है' : ' desk launching soon') + '</h2><p>' + (curLang === 'hi' ? 'हम केवल सत्यापित रिपोर्टिंग प्रकाशित करते हैं। तब तक हमारी ताज़ा ख़बरें, फ़ाइनेंस गाइड, नौकरी पोर्टल और 109 मुफ़्त कैलकुलेटर देखें।' : 'We only publish verified reporting — no unverified rumors or filler posts. Meanwhile, explore our latest verified India news, finance guides, job portals, and 109 free calculators.') + '</p><div class="empty-actions"><a class="btn-primary" href="/">' + (curLang === 'hi' ? 'होम पेज' : 'Back to Home') + '</a><a class="btn-secondary" href="/jobs/">' + (curLang === 'hi' ? 'नौकरी पोर्टल हब' : 'Jobs Portals Hub') + '</a><a class="btn-secondary" href="/calculators/">' + (curLang === 'hi' ? '109 कैलकुलेटर' : '109 Calculators') + '</a></div></div>'
-        : '<div class="empty-state" style="grid-column:1/-1;"><h2>' + (curLang === 'hi' ? 'कोई लेख नहीं मिला' : 'No articles found') + '</h2><p>' + (curLang === 'hi' ? 'दूसरा शब्द खोजें या हमारे 109 वित्तीय कैलकुलेटर देखें।' : 'Try another keyword or explore our 109 financial calculators.') + '</p><div class="empty-actions"><a class="btn-primary" href="/calculators/">' + (curLang === 'hi' ? 'कैलकुलेटर खोलें' : 'Open Calculators') + '</a><a class="btn-secondary" href="/">' + (curLang === 'hi' ? 'होम पेज' : 'Back Home') + '</a></div></div>';
+        ? '<div class="empty-state" style="grid-column:1/-1;"><h2>' + catLabel(lbl) + (curLang === 'hi' ? ' डेस्क जल्द शुरू हो रहा है' : ' desk launching soon') + '</h2><p>' + (curLang === 'hi' ? 'हम केवल सत्यापित रिपोर्टिंग प्रकाशित करते हैं। तब तक हमारी ताज़ा ख़बरें, फ़ाइनेंस गाइड, नौकरी पोर्टल और मुफ़्त कैलकुलेटर देखें।' : 'We only publish verified reporting — no unverified rumors or filler posts. Meanwhile, explore our latest verified India news, finance guides, job portals, and free calculators.') + '</p><div class="empty-actions"><a class="btn-primary" href="/">' + (curLang === 'hi' ? 'होम पेज' : 'Back to Home') + '</a><a class="btn-secondary" href="/jobs/">' + (curLang === 'hi' ? 'नौकरी पोर्टल हब' : 'Jobs Portals Hub') + '</a><a class="btn-secondary" href="/calculators/">' + (curLang === 'hi' ? 'कैलकुलेटर' : 'Calculators') + '</a></div></div>'
+        : '<div class="empty-state" style="grid-column:1/-1;"><h2>' + (curLang === 'hi' ? 'कोई लेख नहीं मिला' : 'No articles found') + '</h2><p>' + (curLang === 'hi' ? 'दूसरा शब्द खोजें या हमारे कैलकुलेटर देखें।' : 'Try another keyword or explore our financial and general calculators.') + '</p><div class="empty-actions"><a class="btn-primary" href="/calculators/">' + (curLang === 'hi' ? 'कैलकुलेटर खोलें' : 'Open Calculators') + '</a><a class="btn-secondary" href="/">' + (curLang === 'hi' ? 'होम पेज' : 'Back Home') + '</a></div></div>';
       catGrid.innerHTML = combined || emptyHtml;
     }
 
