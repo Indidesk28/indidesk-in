@@ -39,3 +39,9 @@ node --test admin-portal/tests/*.test.mjs
 python3 -m unittest discover -s admin-portal/tests -p 'test_*.py'
 ```
 These tests cover safe HTML, author approval, duplicate slug, translation preservation and authentication, image validation, idempotency and append-only article source handling. Cloudflare D1, live Access/translation, CI permissions and production deployment require the setup above.
+
+## Development verification (2026-12-28)
+- 9 Node tests and 6 Python tests passed locally.
+- Isolated draft gate and actual static builder passed on a temporary copy of the December 28 production article index, using a test-only candidate. All 35 pre-existing post objects remained unchanged; the generated article HTML, homepage, finance category and sitemap contained the fixture post. No fixture was pushed or published.
+- The existing static builder renders the English article in HTML and supplies the Hindi version through the website’s language-switch mechanism; distinct server-rendered Hindi pages are not part of this branch.
+- Local browser smoke test could not run because the environment lacks a runnable Chromium binary. The full live-site validator, private D1, Access and real translation end-to-end checks still need the production-equivalent sandbox described above.
