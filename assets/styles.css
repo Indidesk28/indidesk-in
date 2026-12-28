@@ -833,3 +833,17 @@ html:not([data-indidesk-lang="hi"]) [data-lang-block="hi"] { display: none; }
 .article-meta a:hover { color: var(--schemes); }
 
 
+
+/* Optional analytics consent (in-flow, non-modal, independent of push alerts). */
+#id-analytics-consent { background: #f8fafc; color: #192b4d; border-bottom: 1px solid #dce4ee; }
+#id-analytics-consent[hidden] { display: none !important; }
+.id-analytics-inner { max-width: 1200px; padding: 14px 20px; margin: 0 auto; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.id-analytics-copy { flex: 1 1 320px; min-width: 0; }
+.id-analytics-copy h2 { font-size: 16px; line-height: 1.35; margin: 0 0 4px; }
+.id-analytics-copy p { font-size: 13px; line-height: 1.5; margin: 2px 0; }
+.id-analytics-copy a { color: #1e4d8b; text-decoration: underline; }
+.id-analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.id-analytics-actions button { font: inherit; font-size: 13px; font-weight: 600; color: #192b4d; background: #fff; border: 1px solid #526985; padding: 9px 12px; border-radius: 6px; cursor: pointer; }
+.id-analytics-actions button:hover { background: #e5edf6; }
+.id-analytics-actions button:focus-visible, .id-analytics-settings:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
+.id-analytics-settings { color: inherit; font: inherit; text-decoration: underline; background: none; border: none; padding: 2px 0; cursor: pointer; }

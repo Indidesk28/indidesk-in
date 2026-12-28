@@ -941,3 +941,12 @@
 })();
 
 
+
+/* Load independent consent UI without changing the existing navigation or calculators. */
+(function () {
+  if (window.location.origin !== 'https://indidesk.in') return;
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = '/assets/analytics.js';
+  document.head.appendChild(script);
+})();
