@@ -1,6 +1,7 @@
 /* Generate deterministic static pages; run manually during calculator development.
  * Does not publish, write news content or invoke the article builder. */
 const fs=require('node:fs'),path=require('node:path');
+const seo=require('./calculator-seo-content.cjs');
 const expansion=require('../assets/calculator-expansion.js'),legacy=require('../assets/calculator-legacy.js');
 const tools=[...expansion.tools,...legacy.tools.filter(t=>!t.hasRootPage)];
 const cats=[...expansion.cats,...legacy.cats];
@@ -9,8 +10,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const tr=(tag,en,hi,attrs='')=>`<${tag} ${attrs} data-en="${esc(en)}" data-hi="${esc(hi)}">${esc(en)}</${tag}>`;
 const base='https://indidesk.in';
 function render(tool){
- const cat=cats.find(c=>c.id===tool.cat),url=`${base}/calculators/${tool.id}/`,title=/(converter|calculator)$/i.test(tool.en)?tool.en:tool.en+' calculator';
- const desc=tool.desc+' Free interactive calculator in English and Hindi on IndiDesk.in.';
+ const cat=cats.find(c=>c.id===tool.cat),url=`${base}/calculators/${tool.id}/`,title=/\b(converter|calculator)\b/i.test(tool.en)?tool.en:tool.en+' calculator';
+ const desc=seo.meta(tool,title);
  const ld=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:base+'/'},{'@type':'ListItem',position:2,name:'Calculators',item:base+'/calculators/'},{'@type':'ListItem',position:3,name:tool.en,item:url}]});
  const defaults=Object.fromEntries(tool.fields.map(f=>[f.k,f.v]));
  const output=tool.calc(defaults,'en'),hindi=tool.calc(defaults,'hi'),result=output.mainVal;
@@ -33,7 +34,7 @@ function render(tool){
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | IndiDesk.in</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} | IndiDesk.in"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}/assets/indidesk-og.jpg"><meta name="theme-color" content="#101D35">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/inr-words.css"><link rel="stylesheet" href="/assets/general-calculator.css"><script type="application/ld+json">${ld}</script></head>
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/inr-words.css"><link rel="stylesheet" href="/assets/general-calculator.css"><link rel="stylesheet" href="/assets/calculator-seo.css"><script type="application/ld+json">${ld}</script><script type="application/ld+json">${JSON.stringify(seo.schema(tool,url,desc)).replace(/</g,"\\u003c")}</script></head>
 <body data-calc-id="${tool.id}"><div id="site-header-mount"></div><main class="currency-wrap"><nav aria-label="Breadcrumb"><a href="/">IndiDesk.in</a> / <a href="/calculators/">Calculators</a></nav>
 <article class="currency-tool">${tr('p',cat.en,cat.hi)}${tr('h1',tool.en,tool.hi)}${tr('p',tool.desc,tool.descHi)}
 <div class="currency-switch" aria-label="Language"><button id="general-en" data-lang-btn="en" type="button" aria-pressed="true">English</button><button id="general-hi" data-lang-btn="hi" type="button" aria-pressed="false">हिंदी</button></div>
@@ -43,8 +44,10 @@ function render(tool){
 <noscript><p>Enable JavaScript to calculate with your own values. The worked example below remains available.</p></noscript>
 ${tr('h2','Worked example','उदाहरण')}<div class="general-example"><dl>${example}</dl><p><strong>${tr('span','Result','परिणाम')}: ${exampleResult}</strong></p>${exampleDetail}</div>
 ${limit}
+${seo.share(url)}
+${seo.guide(tool,defaults)}
 ${tr('h2','Related calculators','संबंधित कैलकुलेटर')}<ul class="general-related">${related}</ul><p><a href="/calculators/">All calculators</a></p>
-</article></main><div id="site-footer-mount"></div><script src="/assets/site.js"></script><script src="/assets/calculator-expansion.js"></script>${legacyScripts}<script src="/assets/general-calculator-ui.js"></script></body></html>
+</article></main><div id="site-footer-mount"></div><script src="/assets/site.js"></script><script src="/assets/calculator-expansion.js"></script>${legacyScripts}<script src="/assets/general-calculator-ui.js"></script><script src="/assets/calculator-share.js" defer></script></body></html>
 `;
 }
 function write(rel,content){

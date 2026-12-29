@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>GST Calculator India – Add or Remove GST (5%, 12%, 18%, 28%) | IndiDesk.in</title>
-  <meta name="description" content="Quickly add GST to a base amount or remove GST from an inclusive MRP bill. Shows exact CGST, SGST, and IGST split for 5%, 12%, 18%, and 28% slabs."/>
-  <meta property="og:title" content="GST Calculator India – Add or Remove GST (5%, 12%, 18%, 28%) | IndiDesk.in"/>
-  <meta property="og:description" content="Quickly add GST to a base amount or remove GST from an inclusive MRP bill. Shows exact CGST, SGST, and IGST split for 5%, 12%, 18%, and 28% slabs."/>
+  <title>GST Calculator – Add or Remove GST | IndiDesk.in</title>
+  <meta name="description" content="Add or remove GST at the entered rate. Calculate the base price, total invoice and modeled CGST/SGST split; includes formula and examples."/>
+  <meta property="og:title" content="GST Calculator – Add or Remove GST | IndiDesk.in"/>
+  <meta property="og:description" content="Add or remove GST at the entered rate. Calculate the base price, total invoice and modeled CGST/SGST split; includes formula and examples."/>
   <meta property="og:image" content="https://indidesk.in/assets/indidesk-og.jpg"/>
   <meta property="og:url" content="https://indidesk.in/gst-calculator/"/>
   <meta name="theme-color" content="#101D35"/>
@@ -52,6 +52,7 @@
     });
   </script>
   <link rel="stylesheet" href="/assets/seo-calc.css" />
+<link rel="stylesheet" href="/assets/calculator-seo.css">
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -70,6 +71,7 @@
           <div class="article-body">
             <p>Calculate <strong>GST inclusive</strong> or <strong>GST exclusive</strong> amounts instantly with automatic <strong>CGST (50%) / SGST (50%)</strong> split.</p>
             <div class="seo-calc-box" id="seo-calc-mount" data-calc-kind="gst"></div>
+<!-- calculator-share:start --><div class="calculator-share" data-calculator-share><button type="button" data-share-link>Share calculator / शेयर करें</button><a href="https://wa.me/?text=https%3A%2F%2Findidesk.in%2Fgst-calculator%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><p role="status" data-share-status></p></div><!-- calculator-share:end -->
 
             <h2>Key Rules &amp; Rates at a Glance</h2>
             <table><tbody><tr><th>Common Indian GST Slabs</th><td>5%, 12%, 18%, 28%</td></tr><tr><th>Add GST Formula</th><td>Total = Base × (1 + Rate/100)</td></tr><tr><th>Remove GST Formula</th><td>Base = Total / (1 + Rate/100)</td></tr></tbody></table>
@@ -80,6 +82,7 @@
             <h2>Frequently Asked Questions</h2>
             <details class="seo-faq" open><summary>How do I remove 18% GST from ₹11,800?</summary><p>Divide ₹11,800 by 1.18 to get the base price ₹10,000 and GST ₹1,800 (CGST ₹900 + SGST ₹900).</p></details><details class="seo-faq" open><summary>What is the difference between CGST, SGST, and IGST?</summary><p>CGST and SGST apply to transactions within the same state (split 50/50), while IGST applies to inter-state supply.</p></details>
 
+            <!-- calculator-seo:start --><div class="calculator-guide" data-calculator-guide><section lang="en-IN"><h2>GST Calculator — how it works</h2><p>For an exclusive price P and rate R, GST = P × R/100 and total = P + GST. For an inclusive amount A, base = A/(1 + R/100) and GST = A − base.</p><h3>How to use the calculator</h3><p>Enter: Mode, GST Rate (%), Amount (₹). Use the units and time period indicated by the labels. Change a value to update the result.</p><h3>Calculation example</h3><p>For Mode = Add GST (Exclusive); GST Rate (%) = 18; Amount (₹) = 10,000 the result is Final Amount: ₹11,800. Base Price: ₹10,000; Total GST: ₹1,800; CGST / SGST Split: ₹900 each.</p><h2>Frequently asked questions</h2><h3>What if Amount (₹) changes to 10,100?</h3><p>With the other example inputs unchanged, the new result is Final Amount: ₹11,918.</p><h3>What assumptions does this calculation use?</h3><p>Illustrates total tax and equal CGST/SGST split for intra-state supply; use total GST for IGST. Verify applicable rate.</p></section><section lang="hi-IN"><h2>GST कैलकुलेटर — गणना कैसे होती है?</h2><p>GST रहित कीमत P और दर R पर GST = P × R/100 और कुल = P + GST। GST सहित राशि A पर मूल = A/(1 + R/100) और GST = A − मूल।</p><h3>इसे कैसे इस्तेमाल करें?</h3><p>दर्ज करें: प्रकार, GST दर (%), राशि (₹). इकाई और समय अवधि ध्यान से चुनें। मान बदलते ही परिणाम अपडेट होता है।</p><h3>गणना का उदाहरण</h3><p>यदि प्रकार = GST जोड़ें (रहित); GST दर (%) = 18; राशि (₹) = 10,000 हो, तो अंतिम राशि: ₹11,800. आधार मूल्य: ₹10,000; कुल GST: ₹1,800; CGST / SGST विभाजन: ₹900 प्रत्येक.</p><h2>अक्सर पूछे जाने वाले प्रश्न</h2><h3>यदि राशि (₹) को 10,100 करें तो क्या होगा?</h3><p>अन्य मान समान रखने पर नया परिणाम: अंतिम राशि: ₹11,918.</p><h3>इस गणना की मान्यताएँ क्या हैं?</h3><p>राज्य के भीतर आपूर्ति हेतु कुल कर और समान CGST/SGST विभाजन; IGST के लिए कुल GST। लागू दर जाँचें।</p></section></div><!-- calculator-seo:end -->
             <h2>Related Calculators</h2>
             <div class="seo-rel-grid"><a class="seo-rel-link" href="/income-tax-calculator/">Income Tax Calculator (FY 2026-27) →</a><a class="seo-rel-link" href="/in-hand-salary-calculator/">In-Hand Salary Calculator (FY 2026-27) →</a><a class="seo-rel-link" href="/emi-calculator/">EMI Calculator →</a><a class="seo-rel-link" href="/fd-calculator/">Fixed Deposit (FD) Calculator →</a><a class="seo-rel-link" href="/sip-calculator/">SIP Calculator →</a><a class="seo-rel-link" href="/ppf-calculator/">PPF Calculator 2026 →</a></div>
             <p style="margin-top:16px;"><a href="/calculators/">← Explore all 250+ financial and general calculators</a></p>
@@ -114,5 +117,6 @@
   <script src="/assets/calculator-legacy-i18n.js"></script>
   <script src="/assets/calculator-legacy.js"></script>
   <script src="/assets/seo-calc.js"></script>
+<script src="/assets/calculator-share.js" defer></script>
 </body>
 </html>

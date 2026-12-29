@@ -1,0 +1,49 @@
+name: Isolated calculator SEO checks
+on:
+  push:
+    branches: [calculator-seo-upgrade]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calculator-seo:
+    if: github.ref == 'refs/heads/calculator-seo-upgrade'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local test tools
+        run: |
+          python -m pip install pillow playwright
+          python -m playwright install --with-deps chromium
+      - name: Check calculators and existing site
+        run: |
+          node tests/calculator-seo.test.cjs
+          node tests/inr-words.test.cjs
+          node tests/calculator-expansion.test.cjs
+          node tests/calculator-directory.test.cjs
+          node tests/legacy-calculator.test.cjs
+          node tests/calculator-pages.test.cjs
+          node scripts/generate_calculator_pages.cjs --check
+          node scripts/upgrade_root_calculators.cjs --check
+          python tests/calculator_sitemap_test.py
+          python scripts/build_site.py
+          python scripts/validate_site.py --json-out /tmp/calculator-seo-validator.json
+      - name: Run existing isolated browser tests
+        run: python tests/calculator-browser-smoke.py
+      - name: Test new static guide and share controls
+        run: python tests/calculator-seo-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calculator-seo-visual-review
+          path: ${{ runner.temp }}/calculator-visual-review
+          retention-days: 7
