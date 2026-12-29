@@ -1,0 +1,62 @@
+name: IndiDesk central publishing queue
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/publisher_queue.py'
+      - 'tests/test_publisher_queue.py'
+      - '.github/publisher-queue-config.json'
+      - '.github/workflows/publisher-queue.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish validated drafts (requires enabled queue config)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --no-cache-dir pillow
+      - run: python3 -m unittest discover -s tests -p test_publisher_queue.py
+  drain:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: indidesk-manual-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install --no-cache-dir pillow
+      - name: Process queued requests
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then
+            python3 scripts/publisher_queue.py --publish
+          else
+            python3 scripts/publisher_queue.py
+          fi
