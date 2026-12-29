@@ -378,5 +378,27 @@
     "category": null,
     "sourcesCount": 0,
     "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T13:02:00+05:30",
+    "slot": "13:00",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "rbi-banking-report-2025-26-npa-low-ai-cyber-risks",
+    "category": "Finance",
+    "sourcesCount": 6,
+    "notes": "RBI Report on Trend and Progress of Banking in India 2025-26 (released Dec 28, front-page Dec 29). Cross-verified via RBI official portal, Business Standard, Fortune India, Times of India, BW Businessworld, and Elets BFSI. Original writing, inline attribution, AI-generated editorial illustration."
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T13:02:00+05:30",
+    "slot": "13:00",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]
