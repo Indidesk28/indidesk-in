@@ -412,5 +412,17 @@
     "queueTopic": "mahanadi-water-sharing-talks-2026-12-28",
     "queueRequest": "8a222762-e4de-4b50-ac61-7f52031141b6",
     "queueSha": "f52851cb8836e26348cb14e624603430d745eedb"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T19:35:21.911295+05:30",
+    "status": "published",
+    "slug": "india-iip-growth-november-2026-industrial-production",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "india-iip-november-2026",
+    "queueRequest": "6c2c7ba1-3e4b-4fc2-9970-4640557c1b96",
+    "queueSha": "5399e54ae63dc8105348821796ab1a0c13cf18de"
   }
 ]
