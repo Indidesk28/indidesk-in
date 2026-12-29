@@ -22,7 +22,9 @@ Static bilingual (English & Hindi) website for **https://indidesk.in**, deployed
 ## Deployment hygiene
 - `.assetsignore` excludes development-only scripts, tests, runbooks, reports and publishing request/queue files from the website deployment. They remain in GitHub for build and automation use.
 - Keep the public page folders, URLs, shared assets, `data/posts.json`, calculator registries, feeds, and sitemaps intact.
-- Preserve the independent admin portal and existing newsroom automation.
+- Preserve the independent admin portal, approved manual-publication and calculator-publishing-recovery workflows, and normal site validation.
+- External agent schedules are not hosted in this repository. The former seven-slot newsroom schedule is historical reference; no Antigravity job should be reactivated from it.
+- Retired one-off SEO and calculator branch workflow wrappers; their reusable test scripts remain in the repository.
 
 ## Adding Google AdSense Later (When Approved / Applying)
 1. Place the `ads.txt` line Google gives you at `/ads.txt` (do **not** use placeholder IDs).
