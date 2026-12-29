@@ -99,18 +99,25 @@ Agents preparing verified drafts ahead of their assigned window may include an o
 - Staleness is measured from `max(createdAt, publishAfter)` so early-prepared drafts do not expire prematurely while waiting for their release window.
 - When `publishAfter` is omitted, behavior is unchanged (eligible immediately).
 
-## Automatic IndexNow notification
+## Unified indexation list (`.github/indexation-config.json`)
 
-After Cloudflare live deployment verification passes for **newly** published canonical URLs, `scripts/verify_queue_deployment.py` invokes `scripts/notify_indexnow.py` using `.github/indexnow-config.json` and the public root verification key file (`<key>.txt`).
+After Cloudflare live deployment verification passes for **newly** published canonical URLs, `scripts/verify_queue_deployment.py` executes:
 
-- It verifies that `https://indidesk.in/<key>.txt` is live (with short retries for transient edge propagation `404`/`5xx`) before posting to **5 official IndexNow endpoints**:
-  - IndexNow Hub (`https://api.indexnow.org/indexnow`)
-  - Bing (`https://www.bing.com/indexnow` — also powers Yahoo & DuckDuckGo discovery)
-  - Yandex (`https://yandex.com/indexnow`)
-  - Naver (`https://searchadvisor.naver.com/indexnow`)
-  - Seznam (`https://search.seznam.cz/indexnow`)
-- Google does **not** participate in IndexNow and ordinary articles must not use Google's restricted Indexing API; Google discovery relies on HTTP 200 canonical pages, `robots.txt`, `sitemap.xml`, `news-sitemap.xml`, and Search Console checks.
+1. **Google Search & Google News** (`scripts/check_google_readiness.py`):
+   - Verifies live `HTTP 200`, self-referencing canonical URL, absence of `noindex` (`meta` and `X-Robots-Tag`), `robots.txt` allow + sitemap declarations, `sitemap.xml` membership, `news-sitemap.xml` membership (for `isNews: true`), and valid `Article`/`NewsArticle` JSON-LD.
+   - Optionally inspects actual indexation via Google's official read-only URL Inspection API when `GSC_ACCESS_TOKEN` is configured; otherwise reports GSC honestly as not connected.
+   - Google does **not** participate in IndexNow, and ordinary articles must **never** use Google's restricted Indexing API.
+2. **5 official IndexNow endpoints** (`scripts/notify_indexnow.py`, `.github/indexnow-config.json`):
+   - Verifies that `https://indidesk.in/<key>.txt` is live (with short retries for transient edge propagation `404`/`5xx`) before posting to:
+     - IndexNow Hub (`https://api.indexnow.org/indexnow`)
+     - Bing (`https://www.bing.com/indexnow` — also powers Yahoo & DuckDuckGo discovery)
+     - Yandex (`https://yandex.com/indexnow`)
+     - Naver (`https://searchadvisor.naver.com/indexnow`)
+     - Seznam (`https://search.seznam.cz/indexnow`)
+3. **Brave Search:** crawler discovery via `robots.txt` (`Allow: /`) and `sitemap.xml`.
+
+General rules:
 - Retained/replayed request refs already present in the base commit are not re-submitted.
-- Individual endpoint failures are logged (`PARTIAL` or `ERROR`) in the Actions summary without blocking verified ref cleanup or falsely failing a live Cloudflare deployment.
-- HTTP `200`/`202` confirms **submission only**, never search-engine indexing.
+- Individual endpoint/check failures are logged (`PARTIAL` / `ISSUES` / `ERROR`) in the Actions summary without blocking verified ref cleanup or falsely failing a live Cloudflare deployment.
+- HTTP `200`/`202` and `crawl-ready` confirm **submission / crawl readiness only**, never actual search-engine indexing. Follow up at 24h, 72h, and 7 days.
 
