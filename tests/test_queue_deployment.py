@@ -24,6 +24,28 @@ class DeploymentVerificationTests(unittest.TestCase):
                 v.run(ROOT, SHA, 0)
             git.assert_not_called()
 
+    def test_empty_recovery_baseline_is_checked_without_deletion(self):
+        with patch.object(v.q, "read_json", side_effect=[{"enabled": True}, [], []]), \
+             patch.object(v.q, "git", return_value=SHA) as git, \
+             patch.object(v.q, "refs", return_value=[]), \
+             patch.object(v, "verify_live", return_value=[]) as live, \
+             patch.object(v, "live_read", return_value=b"page") as read, \
+             patch.object(v, "report") as report:
+            v.run(ROOT, SHA, 0, verify_empty=True)
+            live.assert_called_once_with(ROOT, {})
+            self.assertEqual([c.args[0] for c in read.call_args_list], ["", "age-calculator/"])
+            git.assert_called_once_with(ROOT, "rev-parse", "HEAD")
+            self.assertIn("VERIFIED LIVE BASELINE", report.call_args.args[0])
+
+    def test_empty_baseline_mismatch_fails_without_deletion(self):
+        with patch.object(v.q, "read_json", side_effect=[{"enabled": True}, [], []]), \
+             patch.object(v.q, "git", return_value=SHA) as git, \
+             patch.object(v.q, "refs", return_value=[]), \
+             patch.object(v, "verify_live", side_effect=v.VerificationError("mismatch")):
+            with self.assertRaisesRegex(v.VerificationError, "still pending/failed"):
+                v.run(ROOT, SHA, 0, verify_empty=True)
+            git.assert_called_once_with(ROOT, "rev-parse", "HEAD")
+
     def test_new_and_completed_selected(self):
         work, clean = v.select_work([POST], [ENTRY], set(), [(REF, SHA, "chatgpt-1", RID)])
         self.assertEqual(list(work), [RID])
