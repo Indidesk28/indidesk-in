@@ -7,6 +7,9 @@ on:
       - 'tests/test_publisher_queue.py'
       - '.github/publisher-queue-config.json'
       - '.github/workflows/publisher-queue.yml'
+  # 02:00–16:30 UTC = 07:30–22:00 IST, inclusive (30 daily slots).
+  schedule:
+    - cron: '0,30 2-16 * * *'
   workflow_dispatch:
     inputs:
       publish:
@@ -31,7 +34,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_publisher_queue.py
   drain:
     needs: tests
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -53,7 +56,7 @@ jobs:
       - run: pip install --no-cache-dir pillow
       - name: Process queued requests
         env:
-          PUBLISH: ${{ inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
         run: |
           if [ "$PUBLISH" = "true" ]; then
             python3 scripts/publisher_queue.py --publish
