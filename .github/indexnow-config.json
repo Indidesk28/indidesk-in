@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "host": "indidesk.in",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "keyFile": "79830182c684b59a17384bf6e56d5cb8.txt",
+  "timeoutSeconds": 15
+}

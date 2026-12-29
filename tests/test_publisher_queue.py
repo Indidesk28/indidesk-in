@@ -123,5 +123,39 @@ class QueueTests(unittest.TestCase):
         self.assertIsNotNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/chatgpt-5/"+str(uuid.uuid4())))
         self.assertIsNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/other/"+str(uuid.uuid4())))
 
+    def test_publish_after_defers_until_due(self):
+        r = self.req()
+        r["publishAfter"] = (self.now + dt.timedelta(hours=2)).isoformat()
+        # Valid envelope even though release is in the future
+        self.assertEqual(q.validate_envelope(r, r["agent"], r["id"], self.now), self.now)
+        with self.assertRaisesRegex(ValueError, "later release"):
+            self.apply_req(r)
+        # Once time passes publishAfter, it becomes eligible
+        due_now = self.now + dt.timedelta(hours=2, minutes=1)
+        p = q.apply_candidate(self.root, r, r["agent"], r["id"], due_now, self.old, self.log, self.cfg, self.apply, self.check)
+        self.assertIsNotNone(p)
+
+    def test_publish_after_bounds_and_staleness(self):
+        r = self.req()
+        r["publishAfter"] = (self.now - dt.timedelta(hours=1)).isoformat()
+        with self.assertRaisesRegex(ValueError, "precedes"):
+            self.apply_req(r)
+        r["publishAfter"] = (self.now + dt.timedelta(days=8)).isoformat()
+        with self.assertRaisesRegex(ValueError, "7-day"):
+            self.apply_req(r)
+        r["publishAfter"] = (self.now + dt.timedelta(hours=2)).isoformat()
+        r["publishAfter"] = r["publishAfter"].replace("+00:00", "")
+        with self.assertRaisesRegex(ValueError, "Invalid publishAfter"):
+            self.apply_req(r)
+
+        # News article prepared early for release 30h later should not expire while waiting
+        r2 = self.req()
+        r2["post"]["isNews"] = True
+        r2["publishAfter"] = (self.now + dt.timedelta(hours=30)).isoformat()
+        release_time = self.now + dt.timedelta(hours=31)
+        self.assertEqual(q.validate_envelope(r2, r2["agent"], r2["id"], release_time), self.now)
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            q.validate_envelope(r2, r2["agent"], r2["id"], self.now + dt.timedelta(hours=55))
+
 if __name__ == "__main__":
     unittest.main()

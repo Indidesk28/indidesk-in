@@ -57,6 +57,25 @@ def normalized(text):
     return "".join(c for c in unicodedata.normalize("NFKC", text).casefold()
                    if unicodedata.category(c)[0] in "LMN")
 
+def parse_timestamp(value, label):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"Invalid {label} timestamp")
+    stamp = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        raise ValueError(f"Invalid {label} timestamp")
+    return stamp
+
+def parse_publish_after(req, created_at):
+    raw = req.get("publishAfter")
+    if raw is None:
+        return None
+    release_at = parse_timestamp(raw, "publishAfter")
+    if release_at < created_at - dt.timedelta(minutes=2):
+        raise ValueError("publishAfter precedes createdAt")
+    if release_at > created_at + dt.timedelta(days=7):
+        raise ValueError("publishAfter exceeds 7-day scheduling window")
+    return release_at
+
 def validate_envelope(req, agent, request_id, now):
     if req.get("id") != request_id or req.get("agent") != agent:
         raise ValueError("Request identity does not match inbox ref")
@@ -65,10 +84,12 @@ def validate_envelope(req, agent, request_id, now):
     topic = req.get("topicKey", "")
     if not isinstance(topic, str) or len(topic) > 120 or not TOPIC.fullmatch(topic):
         raise ValueError("Invalid topic key")
-    stamp = dt.datetime.fromisoformat(req["createdAt"].replace("Z", "+00:00"))
-    if stamp.tzinfo is None or stamp > now + dt.timedelta(minutes=2):
+    stamp = parse_timestamp(req["createdAt"], "request")
+    if stamp > now + dt.timedelta(minutes=2):
         raise ValueError("Invalid or future request timestamp")
-    if now - stamp > dt.timedelta(hours=24 if req["post"].get("isNews") else 168):
+    release_at = parse_publish_after(req, stamp)
+    age_anchor = max(stamp, release_at) if release_at is not None else stamp
+    if now - age_anchor > dt.timedelta(hours=24 if req["post"].get("isNews") else 168):
         raise ValueError("Stale request; reverify before resubmitting")
     return stamp
 
@@ -95,7 +116,10 @@ def check_duplicate(req, posts, log):
                 raise ValueError("Duplicate bilingual headline")
 
 def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, check):
-    validate_envelope(req, agent, request_id, now)
+    stamp = validate_envelope(req, agent, request_id, now)
+    release_at = parse_publish_after(req, stamp)
+    if release_at is not None and release_at > now:
+        raise ValueError("Scheduled for later release; still queued")
     if any(p.get("adminRequestId") == request_id for p in posts):
         return None
     if not quota(log, posts, cfg, agent, now):
@@ -149,11 +173,15 @@ def run(root, publish=False):
         try:
             req = fetch_request(root, ref, sha, rid)
             timestamp = validate_envelope(req, agent, rid, now)
-            pending.append((timestamp, rid, agent, sha, req))
+            release_at = parse_publish_after(req, timestamp)
+            if release_at is not None and release_at > now:
+                print(f"DEFER {agent}/{rid}: scheduled for {release_at.isoformat()} (not yet due)")
+                continue
+            pending.append((release_at or timestamp, timestamp, rid, agent, sha, req))
         except (ValueError, TypeError, KeyError, AttributeError, subprocess.CalledProcessError):
             print(f"HOLD {agent}/{rid}: invalid, changed, or needs review")
     accepted = []
-    for _, rid, agent, sha, req in sorted(pending, key=lambda item: (item[0], item[1])):
+    for _, _, rid, agent, sha, req in sorted(pending, key=lambda item: (item[0], item[1], item[2])):
         if len(accepted) >= cfg["batchLimit"]:
             break
         try:
