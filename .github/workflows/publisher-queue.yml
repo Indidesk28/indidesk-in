@@ -7,6 +7,9 @@ on:
       - 'tests/test_publisher_queue.py'
       - 'scripts/verify_queue_deployment.py'
       - 'tests/test_queue_deployment.py'
+      - 'scripts/notify_indexnow.py'
+      - 'tests/test_indexnow.py'
+      - '.github/indexnow-config.json'
       - '.github/publisher-queue-config.json'
       - '.github/workflows/publisher-queue.yml'
   # 02:00–16:30 UTC = 07:30–22:00 IST, inclusive (30 daily slots).
@@ -41,6 +44,7 @@ jobs:
       - run: pip install --no-cache-dir pillow
       - run: python3 -m unittest discover -s tests -p test_publisher_queue.py
       - run: python3 -m unittest discover -s tests -p test_queue_deployment.py
+      - run: python3 -m unittest discover -s tests -p test_indexnow.py
   drain:
     needs: tests
     if: >-

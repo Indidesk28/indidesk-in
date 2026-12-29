@@ -161,7 +161,18 @@ def run(root, base_sha, timeout, verify_empty=False):
     for rid, (ref, sha) in clean.items():
         cleanup_ref(root, ref, sha)
         report("CLEANED VERIFIED REQUEST: " + rid + " " + sha)
-    report("Indexing remains a separate Search Console check; live deployment is not proof of indexing.")
+    new_urls = [url for rid, url in verified if rid not in old_ids]
+    if new_urls:
+        try:
+            import notify_indexnow
+            ix = notify_indexnow.submit_indexnow(root, new_urls)
+            if ix["status"] == "submitted":
+                report(f"INDEXNOW SUBMITTED (HTTP {ix['httpStatus']}): {len(ix['urls'])} URL(s) — {ix['detail']}")
+            else:
+                report(f"INDEXNOW {ix['status'].upper()} (HTTP {ix.get('httpStatus')}): {ix['detail']}")
+        except Exception as ix_err:
+            report("INDEXNOW ERROR: " + str(ix_err))
+    report("Indexing remains a separate Search Console check; live deployment and IndexNow submission are not proof of indexing.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

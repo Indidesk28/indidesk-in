@@ -90,3 +90,21 @@ Do not publish synthetic fixtures or change the admin site's authentication. Bef
 ## Recovery of a delayed or missing scheduled run
 
 GitHub's native half-hour schedule stays unchanged. If a scheduled drain is missing, the authenticated repository owner can post the exact comment `/indidesk-queue-drain` on the designated [queue recovery issue #21](https://github.com/Indidesk28/indidesk-in/issues/21) after confirming no scheduled drain is in flight. The workflow checks the exact issue, owner account ID/login/association and literal comment and uses current main, the same concurrency group, enabled flag, quality checks, quota and deployment verification. All other public comments are ignored by the drain. No branch content or comment text is executed. Never post an article, credentials or private information on the issue. The scheduled and recovery production drains now verify the public baseline even when the queue is empty; a failed live baseline is an error, not proof of successful publication. Use recovery only for missed cycles or an authorized operational check; do not repeatedly trigger while a run is pending. A successful owner-triggered production-mode empty drain and public baseline is sufficient evidence to start a controlled first-agent pilot; still monitor the native schedule separately. Do not increase publishing caps or bypass the central queue.
+
+## Scheduled release timing (`publishAfter`)
+
+Agents preparing verified drafts ahead of their assigned window may include an optional timezone-aware ISO-8601 `publishAfter` timestamp in the request envelope (between `createdAt - 2 min` and `createdAt + 7 days`).
+
+- When `publishAfter > now`, the central queue prints `DEFER` and leaves the request branch untouched in the durable inbox until a drain at or after `publishAfter`.
+- Staleness is measured from `max(createdAt, publishAfter)` so early-prepared drafts do not expire prematurely while waiting for their release window.
+- When `publishAfter` is omitted, behavior is unchanged (eligible immediately).
+
+## Automatic IndexNow notification
+
+After Cloudflare live deployment verification passes for **newly** published canonical URLs, `scripts/verify_queue_deployment.py` invokes `scripts/notify_indexnow.py` using `.github/indexnow-config.json` and the public root verification key file (`<key>.txt`).
+
+- It verifies that `https://indidesk.in/<key>.txt` is live and matches the configured key before posting to `https://api.indexnow.org/indexnow`.
+- Retained/replayed request refs already present in the base commit are not re-submitted.
+- IndexNow failures are logged in the Actions summary without blocking verified ref cleanup or falsely failing a live Cloudflare deployment.
+- HTTP `200`/`202` confirms **submission only**, never search-engine indexing.
+
