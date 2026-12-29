@@ -179,6 +179,18 @@ def run(root, base_sha, timeout, verify_empty=False):
                 report(f"INDEXNOW {ix['status'].upper()} (HTTP {ix.get('httpStatus')}): {ix['detail']}")
         except Exception as ix_err:
             report("INDEXNOW ERROR: " + str(ix_err))
+        try:
+            import check_google_readiness
+            g_entries = [{"url": url, "isNews": bool(work[rid][1].get("isNews"))} for rid, url in verified if rid not in old_ids]
+            gr = check_google_readiness.check_urls(g_entries)
+            gsc_note = "GSC inspected" if gr.get("gscConnected") else "GSC not connected (crawl-ready check only)"
+            if gr["status"] == "crawl-ready":
+                report(f"GOOGLE READINESS OK ({len(g_entries)} URL(s)): robots/canonical/sitemap/news-sitemap/schema verified — {gsc_note}.")
+            else:
+                bad = [f"{r['url']}={','.join(r['issues'])}" for r in gr["results"] if not r["crawlReady"]]
+                report(f"GOOGLE READINESS ISSUES: {'; '.join(bad) or 'robots/sitemap check failed'} — {gsc_note}.")
+        except Exception as g_err:
+            report("GOOGLE READINESS ERROR: " + str(g_err))
     report("Indexing remains a separate Search Console check; live deployment and IndexNow submission are not proof of indexing.")
 
 if __name__ == "__main__":

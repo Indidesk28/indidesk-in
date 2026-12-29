@@ -1,0 +1,61 @@
+{
+  "site": "https://indidesk.in",
+  "host": "indidesk.in",
+  "followUpHours": [24, 72, 168],
+  "indexList": [
+    {
+      "name": "Google Search",
+      "method": "sitemap-and-gsc-inspection",
+      "enabled": true,
+      "sitemap": "https://indidesk.in/sitemap.xml",
+      "gscProperty": "https://indidesk.in/",
+      "indexingApiAllowedForOrdinaryArticles": false,
+      "note": "Google does not support IndexNow; Indexing API is restricted to JobPosting/BroadcastEvent only."
+    },
+    {
+      "name": "Google News",
+      "method": "news-sitemap",
+      "enabled": true,
+      "sitemap": "https://indidesk.in/news-sitemap.xml",
+      "appliesTo": "isNews=true",
+      "note": "Discovery via news-sitemap.xml and NewsArticle structured data."
+    },
+    {
+      "name": "IndexNow Hub",
+      "method": "indexnow",
+      "enabled": true,
+      "endpoint": "https://api.indexnow.org/indexnow"
+    },
+    {
+      "name": "Bing",
+      "method": "indexnow",
+      "enabled": true,
+      "endpoint": "https://www.bing.com/indexnow",
+      "alsoCovers": ["Yahoo", "DuckDuckGo"]
+    },
+    {
+      "name": "Yandex",
+      "method": "indexnow",
+      "enabled": true,
+      "endpoint": "https://yandex.com/indexnow"
+    },
+    {
+      "name": "Naver",
+      "method": "indexnow",
+      "enabled": true,
+      "endpoint": "https://searchadvisor.naver.com/indexnow"
+    },
+    {
+      "name": "Seznam",
+      "method": "indexnow",
+      "enabled": true,
+      "endpoint": "https://search.seznam.cz/indexnow"
+    },
+    {
+      "name": "Brave Search",
+      "method": "crawler-discovery",
+      "enabled": true,
+      "note": "Discovered via robots.txt Allow: / and sitemap.xml."
+    }
+  ]
+}
