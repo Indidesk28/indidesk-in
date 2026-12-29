@@ -11,7 +11,8 @@ Static bilingual (English & Hindi) website for **https://indidesk.in**, deployed
 - `/calculators/<slug>/` — 238 generated standalone calculator pages, with their registry in `calculators/standalone-slugs.json`.
 - `/category/?label=...` — Category & combined article + calculator search viewer (`noindex,follow`)
 - `/about/`, `/contact/`, `/editorial-policy/`, `/privacy-policy/`, `/disclaimer/`, `/terms/` — AdSense-ready trust & legal pages
-- `/data/posts.json` — Source of truth for bilingual articles
+- `/data/posts.json` — Source of truth for bilingual articles; retained as a compatibility fallback, not downloaded on normal page loads.
+- `/article/posts-index.json`, `/article/ticker-index.json`, `/article/<slug>/post-data.json` — Generated lightweight list, ticker and selected-article payloads. Publishing must commit these with the generated article pages. Do not manually edit them.
 - `/scripts/build_site.py` — Regenerates `/article/<slug>/index.html`, `/article/index.html`, `/index.html`, `/sitemap.xml`, and `/feed.xml`
 
 ## Publishing a New Article

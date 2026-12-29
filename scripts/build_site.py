@@ -12,6 +12,43 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://indidesk.in"
 POSTS_PATH = os.path.join(ROOT, "data", "posts.json")
 
+# Generated public payloads. Keep data/posts.json as the authoritative source.
+POST_SUMMARY_FIELDS = ("slug", "title", "excerpt", "labels", "category", "date",
+                       "updated", "readTime", "thumb", "thumbAlt")
+POST_TICKER_FIELDS = ("slug", "title")
+
+def public_post_fields(post: dict, fields: tuple) -> dict:
+    return {key: post[key] for key in fields if key in post}
+
+def public_post_summary(post: dict) -> dict:
+    return public_post_fields(post, POST_SUMMARY_FIELDS)
+
+def public_post_ticker(post: dict) -> dict:
+    return public_post_fields(post, POST_TICKER_FIELDS)
+
+def public_post_detail(post: dict) -> dict:
+    return {**public_post_summary(post), "body": post["body"]}
+
+def write_public_json(relative_path: str, data) -> None:
+    path = os.path.join(ROOT, relative_path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    content = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            if f.read() == content:
+                return
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+def build_public_post_data(posts: list[dict]) -> None:
+    write_public_json("article/posts-index.json", [public_post_summary(p) for p in posts])
+    write_public_json("article/ticker-index.json", [public_post_ticker(p) for p in posts])
+    for post in posts:
+        slug = post["slug"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"Invalid article slug: {slug!r}")
+        write_public_json(f"article/{slug}/post-data.json", public_post_detail(post))
+
 ONESIGNAL_SNIPPET = '''  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -1111,6 +1148,7 @@ def main() -> None:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import build_trust_pages
     build_trust_pages.build_all()
+    build_public_post_data(posts)
     build_article_pages(posts)
     build_legacy_article_index(posts)
     build_homepage(posts)

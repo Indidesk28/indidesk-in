@@ -776,8 +776,44 @@
 
   applyLang(curLang);
 
-  fetch('/data/posts.json')
-    .then(function (r) { return r.json(); })
+  /* Fetch only the data this page needs. The full publishing source remains
+     available for legacy readers or a temporarily incomplete deployment. */
+  function fetchJSON(path) {
+    return fetch(path).then(function (response) {
+      if (!response.ok) throw new Error('Could not load ' + path);
+      return response.json();
+    });
+  }
+  function requireIndex(data) {
+    if (!Array.isArray(data) || !data.every(function (p) { return p && p.slug && p.title; })) {
+      throw new Error('Invalid article index');
+    }
+    return data;
+  }
+  function loadPostsForPage() {
+    var article = document.getElementById('id-article-view');
+    var listing = document.querySelector('#id-lead-container, #id-top-headlines, #ed-cat-india, #ed-cat-politics, #ed-cat-finance, #ed-cat-tech, #id-latest-grid, #id-home-jobs-grid, #id-jobs-latest, #id-all-articles, #id-cat-results');
+    if (article) {
+      var slug = article.getAttribute('data-article-slug');
+      if (!slug) return fetchJSON('/data/posts.json').then(requireIndex);
+      return Promise.all([
+        fetchJSON('/article/ticker-index.json').then(requireIndex),
+        fetchJSON('/article/' + encodeURIComponent(slug) + '/post-data.json')
+      ]).then(function (results) {
+        var index = results[0], detail = results[1];
+        if (!detail || detail.slug !== slug || !detail.body || !detail.labels ||
+            !index.some(function (p) { return p.slug === slug; })) {
+          throw new Error('Missing article detail');
+        }
+        return index.map(function (p) { return p.slug === slug ? detail : p; });
+      });
+    }
+    if (listing) return fetchJSON('/article/posts-index.json').then(requireIndex);
+    return fetchJSON('/article/ticker-index.json').then(requireIndex);
+  }
+
+  loadPostsForPage()
+    .catch(function () { return fetchJSON('/data/posts.json').then(requireIndex); })
     .then(function (data) { postsCache = data; renderPostsUI(data); })
     .catch(function () {});
 
