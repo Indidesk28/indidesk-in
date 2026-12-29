@@ -58,6 +58,9 @@ class QueueTests(unittest.TestCase):
             self.old if posts is None else posts,self.log,self.cfg,self.apply,check or self.check)
 
     def test_publish_disabled(self):
+        # Exercise the disabled safety gate regardless of the live rollout flag.
+        self.cfg["enabled"] = False
+        q.write_json(self.root / ".github/publisher-queue-config.json", self.cfg)
         with self.assertRaisesRegex(RuntimeError, "disabled"):
             q.run(self.root, True)
 
