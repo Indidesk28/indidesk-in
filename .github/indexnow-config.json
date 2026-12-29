@@ -1,7 +1,28 @@
 {
   "enabled": true,
   "host": "indidesk.in",
-  "endpoint": "https://api.indexnow.org/indexnow",
+  "endpoints": [
+    {
+      "name": "IndexNow Hub",
+      "url": "https://api.indexnow.org/indexnow"
+    },
+    {
+      "name": "Bing",
+      "url": "https://www.bing.com/indexnow"
+    },
+    {
+      "name": "Yandex",
+      "url": "https://yandex.com/indexnow"
+    },
+    {
+      "name": "Naver",
+      "url": "https://searchadvisor.naver.com/indexnow"
+    },
+    {
+      "name": "Seznam",
+      "url": "https://search.seznam.cz/indexnow"
+    }
+  ],
   "keyFile": "79830182c684b59a17384bf6e56d5cb8.txt",
   "timeoutSeconds": 15
 }

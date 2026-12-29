@@ -14,22 +14,23 @@ URL = f"https://{HOST}/article/sample-story/"
 
 
 class IndexNowTests(unittest.TestCase):
-    def make_root(self, enabled=True):
+    def make_root(self, enabled=True, endpoints=None, single_endpoint=None):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
         (root / ".github").mkdir()
         (root / f"{KEY}.txt").write_text(KEY, encoding="utf-8")
-        (root / ".github/indexnow-config.json").write_text(
-            json.dumps({
-                "enabled": enabled,
-                "host": HOST,
-                "endpoint": "https://api.indexnow.org/indexnow",
-                "keyFile": f"{KEY}.txt",
-                "timeoutSeconds": 10,
-            }),
-            encoding="utf-8",
-        )
+        cfg = {
+            "enabled": enabled,
+            "host": HOST,
+            "keyFile": f"{KEY}.txt",
+            "timeoutSeconds": 10,
+        }
+        if endpoints is not None:
+            cfg["endpoints"] = endpoints
+        else:
+            cfg["endpoint"] = single_endpoint or "https://api.indexnow.org/indexnow"
+        (root / ".github/indexnow-config.json").write_text(json.dumps(cfg), encoding="utf-8")
         return root
 
     def test_normalize_urls_filters_and_deduplicates(self):
@@ -66,6 +67,38 @@ class IndexNowTests(unittest.TestCase):
         self.assertEqual(seen["key_url"], f"https://{HOST}/{KEY}.txt")
         self.assertEqual(seen["payload"]["urlList"], [URL])
         self.assertEqual(seen["payload"]["key"], KEY)
+
+    def test_multi_engine_partial_success_reported_per_engine(self):
+        root = self.make_root(endpoints=[
+            {"name": "Bing", "url": "https://www.bing.com/indexnow"},
+            {"name": "Yandex", "url": "https://yandex.com/indexnow"},
+            {"name": "Seznam", "url": "https://search.seznam.cz/indexnow"},
+        ])
+
+        def fake_post(endpoint, payload, timeout):
+            if "yandex" in endpoint:
+                return 429, "Rate limited"
+            return 200, ""
+
+        res = idx.submit_indexnow(root, [URL], fetch=lambda u, t: (200, KEY.encode("utf-8")), post=fake_post)
+        self.assertEqual(res["status"], "partial")
+        by_name = {r["name"]: r for r in res["engines"]}
+        self.assertEqual(by_name["Bing"]["httpStatus"], 200)
+        self.assertEqual(by_name["Seznam"]["httpStatus"], 200)
+        self.assertEqual(by_name["Yandex"]["httpStatus"], 429)
+        self.assertEqual(by_name["Yandex"]["status"], "error")
+
+    def test_live_key_retries_transient_404(self):
+        calls = []
+
+        def fake_fetch(url, timeout):
+            calls.append(url)
+            if len(calls) == 1:
+                return 404, b""
+            return 200, KEY.encode("utf-8")
+
+        self.assertTrue(idx.verify_key_live(HOST, KEY, f"{KEY}.txt", fetch=fake_fetch, delay=0))
+        self.assertEqual(len(calls), 2)
 
     def test_live_key_mismatch_fails_safely(self):
         root = self.make_root()

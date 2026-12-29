@@ -166,7 +166,14 @@ def run(root, base_sha, timeout, verify_empty=False):
         try:
             import notify_indexnow
             ix = notify_indexnow.submit_indexnow(root, new_urls)
-            if ix["status"] == "submitted":
+            engines = ix.get("engines") or []
+            if engines:
+                breakdown = ", ".join(
+                    f"{r['name']}=HTTP {r['httpStatus']}" if r.get("httpStatus") else f"{r['name']}=ERR"
+                    for r in engines
+                )
+                report(f"INDEXNOW {ix['status'].upper()} ({len(ix['urls'])} URL(s)): {breakdown} — {ix['detail']}")
+            elif ix["status"] == "submitted":
                 report(f"INDEXNOW SUBMITTED (HTTP {ix['httpStatus']}): {len(ix['urls'])} URL(s) — {ix['detail']}")
             else:
                 report(f"INDEXNOW {ix['status'].upper()} (HTTP {ix.get('httpStatus')}): {ix['detail']}")
