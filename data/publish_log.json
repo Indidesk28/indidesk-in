@@ -484,5 +484,29 @@
     "queueTopic": "ppf-calculator-guide-maturity-extension-7-1-q3-fy-2026-27",
     "queueRequest": "cccaf606-f467-4899-aa4b-9123245958e8",
     "queueSha": "388b5b1c2597851b2f6aee6df759691ab68b756d"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T22:43:31.350863+05:30",
+    "status": "published",
+    "slug": "rashtrapati-udyan-dehradun-opening-january-2027",
+    "category": "India",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-1",
+    "queueTopic": "rashtrapati-udyan-dehradun-inauguration-2026-12-29",
+    "queueRequest": "5dd97909-2675-4fd6-b540-0e72c74430f8",
+    "queueSha": "55c8ef360f65c3ae3a87041f2e0f84a52f7e6d65"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T22:43:31.350863+05:30",
+    "status": "published",
+    "slug": "first-treds-receivables-securitisation-msme-finance-2026",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "india-first-co-originated-treds-abs-2026-12-29",
+    "queueRequest": "fdecf2d4-12b0-43ef-b410-5be8033308f6",
+    "queueSha": "3408c2f66d438f9d21652666c5b052fec4fbb442"
   }
 ]
