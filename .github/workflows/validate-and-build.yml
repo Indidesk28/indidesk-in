@@ -40,20 +40,7 @@ jobs:
       - name: Verify generated article payloads were committed
         run: |
           git diff --exit-code -- article/posts-index.json article/ticker-index.json 'article/*/post-data.json'
-          if git ls-files --others --exclude-standard -- article | grep -E '(^|/)(post-data|posts-index|ticker-index)\.json
-        run: python3 scripts/validate_site.py --json-out /tmp/validate_report.json
-
-      - name: Generate daily automation report
-        run: python3 scripts/daily_report.py --validation-json /tmp/validate_report.json
-
-      - name: Upload daily report artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: indidesk-daily-report
-          path: reports/daily-*.md
-          retention-days: 30
-; then
+          if git ls-files --others --exclude-standard -- article | grep -E '(^|/)(post-data|posts-index|ticker-index)\.json$'; then
             echo "Generated article payloads must be committed by the publisher"
             exit 1
           fi
