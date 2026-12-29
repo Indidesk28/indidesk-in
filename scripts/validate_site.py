@@ -20,7 +20,8 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
-from build_site import CATEGORY_PAGES, category_posts
+from build_site import (CATEGORY_PAGES, category_posts, public_post_summary,
+                        public_post_ticker, public_post_detail)
 
 try:
     from PIL import Image
@@ -191,6 +192,20 @@ def run_validation() -> dict:
         pass
     elif publish_log is not None:
         errors.append("data/publish_log.json must be a JSON array")
+
+    if isinstance(posts, list):
+        for name, expected in (
+            ("article/posts-index.json", [public_post_summary(p) for p in posts]),
+            ("article/ticker-index.json", [public_post_ticker(p) for p in posts]),
+        ):
+            actual = load_json_file(name, errors)
+            if actual != expected:
+                errors.append(f"Stale or incomplete public article index: {name}")
+        for p in posts:
+            if p.get("slug") and "body" in p:
+                name = f"article/{p['slug']}/post-data.json"
+                if load_json_file(name, errors) != public_post_detail(p):
+                    errors.append(f"Stale or incomplete public article detail: {name}")
 
     # 2. Posts, duplicates, bilingual & thumbnail audit
     thumb_checked = 0

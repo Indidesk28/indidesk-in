@@ -37,6 +37,14 @@ jobs:
       - name: Rebuild static site
         run: python3 scripts/build_site.py
 
+      - name: Verify generated article payloads were committed
+        run: |
+          git diff --exit-code -- article/posts-index.json article/ticker-index.json 'article/*/post-data.json'
+          if git ls-files --others --exclude-standard -- article | grep -E '(^|/)(post-data|posts-index|ticker-index)\.json$'; then
+            echo "Generated article payloads must be committed by the publisher"
+            exit 1
+          fi
+
       - name: Run site, SEO, link, thumbnail, and JS validator
         run: python3 scripts/validate_site.py --json-out /tmp/validate_report.json
 
