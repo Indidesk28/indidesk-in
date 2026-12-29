@@ -6,8 +6,9 @@ Static bilingual (English & Hindi) website for **https://indidesk.in**, deployed
 - `/` — Broadsheet homepage (`Breaking` ticker, pre-rendered Lead Story, Top Headlines, 4 color-coded bands, `In Focus`, `Quick Desk`)
 - `/article/<slug>/` — Pre-rendered static HTML article pages (with `NewsArticle`/`Article` & `BreadcrumbList` JSON-LD, OpenGraph/Twitter tags, and instant EN/HI switching)
 - `/article/` — Legacy `?slug=` redirector + full static article directory (`noindex,follow`)
-- `/calculators/` — **10-Category, 109-Tool Bilingual Financial Calculator Hub** (FY 2026-27 tax & Q3 FY 2026-27 small savings rates)
-- `/<tool>-calculator/` — 15 standalone SEO calculator pages (`WebApplication` & `FAQPage` JSON-LD)
+- `/calculators/` — **Bilingual calculator hub with 257 calculator URLs** (19 established calculator routes and 238 standalone calculator routes)
+- `/<tool>-calculator/` — 19 established calculator routes, including both INR word converters (`WebApplication` & `FAQPage` JSON-LD)
+- `/calculators/<slug>/` — 238 generated standalone calculator pages, with their registry in `calculators/standalone-slugs.json`.
 - `/category/?label=...` — Category & combined article + calculator search viewer (`noindex,follow`)
 - `/about/`, `/contact/`, `/editorial-policy/`, `/privacy-policy/`, `/disclaimer/`, `/terms/` — AdSense-ready trust & legal pages
 - `/data/posts.json` — Source of truth for bilingual articles
@@ -16,7 +17,12 @@ Static bilingual (English & Hindi) website for **https://indidesk.in**, deployed
 ## Publishing a New Article
 1. Add the article object to `/data/posts.json`.
 2. Run `python3 scripts/build_site.py`.
-3. Commit and push to `main` — Cloudflare Workers auto-deploys within seconds.
+3. Validate with `python3 scripts/validate_site.py`; use the approved publishing workflow or validated pull request. Cloudflare Workers deploys the committed public assets from `main`.
+
+## Deployment hygiene
+- `.assetsignore` excludes development-only scripts, tests, runbooks, reports and publishing request/queue files from the website deployment. They remain in GitHub for build and automation use.
+- Keep the public page folders, URLs, shared assets, `data/posts.json`, calculator registries, feeds, and sitemaps intact.
+- Preserve the independent admin portal and existing newsroom automation.
 
 ## Adding Google AdSense Later (When Approved / Applying)
 1. Place the `ads.txt` line Google gives you at `/ads.txt` (do **not** use placeholder IDs).
