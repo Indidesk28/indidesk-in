@@ -8,3 +8,15 @@
 /.assetsignore
 **/__pycache__/
 **/*.pyc
+
+# Development-only assets: keep in GitHub, never serve on the public domain.
+/README.md
+/docs/
+/reports/
+/scripts/
+/tests/
+/data/newsroom_config.json
+/data/pending_review.json
+/data/publish_log.json
+/calculator-requests/
+/admin-portal/requests/
