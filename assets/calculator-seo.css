@@ -1,0 +1,12 @@
+/* Static calculator guide and sharing actions. Scoped to calculators only. */
+.calculator-guide{margin-block:1.5rem;line-height:1.65;overflow-wrap:anywhere}
+.calculator-guide section{padding:1rem 0;border-top:1px solid var(--border,#d7dce5)}
+.calculator-guide h2{font-size:1.25rem;margin:1rem 0 .5rem}
+.calculator-guide h3{font-size:1rem;margin:1rem 0 .35rem}
+.calculator-guide p{margin:0 0 .8rem}
+.calculator-share{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-block:1rem}
+.calculator-share button,.calculator-share a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem .85rem;border:1px solid #14655e;border-radius:.4rem;background:#f1fbf9;color:#124d48;font:inherit;font-weight:600;text-decoration:none;text-align:center;cursor:pointer}
+.calculator-share a:focus-visible,.calculator-share button:focus-visible{outline:3px solid #007d73;outline-offset:3px}
+.calculator-share [role=status]{font-size:.875rem;flex-basis:100%;margin:0}
+.calculator-share [role=status]:empty{display:none}
+@media print{.calculator-share{display:none!important}}
