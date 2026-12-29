@@ -103,8 +103,14 @@ Agents preparing verified drafts ahead of their assigned window may include an o
 
 After Cloudflare live deployment verification passes for **newly** published canonical URLs, `scripts/verify_queue_deployment.py` invokes `scripts/notify_indexnow.py` using `.github/indexnow-config.json` and the public root verification key file (`<key>.txt`).
 
-- It verifies that `https://indidesk.in/<key>.txt` is live and matches the configured key before posting to `https://api.indexnow.org/indexnow`.
+- It verifies that `https://indidesk.in/<key>.txt` is live (with short retries for transient edge propagation `404`/`5xx`) before posting to **5 official IndexNow endpoints**:
+  - IndexNow Hub (`https://api.indexnow.org/indexnow`)
+  - Bing (`https://www.bing.com/indexnow` — also powers Yahoo & DuckDuckGo discovery)
+  - Yandex (`https://yandex.com/indexnow`)
+  - Naver (`https://searchadvisor.naver.com/indexnow`)
+  - Seznam (`https://search.seznam.cz/indexnow`)
+- Google does **not** participate in IndexNow and ordinary articles must not use Google's restricted Indexing API; Google discovery relies on HTTP 200 canonical pages, `robots.txt`, `sitemap.xml`, `news-sitemap.xml`, and Search Console checks.
 - Retained/replayed request refs already present in the base commit are not re-submitted.
-- IndexNow failures are logged in the Actions summary without blocking verified ref cleanup or falsely failing a live Cloudflare deployment.
+- Individual endpoint failures are logged (`PARTIAL` or `ERROR`) in the Actions summary without blocking verified ref cleanup or falsely failing a live Cloudflare deployment.
 - HTTP `200`/`202` confirms **submission only**, never search-engine indexing.
 
