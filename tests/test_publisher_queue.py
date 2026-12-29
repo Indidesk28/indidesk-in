@@ -1,0 +1,124 @@
+import base64
+import datetime as dt
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+import uuid
+from unittest.mock import patch
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import publisher_queue as q
+
+class QueueTests(unittest.TestCase):
+    def setUp(self):
+        self.now = dt.datetime(2026, 12, 29, 10, tzinfo=dt.timezone.utc)
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        (self.root / "data").mkdir()
+        (self.root / ".github").mkdir()
+        self.cfg = q.read_json(ROOT / ".github/publisher-queue-config.json")
+        q.write_json(self.root / ".github/publisher-queue-config.json", self.cfg)
+        self.source = self.root / "data/posts.json"
+        self.old = [{"slug":"existing-story", "date":"2026-12-28", "title":{"en":"An unrelated earlier headline", "hi":"पुराना समाचार"}}]
+        q.write_json(self.source, self.old)
+        q.write_json(self.root / "data/newsroom_config.json", q.read_json(ROOT / "data/newsroom_config.json"))
+        self.apply = q.load_module("apply", ROOT / ".github/admin-apply-request.py").apply
+        self.check = q.load_module("quality", ROOT / "scripts/check_future_draft.py").check_draft
+        self.log = []
+
+    def req(self, agent="chatgpt-1", topic="test-unique", slug="test-unique"):
+        rid = str(uuid.uuid4())
+        title = "Unique internal queue test verifying an unrelated process"
+        desc = "This synthetic internal fixture checks the publishing queue without making any public release, and verifies that the existing article source is preserved."
+        image = io.BytesIO()
+        Image.new("RGB", (1200,675), (30,90,120)).save(image, "WEBP")
+        return {"id":rid, "agent":agent, "createdAt":self.now.isoformat(),
+            "review":"routine-verified", "requiresOwnerReview":False, "topicKey":topic,
+            "image":"data:image/webp;base64,"+base64.b64encode(image.getvalue()).decode(),
+            "post":{"slug":slug, "category":"India", "labels":["India"], "isNews":False,
+                "title":{"en":title,"hi":"अप्रकाशित परीक्षण"},
+                "excerpt":{"en":desc,"hi":"आंतरिक परीक्षण केवल।"},
+                "body":{"en":'<h2>Internal test</h2><p><a href="https://www.india.gov.in/">Official portal</a></p><span data-admin-request="'+rid+'" hidden></span>',
+                        "hi":'<h2>परीक्षण</h2><p><a href="https://www.india.gov.in/">सरकारी पोर्टल</a></p>'},
+                "seoTitle":title,"seoTitleHi":"अप्रकाशित परीक्षण","metaDescription":desc,"metaDescriptionHi":"आंतरिक परीक्षण।",
+                "primaryKeyword":"queue testing", "keywords":["queue testing"], "readTime":"2 min",
+                "thumb":"/assets/thumbs/"+slug+".webp","thumbAlt":"Test fixture","thumbAltHi":"परीक्षण चित्र",
+                "thumbIsAiGenerated":False,"thumbIsLicensedPhoto":False,"faqs":[],
+                "adminRequestId":rid,"editorialApproved":True}}
+
+    def apply_req(self, r, posts=None, check=None):
+        return q.apply_candidate(self.root,r,r["agent"],r["id"],self.now,
+            self.old if posts is None else posts,self.log,self.cfg,self.apply,check or self.check)
+
+    def test_publish_disabled(self):
+        with self.assertRaisesRegex(RuntimeError, "disabled"):
+            q.run(self.root, True)
+
+    def test_valid_and_idempotent(self):
+        r = self.req()
+        p = self.apply_req(r)
+        self.assertEqual(q.read_json(self.source), [p, *self.old])
+        self.assertTrue((self.root / p["thumb"].lstrip("/")).exists())
+        self.assertIsNone(self.apply_req(r, [p, *self.old]))
+
+    def test_sensitive_and_stale_hold(self):
+        r = self.req()
+        r["requiresOwnerReview"] = True
+        with self.assertRaisesRegex(ValueError, "owner review"):
+            self.apply_req(r)
+        r["requiresOwnerReview"] = False
+        r["createdAt"] = (self.now - dt.timedelta(days=8)).isoformat()
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            self.apply_req(r)
+        self.assertEqual(q.read_json(self.source), self.old)
+
+    def test_duplicate_slug_and_hindi(self):
+        r = self.req(slug="existing-story")
+        with self.assertRaisesRegex(ValueError, "Duplicate slug"):
+            self.apply_req(r)
+        r = self.req()
+        r["post"]["title"]["hi"] = self.old[0]["title"]["hi"] + "!"
+        with self.assertRaisesRegex(ValueError, "Duplicate bilingual"):
+            self.apply_req(r)
+
+    def test_duplicate_topic_across_agents(self):
+        r = self.req(agent="antigravity")
+        self.log.append({"status":"published","queueTopic":r["topicKey"]})
+        with self.assertRaisesRegex(ValueError, "Topic already published"):
+            self.apply_req(r)
+
+    def test_quality_failure_rolls_back(self):
+        r = self.req()
+        before = self.source.read_bytes()
+        with self.assertRaisesRegex(ValueError, "Quality check"):
+            self.apply_req(r, check=lambda *args: (["failure"], []))
+        self.assertEqual(self.source.read_bytes(), before)
+        self.assertFalse((self.root / r["post"]["thumb"].lstrip("/")).exists())
+
+    def test_daily_quota_counts_legacy(self):
+        r = self.req()
+        self.cfg["dailyLimit"] = 1
+        existing = [{**self.old[0], "date":"2026-12-29"}]
+        with self.assertRaisesRegex(ValueError, "quota"):
+            self.apply_req(r, existing)
+
+    def test_per_agent_limit(self):
+        r = self.req()
+        self.cfg["agentLimits"]["chatgpt-1"] = 1
+        self.log.append({"status":"published","date":"2026-12-29","slug":"something","queueAgent":"chatgpt-1"})
+        with self.assertRaisesRegex(ValueError, "quota"):
+            self.apply_req(r)
+
+    def test_ref_validation(self):
+        self.assertIsNotNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/chatgpt-5/"+str(uuid.uuid4())))
+        self.assertIsNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/other/"+str(uuid.uuid4())))
+
+if __name__ == "__main__":
+    unittest.main()
