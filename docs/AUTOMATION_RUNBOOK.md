@@ -1,4 +1,6 @@
-# IndiDesk.in — 7-Slot Daily Newsroom Automation Runbook (IST)
+# IndiDesk.in — Publishing Runbook
+
+> The original seven-slot external-agent schedule below is historical reference. It is not a GitHub Actions schedule; do not reactivate it without owner approval. Keep the independent admin and calculator publishing workflows and validation enabled.
 
 ## 1. Live Architecture (Verified)
 - **Domain:** `https://indidesk.in/` (GoDaddy is the domain registrar only)
@@ -10,7 +12,7 @@
 - **Never** delete, remove, overwrite, replace, unpublish, or modify any previously published post, slug, URL, image, or content in `data/posts.json` without explicit owner authorization.
 - All newly researched stories are added as **separate new posts**.
 
-## 3. Active 7-Slot Daily IST Schedule (`Asia/Kolkata`)
+## 3. Historical 7-Slot Daily IST Schedule (`Asia/Kolkata`)
 | Time (IST) | Cron | Scheduled Category | Trigger ID |
 | --- | --- | --- | --- |
 | **7:30 AM** | `30 7 * * *` | Jobs & Recruitment (Government + Private) | `d986105e-acf6-5ce9-959e-fb18d8c27b46` |
@@ -59,7 +61,7 @@ git checkout backup-pre-automation-upgrade
 - **Owner / Founder / Editor-in-Chief:** Mr. Nayak (text-only profile at `/editor/`; education and experience are not published)
 - **Collective Byline:** Team IndiDesk (`/author/`) · **Contact:** `indidesk28@gmail.com`
 - **Status:** Independent · Self-funded · Current revenue: None · Political affiliation: None
-- **Active 7 Cron Triggers:** Unchanged by this branch — switching scheduled runs to hold drafts in `data/pending_review.json` until explicit `editorialApproved: true` approval can be enabled separately once approved by Mr. Nayak.
+- **Historical trigger IDs:** Retained for audit/reference; managed outside this repository and not an instruction to reactivate external agents.
 
 1. Identify a relevant and timely topic.
 2. Research reliable and authoritative sources.
