@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/crpf-paramedical-staff-recruitment-2027-502-vacancies-apply-online/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T07:32:00+05:30</news:publication_date>
+      <news:title>CRPF Paramedical Staff Recruitment 2027: Apply Online for 502 Posts from Jan 1 — Salary, Fee &amp; Eligibility</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/cuba-us-diplomatic-ties-severed-un-deescalation-december-28-2026/</loc>
     <news:news>
       <news:publication>
@@ -273,61 +284,6 @@
       </news:publication>
       <news:publication_date>2026-12-27T00:00:00+05:30</news:publication_date>
       <news:title>ITR Deadline 31 December 2026: Last Date for Belated Return, Late Fee &amp; New Rules (AY 2026-27)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/goa-elections-2027-congress-first-list-11-candidates/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T00:00:00+05:30</news:publication_date>
-      <news:title>Goa Congress Candidate List 2027: All 3 Sitting MLAs Retained Among 11 Names</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/chandigarh-municipal-election-results-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T00:00:00+05:30</news:publication_date>
-      <news:title>Chandigarh Municipal Election Results 2026: BJP Wins 17 Wards, Congress 12; Re-poll Pending in 1 Seat</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/delimitation-vote-row-10-non-nda-mps-lok-sabha/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T00:00:00+05:30</news:publication_date>
-      <news:title>Delimitation Vote Row: 10 Non-NDA MPs Named in Lok Sabha Record Amid Denials</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/rbi-100-daily-compensation-failed-upi-payments/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T00:00:00+05:30</news:publication_date>
-      <news:title>RBI New Rules 2026: ₹100 Per Day Compensation for Failed UPI Payments</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/sheikh-hasina-return-bangladesh-december-28/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T00:00:00+05:30</news:publication_date>
-      <news:title>Sheikh Hasina to Return to Bangladesh on December 28 via Benapole Border, Awami League Announces</news:title>
     </news:news>
   </url>
 </urlset>

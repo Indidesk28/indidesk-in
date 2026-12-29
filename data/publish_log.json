@@ -268,5 +268,93 @@
     "category": null,
     "sourcesCount": 0,
     "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T18:00:00+05:30",
+    "slot": "18:00",
+    "postRole": "post1",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Session interrupted/queued overnight; superseded by Dec 29 run"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T18:00:00+05:30",
+    "slot": "18:00",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T19:30:00+05:30",
+    "slot": "19:30",
+    "postRole": "post1",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Session interrupted/queued overnight; superseded by Dec 29 run"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T19:30:00+05:30",
+    "slot": "19:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T20:30:00+05:30",
+    "slot": "20:30",
+    "postRole": "post1",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Session interrupted/queued overnight; superseded by Dec 29 run"
+  },
+  {
+    "date": "2026-12-28",
+    "timestampIst": "2026-12-28T20:30:00+05:30",
+    "slot": "20:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T07:32:00+05:30",
+    "slot": "07:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "crpf-paramedical-staff-recruitment-2027-502-vacancies-apply-online",
+    "category": "Jobs",
+    "sourcesCount": 4,
+    "notes": "CRPF Paramedical Staff Recruitment 2027 (502 Group B & C posts). Cross-verified via Testbook, Adda247, Jagran Josh, and rect.crpf.gov.in. Original writing, inline attribution, AI-generated illustration caption."
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T07:32:00+05:30",
+    "slot": "07:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]

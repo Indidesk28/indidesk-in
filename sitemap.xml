@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://indidesk.in/</loc><lastmod>2026-12-28</lastmod><priority>1.0</priority></url>
+  <url><loc>https://indidesk.in/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
   <url><loc>https://indidesk.in/calculators/</loc><lastmod>2026-12-28</lastmod><priority>0.95</priority></url>
   <url><loc>https://indidesk.in/ppf-calculator/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/sip-calculator/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
@@ -259,6 +259,15 @@
   <url><loc>https://indidesk.in/calculators/travel-budget/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/calculators/financial-health/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/calculators/percentage/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
+  <url>
+    <loc>https://indidesk.in/article/crpf-paramedical-staff-recruitment-2027-502-vacancies-apply-online/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://indidesk.in/assets/thumbs/crpf-paramedical-staff-recruitment-2027-502-vacancies-apply-online.webp</image:loc>
+      <image:title>CRPF Paramedical Staff Recruitment 2027: Apply Online for 502 Posts from Jan 1 — Salary, Fee &amp; Eligibility</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://indidesk.in/article/cuba-us-diplomatic-ties-severed-un-deescalation-december-28-2026/</loc>
     <lastmod>2026-12-28</lastmod>
@@ -620,24 +629,24 @@
     </image:image>
   </url>
   <url><loc>https://indidesk.in/finance/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://indidesk.in/news/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://indidesk.in/news/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/politics/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/technology/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/government-schemes/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/india/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://indidesk.in/sports/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://indidesk.in/sports/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/entertainment/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://indidesk.in/jobs/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
-  <url><loc>https://indidesk.in/about/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/author/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/editor/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/ownership/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/contact/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/editorial-policy/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/fact-checking-policy/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://indidesk.in/corrections-policy/</loc><lastmod>2026-12-28</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/jobs/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://indidesk.in/about/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/author/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/editor/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/ownership/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/contact/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/editorial-policy/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/fact-checking-policy/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://indidesk.in/corrections-policy/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://indidesk.in/advertise/</loc><lastmod>2026-12-28</lastmod><priority>0.5</priority></url>
-  <url><loc>https://indidesk.in/privacy-policy/</loc><lastmod>2026-12-28</lastmod><priority>0.5</priority></url>
-  <url><loc>https://indidesk.in/disclaimer/</loc><lastmod>2026-12-28</lastmod><priority>0.5</priority></url>
-  <url><loc>https://indidesk.in/terms/</loc><lastmod>2026-12-28</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/privacy-policy/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/disclaimer/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/terms/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
 </urlset>
