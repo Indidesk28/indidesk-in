@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://indidesk.in/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://indidesk.in/calculators/</loc><lastmod>2026-12-28</lastmod><priority>0.95</priority></url>
+  <url><loc>https://indidesk.in/calculators/</loc><lastmod>2026-12-29</lastmod><priority>0.95</priority></url>
   <url><loc>https://indidesk.in/ppf-calculator/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/sip-calculator/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/emi-calculator/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
@@ -259,6 +259,15 @@
   <url><loc>https://indidesk.in/calculators/travel-budget/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/calculators/financial-health/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/calculators/percentage/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url>
+    <loc>https://indidesk.in/article/car-loan-emi-calculator-3-5-7-year-tenure/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://indidesk.in/assets/thumbs/car-loan-emi-calculator-3-5-7-year-tenure.webp</image:loc>
+      <image:title>Car Loan EMI Calculator: Compare 3, 5 and 7-Year Loan Tenures</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://indidesk.in/article/railways-amendment-bill-2026-rajya-sabha-lok-sabha-key-provisions/</loc>
     <lastmod>2026-12-29</lastmod>
@@ -663,7 +672,7 @@
   <url><loc>https://indidesk.in/editorial-policy/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://indidesk.in/fact-checking-policy/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://indidesk.in/corrections-policy/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
-  <url><loc>https://indidesk.in/advertise/</loc><lastmod>2026-12-28</lastmod><priority>0.5</priority></url>
+  <url><loc>https://indidesk.in/advertise/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://indidesk.in/privacy-policy/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://indidesk.in/disclaimer/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://indidesk.in/terms/</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
