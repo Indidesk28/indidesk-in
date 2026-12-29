@@ -1,0 +1,168 @@
+name: Calculator publishing recovery
+on:
+  push:
+    branches:
+      - 'calculator-request/**'
+      - main
+    paths:
+      - 'calculator-requests/**'
+      - 'data/posts.json'
+permissions:
+  contents: read
+concurrency:
+  group: calculator-recovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: startsWith(github.ref, 'refs/heads/calculator-request/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install --no-cache-dir pillow
+      - name: Verify the live site and pin the request
+        env:
+          REQUEST_REF: ${{ github.ref }}
+          REQUEST_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          id="${REQUEST_REF#refs/heads/calculator-request/}"
+          [[ "$id" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          [[ "$REQUEST_SHA" =~ ^[a-f0-9]{40}$ ]]
+          base="$(git rev-parse HEAD)"
+          echo "BASE_SHA=$base" >> "$GITHUB_ENV"
+          echo "REQUEST_ID=$id" >> "$GITHUB_ENV"
+          prior="$(python3 -c 'import json; print(json.load(open("data/posts.json"))[0]["slug"])')"
+          [[ "$prior" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 10 --max-time 30 --output "$RUNNER_TEMP/live-sitemap.xml" https://indidesk.in/sitemap.xml
+          grep -Fq "https://indidesk.in/article/$prior/" "$RUNNER_TEMP/live-sitemap.xml"
+          curl --fail --silent --show-error --location --max-time 30 --output /dev/null "https://indidesk.in/article/$prior/"
+          git fetch --depth=1 origin "$REQUEST_REF"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$REQUEST_SHA" ]]
+          git show "FETCH_HEAD:calculator-requests/$id.json" > "$RUNNER_TEMP/calculator-request.json"
+          cp data/posts.json "$RUNNER_TEMP/old-posts.json"
+          cp sitemap.xml "$RUNNER_TEMP/old-sitemap.xml"
+      - name: Apply and validate one approved calculator guide
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          req = json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'calculator-request.json').read_text())
+          p = req['post']
+          assert req['id'] == os.environ['REQUEST_ID']
+          assert p['editorialApproved'] is True and p['isNews'] is False
+          assert 'Calculators' in p['labels']
+          assert req['slot'] in ['08:30','10:00','11:45','13:45','16:15','17:45','19:15','21:15']
+          for lang in ('en','hi'):
+              assert re.search(r'href="/(?:calculators/[a-z0-9-]+/|[a-z0-9-]+-calculator/|inr-to-words/|words-to-inr/)"', p['body'][lang])
+          PY
+          python3 .github/admin-apply-request.py "$RUNNER_TEMP/calculator-request.json" "$REQUEST_ID" "$RUNNER_TEMP/calculator-post.json"
+          cp data/posts.json "$RUNNER_TEMP/updated-posts.json"
+          cp "$RUNNER_TEMP/old-posts.json" data/posts.json
+          python3 scripts/check_future_draft.py "$RUNNER_TEMP/calculator-post.json"
+          cp "$RUNNER_TEMP/updated-posts.json" data/posts.json
+      - name: Rebuild and validate without modifying production
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/build_site.py
+          git restore -- about advertise author editor ownership contact editorial-policy fact-checking-policy corrections-policy privacy-policy disclaimer terms
+          python3 scripts/validate_site.py --json-out "$RUNNER_TEMP/calculator-validation.json"
+          python3 - <<'PY'
+          import json, os, pathlib, xml.etree.ElementTree as ET
+          t = pathlib.Path(os.environ['RUNNER_TEMP'])
+          old = json.loads((t/'old-posts.json').read_text())
+          post = json.loads((t/'calculator-post.json').read_text())
+          assert json.loads(pathlib.Path('data/posts.json').read_text()) == [post, *old]
+          ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          def urls(p): return {e.text for e in ET.parse(p).findall('s:url/s:loc', ns)}
+          assert urls(t/'old-sitemap.xml') <= urls('sitemap.xml')
+          assert 'https://indidesk.in/article/'+post['slug']+'/' in urls('sitemap.xml')
+          request = json.loads((t/'calculator-request.json').read_text())
+          log = pathlib.Path('data/publish_log.json')
+          entries = json.loads(log.read_text())
+          entries.append({'date':post['date'],'timestampIst':post['publishedAt'],'slot':request['slot'],'postRole':'calculator','status':'published','slug':post['slug'],'category':post['category'],'notes':'Owner-authorized calculator guide; pinned request '+request['id']+'; remote build and full validator passed.'})
+          log.write_text(json.dumps(entries,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Stage a separate PR-ready branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          slug="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["slug"])' "$RUNNER_TEMP/calculator-post.json")"
+          git add -- data/posts.json data/publish_log.json "assets/thumbs/$slug.webp" article index.html sitemap.xml news-sitemap.xml feed.xml jobs finance news politics technology government-schemes india sports entertainment
+          git diff --cached --quiet && { echo "No changes staged"; exit 1; }
+          git config user.name 'IndiDesk calculator publisher'
+          git config user.email 'indidesk28@gmail.com'
+          git commit -m "Prepare calculator article: $slug"
+          current="$(git ls-remote origin refs/heads/main | cut -f1)"
+          [[ "$current" == "$BASE_SHA" ]] || { echo "Main moved; stop without publishing"; exit 1; }
+          [[ -z "$(git ls-remote origin "refs/heads/calculator-ready/$REQUEST_ID")" ]]
+          git push origin "HEAD:refs/heads/calculator-ready/$REQUEST_ID"
+          printf 'Validated staging branch: calculator-ready/%s\nBase: %s\nHead: %s\n' "$REQUEST_ID" "$BASE_SHA" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+  verify-live:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify deployment for a new calculator guide
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, re, time, urllib.request, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          post=json.loads(pathlib.Path('data/posts.json').read_text())[0]
+          if not (post.get('adminRequestId') and post.get('isNews') is False and 'Calculators' in post.get('labels',[])):
+              print('Not a calculator publication; no live verification needed.')
+              raise SystemExit(0)
+          slug=post['slug']
+          assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug)
+          url='https://indidesk.in/article/'+slug+'/'
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.canonical=''; self.robots=''; self.links=set()
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='link' and a.get('rel')=='canonical': self.canonical=a.get('href','')
+                  if tag=='meta' and a.get('name','').lower()=='robots': self.robots=a.get('content','').lower()
+                  if tag=='a': self.links.add(a.get('href',''))
+          def fetch(u):
+              with urllib.request.urlopen(u, timeout=20) as r:
+                  assert r.status==200
+                  assert 'noindex' not in r.headers.get('X-Robots-Tag','').lower()
+                  return r.read().decode('utf-8')
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          for attempt in range(12):
+              try:
+                  page=Page(); page.feed(fetch(url))
+                  assert page.canonical==url and 'noindex' not in page.robots
+                  sitemap=ET.fromstring(fetch('https://indidesk.in/sitemap.xml'))
+                  assert url in {e.text for e in sitemap.findall('s:url/s:loc',ns)}
+                  home=Page(); home.feed(fetch('https://indidesk.in/'))
+                  archive=Page(); archive.feed(fetch('https://indidesk.in/article/'))
+                  assert url in home.links|archive.links or '/article/'+slug+'/' in home.links|archive.links
+                  print('LIVE VERIFIED:',url)
+                  break
+              except Exception as exc:
+                  print('Waiting for deployment:',type(exc).__name__,flush=True)
+                  if attempt==11: raise
+                  time.sleep(20)
+          PY
