@@ -424,5 +424,17 @@
     "queueTopic": "india-iip-november-2026",
     "queueRequest": "6c2c7ba1-3e4b-4fc2-9970-4640557c1b96",
     "queueSha": "5399e54ae63dc8105348821796ab1a0c13cf18de"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T20:27:17.805600+05:30",
+    "status": "published",
+    "slug": "oicl-ao-recruitment-2026-596-posts-apply-online",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "oicl-ao-recruitment-2026-12-29",
+    "queueRequest": "d8f42c9c-c02c-41e9-a40c-500e1ebba335",
+    "queueSha": "775b38bcc3e84fb4e138658d98011e1d38df2402"
   }
 ]
