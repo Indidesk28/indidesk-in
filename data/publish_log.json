@@ -460,5 +460,17 @@
     "queueTopic": "bcci-ben-langley-sports-science-medicine-appointment-2026-12-28",
     "queueRequest": "be777964-c872-4570-bd60-0ff9d6c3ef29",
     "queueSha": "cbf505231965d9e3eaff589ad5bfb65eff287843"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T21:20:08.023929+05:30",
+    "status": "published",
+    "slug": "ayushman-vay-vandana-card-2026-eligibility-apply-guide",
+    "category": "Govt Schemes",
+    "postRole": "queue",
+    "queueAgent": "antigravity",
+    "queueTopic": "ayushman-vay-vandana-yojana-rajya-sabha-update-2026-12-29",
+    "queueRequest": "b5697820-57b5-4b35-8590-1d3d8013353b",
+    "queueSha": "445d327ed57f70d509c99326ebf703aa68209c3a"
   }
 ]
