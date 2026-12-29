@@ -124,7 +124,7 @@ def report(message):
         with open(summary, "a", encoding="utf-8") as f:
             f.write(message + "\n\n")
 
-def run(root, base_sha, timeout):
+def run(root, base_sha, timeout, verify_empty=False):
     if not q.SHA.fullmatch(base_sha):
         raise VerificationError("Invalid base commit SHA")
     if not q.read_json(root / ".github/publisher-queue-config.json")["enabled"]:
@@ -135,19 +135,25 @@ def run(root, base_sha, timeout):
     old = ledger if head == base_sha else json.loads(q.git(root, "show", base_sha + ":data/publish_log.json"))
     old_ids = {e.get("queueRequest") for e in old if e.get("status") == "published"}
     work, clean = select_work(posts, ledger, old_ids, q.refs(root))
-    if not work:
+    if not work and not verify_empty:
         report("No new or retained completed queue requests to verify; no ref cleanup.")
         return
     deadline = time.monotonic() + timeout
     while True:
         try:
             verified = verify_live(root, work)
+            if not work:
+                live_read("")
+                live_read("age-calculator/")
             break
         except (VerificationError, OSError, ValueError, ET.ParseError) as err:
             if time.monotonic() >= deadline:
                 raise VerificationError("Cloudflare live verification still pending/failed; no ref cleanup: " + str(err)) from err
             print("Waiting for matching public deployment: " + str(err), flush=True)
             time.sleep(min(15, max(0, deadline - time.monotonic())))
+    if not work:
+        report("VERIFIED LIVE BASELINE: public article/ticker indexes, sitemap, news sitemap and RSS match main; homepage and age calculator returned HTTP 200. No articles published or refs deleted.")
+        return
     for rid, url in verified:
         report("VERIFIED LIVE: " + rid + " " + url + " (bilingual payload, image, canonical and generated feeds/sitemaps)")
     if q.git(root, "ls-remote", "--heads", "origin", "refs/heads/main") != head + "\trefs/heads/main":
@@ -161,9 +167,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-sha", required=True)
     parser.add_argument("--timeout", type=int, default=360)
+    parser.add_argument("--verify-empty", action="store_true", help="Verify public baseline even when no completed articles exist")
     args = parser.parse_args()
     try:
-        run(q.ROOT, args.base_sha, args.timeout)
+        run(q.ROOT, args.base_sha, args.timeout, args.verify_empty)
     except Exception as e:
         # Fail the Actions run, retain pending refs and stop the next drain until
         # retained completed publications have been checked. Do not roll back

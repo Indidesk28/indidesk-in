@@ -12,6 +12,8 @@ on:
   # 02:00–16:30 UTC = 07:30–22:00 IST, inclusive (30 daily slots).
   schedule:
     - cron: '0,30 2-16 * * *'
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       publish:
@@ -24,6 +26,10 @@ permissions:
 
 jobs:
   tests:
+    # Only an exact owner command on the designated recovery issue can run tests/drain.
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.number == 21 && !github.event.issue.pull_request && github.event.comment.user.id == 373588471 && github.event.comment.user.login == 'Indidesk28' && github.event.comment.author_association == 'OWNER' && github.event.comment.body == '/indidesk-queue-drain')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +43,10 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_queue_deployment.py
   drain:
     needs: tests
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issue_comment' && github.event.issue.number == 21 && !github.event.issue.pull_request && github.event.comment.user.id == 373588471 && github.event.comment.user.login == 'Indidesk28' && github.event.comment.author_association == 'OWNER' && github.event.comment.body == '/indidesk-queue-drain'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -60,7 +69,7 @@ jobs:
       - name: Record base and verify retained completed requests
         id: drain_base
         env:
-          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'schedule' || github.event_name == 'issue_comment' || inputs.publish }}
         run: |
           base=$(git rev-parse HEAD)
           echo "base_sha=$base" >> "$GITHUB_OUTPUT"
@@ -69,7 +78,7 @@ jobs:
           fi
       - name: Process queued requests
         env:
-          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'schedule' || github.event_name == 'issue_comment' || inputs.publish }}
         run: |
           if [ "$PUBLISH" = "true" ]; then
             python3 scripts/publisher_queue.py --publish
@@ -77,7 +86,7 @@ jobs:
             python3 scripts/publisher_queue.py
           fi
       - name: Verify new Cloudflare live articles and clean exact completed request refs
-        if: github.event_name == 'schedule' || inputs.publish
+        if: github.event_name == 'schedule' || github.event_name == 'issue_comment' || inputs.publish
         env:
           BASE_SHA: ${{ steps.drain_base.outputs.base_sha }}
-        run: python3 scripts/verify_queue_deployment.py --base-sha "$BASE_SHA" --timeout 360
+        run: python3 scripts/verify_queue_deployment.py --base-sha "$BASE_SHA" --timeout 360 --verify-empty

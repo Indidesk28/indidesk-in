@@ -85,3 +85,8 @@ The production job runs `scripts/verify_queue_deployment.py` before the drain fo
    crawl status and Search Console; do not promise immediate Google indexing.
 
 Do not publish synthetic fixtures or change the admin site's authentication. Before migrating the next agent, document a real pilot publication and confirmed live Cloudflare deployment, bilingual URLs, sitemap presence, and indexing status separately. Never misreport a Git push as a verified live deployment.
+
+
+## Recovery of a delayed or missing scheduled run
+
+GitHub's native half-hour schedule stays unchanged. If a scheduled drain is missing, the authenticated repository owner can post the exact comment `/indidesk-queue-drain` on the designated [queue recovery issue #21](https://github.com/Indidesk28/indidesk-in/issues/21) after confirming no scheduled drain is in flight. The workflow checks the exact issue, owner account ID/login/association and literal comment and uses current main, the same concurrency group, enabled flag, quality checks, quota and deployment verification. All other public comments are ignored by the drain. No branch content or comment text is executed. Never post an article, credentials or private information on the issue. The scheduled and recovery production drains now verify the public baseline even when the queue is empty; a failed live baseline is an error, not proof of successful publication. Use recovery only for missed cycles or an authorized operational check; do not repeatedly trigger while a run is pending. A successful owner-triggered production-mode empty drain and public baseline is sufficient evidence to start a controlled first-agent pilot; still monitor the native schedule separately. Do not increase publishing caps or bypass the central queue.
