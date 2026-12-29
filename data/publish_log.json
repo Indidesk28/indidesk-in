@@ -448,5 +448,17 @@
     "queueTopic": "isro-gaganyaan-g1-orbital-module-environmental-tests-2026-12-27",
     "queueRequest": "8d807232-8077-46f6-bafb-8759dd831a0e",
     "queueSha": "a78ad89bd29003110452e9139b3332405aab485f"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T21:06:29.116531+05:30",
+    "status": "published",
+    "slug": "bcci-ben-langley-sports-science-medicine-centre-of-excellence",
+    "category": "Sports",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "bcci-ben-langley-sports-science-medicine-appointment-2026-12-28",
+    "queueRequest": "be777964-c872-4570-bd60-0ff9d6c3ef29",
+    "queueSha": "cbf505231965d9e3eaff589ad5bfb65eff287843"
   }
 ]
