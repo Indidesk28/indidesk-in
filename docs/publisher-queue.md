@@ -56,13 +56,15 @@ Approved daily ceilings (not minimums): 8 each for chatgpt-1 and chatgpt-2;
 India calendar day. These caps apply to the queue; existing legacy posts count
 toward the global cap, but concurrent direct writers can bypass it. Exclusive desk assignments and submission times are defined during phased agent migration. Do not start all six agents at once.
 
-The scheduled and dispatch jobs share the admin writer's concurrency group and pushes only
+The scheduled and dispatch jobs share the admin writer's concurrency group and push only
 a fast-forward commit from the latest main when production mode is explicitly
 enabled. A competing direct publisher causes a safe failure, not an overwrite.
 Pending refs remain in the inbox for future drain cycles. GitHub Actions
 concurrency alone is not a FIFO; the durable refs are the source of pending
 work. A batch is successful in Git only after the push. It must not be
 reported publicly published until Cloudflare and the live URLs are verified.
+
+The production job runs `scripts/verify_queue_deployment.py` before the drain for previously completed requests still in the inbox, and after a successful drain for newly pushed publications. It polls the actual HTTPS production site; verifies exact bilingual article payloads, images, shared public indexes, sitemap/news sitemap/RSS bytes from the checked-out commit, and each canonical article page and sitemap membership. If a prior completed request is not yet verifiable, the next drain fails closed rather than pushing more articles. If live verification is delayed or fails, the Actions job reports an error and retains request refs; do not retry a possibly successful publication or revert public data automatically. Once live verification is complete, cleanup requires the matching request UUID in main, corresponding published ledger, the exact unchanged recorded SHA and unchanged main. Only that request ref may be removed using an explicit SHA lease; never delete pending or held refs. This proves public data delivery, not Google indexing or the private Cloudflare dashboard's deployment ID. Review the Actions job summary and the daily queue report for failures.
 
 ## Rollout and migration checklist
 
