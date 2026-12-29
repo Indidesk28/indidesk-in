@@ -472,5 +472,17 @@
     "queueTopic": "ayushman-vay-vandana-yojana-rajya-sabha-update-2026-12-29",
     "queueRequest": "b5697820-57b5-4b35-8590-1d3d8013353b",
     "queueSha": "445d327ed57f70d509c99326ebf703aa68209c3a"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T21:50:51.171886+05:30",
+    "status": "published",
+    "slug": "ppf-calculator-guide-15-year-maturity-extension-rules-2026",
+    "category": "Govt Schemes",
+    "postRole": "queue",
+    "queueAgent": "antigravity",
+    "queueTopic": "ppf-calculator-guide-maturity-extension-7-1-q3-fy-2026-27",
+    "queueRequest": "cccaf606-f467-4899-aa4b-9123245958e8",
+    "queueSha": "388b5b1c2597851b2f6aee6df759691ab68b756d"
   }
 ]
