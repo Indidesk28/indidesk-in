@@ -356,5 +356,27 @@
     "category": null,
     "sourcesCount": 0,
     "notes": "Paused by owner directive until resume"
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T09:32:00+05:30",
+    "slot": "09:30",
+    "postRole": "post1",
+    "status": "published",
+    "slug": "railways-amendment-bill-2026-rajya-sabha-lok-sabha-key-provisions",
+    "category": "Politics",
+    "sourcesCount": 6,
+    "notes": "Railways (Amendment) Bill, 2026 cleared by Rajya Sabha (Dec 28) and listed in Lok Sabha (Dec 29) alongside Anti-Doping and Tobacco Board Bills. Cross-verified via PRS India, The Indian Express, The Hindu, Business Standard, ANI News, and DD News. Original writing, inline attribution, AI-generated editorial illustration."
+  },
+  {
+    "date": "2026-12-29",
+    "timestampIst": "2026-12-29T09:32:00+05:30",
+    "slot": "09:30",
+    "postRole": "post2",
+    "status": "skipped",
+    "slug": null,
+    "category": null,
+    "sourcesCount": 0,
+    "notes": "Paused by owner directive until resume"
   }
 ]
