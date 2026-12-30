@@ -11,7 +11,7 @@ pull request, direct writes to main or manual indexing.
 Read latest main's config, existing posts and ledger, and all pending
 publish-request refs with pagination (including both headline languages, topicKey
 and UUID). Verify caps: six per desk, 30 globally, one at a time. There is no
-mandatory publication gap between validated articles. Prepare 10 minutes before
+mandatory publication gap between validated articles. Prepare 25 minutes before
 the intended slot, which remains a staggered target.
 No artificial delay for a due article. Hold unverified or sensitive material
 privately. Do not submit duplicate work or synthetic fixtures.
@@ -21,8 +21,7 @@ internal links in both languages, 220+ words EN, SEO metadata, FAQs and alt text
 licensed photo with correct credit or original labelled AI illustration.
 Use the established UUID, agent, IST createdAt, topicKey, review
 routine-verified, requiresOwnerReview=false, post.editorialApproved=true,
-post.adminRequestId, and English-only marker. Optional publishAfter is the actual
-intended future slot; omit when due. Validate locally where possible; the trusted
+post.adminRequestId, and English-only marker. Always specify targetSlotIst (the exact assigned India-calendar release timestamp, YYYY-MM-DDTHH:MM:00+05:30). Set publishAfter to that same timestamp if early; omit publishAfter if recovering after the scheduled time. Do not backdate createdAt or assign another desk’s slot. Recover the same UUID only within 60 minutes of its target. Legacy manifests without targetSlotIst remain temporarily compatible. Validate locally where possible; the trusted
 runner performs all schema, source-structure, image and full-site checks.
 
 ## Image format
@@ -64,3 +63,6 @@ No legacy direct writers, no manual issue-trigger, no indexing API.
 Do not call a submission published until GitHub and live Cloudflare verification
 confirm it. IndexNow submission and crawl-readiness are separate from actual
 indexation.
+
+
+Complete the article and image before creating a submission branch. If supported, create the manifest commit first and create the unique ref pointing to that commit atomically; otherwise commit the complete manifest immediately after creating the ref. A branch with missing manifest is held safely. Read the specific machine-readable HOLD code in Actions (e.g. MANIFEST_MISSING, IMAGE, SLOT_DESK_MISMATCH) and repair the same request without bypassing review.
