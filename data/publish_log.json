@@ -556,5 +556,17 @@
     "queueTopic": "fide-world-rapid-chess-championship-pranav-v-2026-12-28",
     "queueRequest": "d3849bec-b6cc-4a5e-8ac7-de7edef9c3ba",
     "queueSha": "76d5d00e82545e4b50c38a2de44e281ae70dbbaa"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T07:41:43.263233+05:30",
+    "status": "published",
+    "slug": "jkssb-si-recruitment-2026-274-vacancies",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "jkssb-advertisement-14-2026-sub-inspector-recruitment",
+    "queueRequest": "b3cd1758-8e6d-4173-8c7a-52e9a23d79c1",
+    "queueSha": "dc2c64f9e098d257f072b17c028fa78984f04f47"
   }
 ]
