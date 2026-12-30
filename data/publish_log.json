@@ -714,5 +714,17 @@
     "queueTopic": "iqoo-16-series-india-launch-january-7-2027-confirmed-features",
     "queueRequest": "1f648037-11ec-4986-8c44-5bc593200430",
     "queueSha": "83bdc99738ae261d4d8a0466717be2f0fa324a9c"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T20:55:28.370166+05:30",
+    "status": "published",
+    "slug": "india-mens-squash-world-team-championships-bronze-2026-year-end-review",
+    "category": "Sports",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "india-mens-squash-world-team-championships-bronze-2026-year-end-review",
+    "queueRequest": "de10e6cb-11d9-4d4f-b65a-0db6d773d71e",
+    "queueSha": "195e86242b4390755cc5ca70b7a1b7b5d9ebf529"
   }
 ]
