@@ -580,5 +580,17 @@
     "queueTopic": "jio-allianz-general-insurance-irdai-registration-2026-12-29",
     "queueRequest": "d3cb2ff6-1e45-4c75-b44d-984ffdb33d76",
     "queueSha": "f930a5cb8e914b2992c45755640b559150e0e9f5"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T12:51:04.652587+05:30",
+    "status": "published",
+    "slug": "badampahar-puri-daily-express-january-1-2027",
+    "category": "India",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-1",
+    "queueTopic": "badampahar-puri-daily-express-launch-2027-01-01",
+    "queueRequest": "b2ab87fe-c650-4e59-8d53-f346d4bc5c24",
+    "queueSha": "3718dc460ee3edad79b491fdebf20653e6962b05"
   }
 ]
