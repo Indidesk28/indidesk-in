@@ -702,5 +702,17 @@
     "queueTopic": "jk-bank-po-prelims-postponed-december-31-2026-january-2027",
     "queueRequest": "0b86b768-7e52-4372-82f3-ead9dc5f380a",
     "queueSha": "3b2a2e3e80cce0e413de3aef5f59acfabdc846be"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T20:53:28.189008+05:30",
+    "status": "published",
+    "slug": "iqoo-16-series-india-launch-january-7-2027-confirmed-features",
+    "category": "Tech",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-4",
+    "queueTopic": "iqoo-16-series-india-launch-january-7-2027-confirmed-features",
+    "queueRequest": "1f648037-11ec-4986-8c44-5bc593200430",
+    "queueSha": "83bdc99738ae261d4d8a0466717be2f0fa324a9c"
   }
 ]
