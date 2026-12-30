@@ -1,4 +1,4 @@
-name: IndiDesk central publishing queue
+name: IndiDesk controlled direct publishing
 on:
   pull_request:
     branches: [main]
@@ -18,10 +18,23 @@ on:
       - 'scripts/promote_draft_request.py'
       - 'tests/test_draft_staging.py'
       - '.github/publisher-queue-config.json'
+      - 'data/newsroom_config.json'
+      - 'scripts/daily_report.py'
       - '.github/workflows/publisher-queue.yml'
-  # 02:00–16:30 UTC = 07:30–22:00 IST, inclusive (30 daily slots).
+      - '.github/workflows/publication-signal.yml'
+  # Trusted main workflow receives an unprivileged signal on each complete submission.
+  workflow_run:
+    workflows: ["IndiDesk immediate publication signal"]
+    types: [completed]
+    branches:
+      - 'publish-request/chatgpt-1/**'
+      - 'publish-request/chatgpt-2/**'
+      - 'publish-request/chatgpt-3/**'
+      - 'publish-request/chatgpt-4/**'
+      - 'publish-request/chatgpt-5/**'
+  # Five-minute recovery, 07:30–22:25 IST; event-driven submission is the fast path.
   schedule:
-    - cron: '0,30 2-16 * * *'
+    - cron: '*/5 2-16 * * *'
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -36,10 +49,8 @@ permissions:
 
 jobs:
   tests:
-    # Only an exact owner command on the designated recovery issue can run tests/drain.
-    if: >-
-      github.event_name != 'issue_comment' ||
-      (github.event.issue.number == 21 && !github.event.issue.pull_request && github.event.comment.user.id == 373588471 && github.event.comment.user.login == 'Indidesk28' && github.event.comment.author_association == 'OWNER' && github.event.comment.body == '/indidesk-queue-drain')
+    # Candidate infrastructure is tested on PRs; production uses trusted main and runtime validators.
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,11 +66,16 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_indexnow.py
       - run: python3 -m unittest discover -s tests -p test_google_readiness.py
       - run: python3 -m unittest discover -s tests -p test_draft_staging.py
-  drain:
-    needs: tests
+      - run: python3 -m py_compile scripts/daily_report.py
+  publish:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       startsWith(github.event.workflow_run.head_branch, 'publish-request/chatgpt-')) ||
       (github.event_name == 'issue_comment' && github.event.issue.number == 21 && !github.event.issue.pull_request && github.event.comment.user.id == 373588471 && github.event.comment.user.login == 'Indidesk28' && github.event.comment.author_association == 'OWNER' && github.event.comment.body == '/indidesk-queue-drain'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -73,34 +89,57 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+      - name: Detect pending or retained submissions
+        id: pending
+        run: |
+          refs=$(git ls-remote --heads origin 'refs/heads/publish-request/*')
+          if [ -n "$refs" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            # Fetch only main's history; the gap uses the last article-data
+            # commit, not unrelated infrastructure or submission commits.
+            if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+              git fetch --unshallow --no-tags origin main
+            fi
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.pending.outputs.exists == 'true'
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
+        if: steps.pending.outputs.exists == 'true'
         with:
           node-version: '22'
       - run: pip install --no-cache-dir pillow
+        if: steps.pending.outputs.exists == 'true'
       - name: Record base and verify retained completed requests
+        if: steps.pending.outputs.exists == 'true'
         id: drain_base
         env:
-          PUBLISH: ${{ github.event_name == 'schedule' || github.event_name == 'issue_comment' || inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_run' || github.event_name == 'issue_comment' || inputs.publish }}
         run: |
           base=$(git rev-parse HEAD)
           echo "base_sha=$base" >> "$GITHUB_OUTPUT"
           if [ "$PUBLISH" = "true" ]; then
             python3 scripts/verify_queue_deployment.py --base-sha "$base" --timeout 120
           fi
-      - name: Process queued requests
+      - name: Validate and publish one eligible submission
+        if: steps.pending.outputs.exists == 'true'
         env:
-          PUBLISH: ${{ github.event_name == 'schedule' || github.event_name == 'issue_comment' || inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_run' || github.event_name == 'issue_comment' || inputs.publish }}
+          REQUEST_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || '' }}
         run: |
+          args=()
           if [ "$PUBLISH" = "true" ]; then
-            python3 scripts/publisher_queue.py --publish
-          else
-            python3 scripts/publisher_queue.py
+            args+=(--publish)
           fi
+          if [ -n "$REQUEST_BRANCH" ]; then
+            args+=(--request-branch "$REQUEST_BRANCH")
+          fi
+          python3 scripts/publisher_queue.py "${args[@]}"
       - name: Verify new Cloudflare live articles and clean exact completed request refs
-        if: github.event_name == 'schedule' || github.event_name == 'issue_comment' || inputs.publish
+        if: steps.pending.outputs.exists == 'true' && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || github.event_name == 'issue_comment' || inputs.publish)
         env:
           BASE_SHA: ${{ steps.drain_base.outputs.base_sha }}
-        run: python3 scripts/verify_queue_deployment.py --base-sha "$BASE_SHA" --timeout 360 --verify-empty
+        run: python3 scripts/verify_queue_deployment.py --base-sha "$BASE_SHA" --timeout 360
