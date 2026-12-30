@@ -102,8 +102,9 @@ class SourceImageUtils(unittest.TestCase):
             git_at(writer,"push","origin",branch)
             sha=git_at(writer,"rev-parse","HEAD")
             subprocess.run(["git","clone","--no-checkout",str(bare),str(reader)],check=True,capture_output=True)
-            with self.assertRaises(subprocess.CalledProcessError):
+            with self.assertRaises(q.RequestHold) as ctx:
                 q.fetch_request(reader,ref,sha,rid)
+            self.assertEqual(ctx.exception.code,"MANIFEST_MISSING")
             manifest={"id":rid,"sourceImageParts":{"mimeType":mime,"count":2}}
             (folder.parent/(rid+".json")).write_text(json.dumps(manifest))
             git_at(writer,"add",".")
@@ -211,3 +212,4 @@ class ConnectorCandidateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
