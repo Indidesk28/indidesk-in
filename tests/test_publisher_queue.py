@@ -219,5 +219,65 @@ class QueueTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Invalid"):
                 q.request_refs(self.root,"main")
 
+    def test_all_five_desk_routes_and_assigned_slots(self):
+        categories=["India","Finance","Jobs","Tech","Sports"]
+        for n,cat in enumerate(categories,1):
+            with self.subTest(desk=n):
+                r=self.req(agent=f"chatgpt-{n}",slug=f"desk-{n}",topic=f"desk-{n}")
+                r["post"]["category"]=cat
+                r["post"]["labels"]=[cat]
+                # Use the exact corresponding 15:00..17:00 target on a controlled clock.
+                slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)+dt.timedelta(minutes=30*(n-1))
+                r["createdAt"]=(slot-dt.timedelta(minutes=15)).isoformat()
+                r["targetSlotIst"]=slot.isoformat()
+                r["publishAfter"]=slot.isoformat()
+                q.write_json(self.source,self.old)
+                with self.assertRaisesRegex(ValueError,"later release"):
+                    q.apply_candidate(self.root,r,r["agent"],r["id"],slot-dt.timedelta(minutes=1),self.old,self.log,self.cfg,self.apply,self.check)
+                p=q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,self.cfg,self.apply,self.check)
+                self.assertEqual(p["category"],cat)
+                self.assertEqual(q.read_json(self.source),[p,*self.old])
+
+    def test_slot_mismatch_and_duplicate(self):
+        r=self.req()
+        slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)
+        r["createdAt"]=(slot-dt.timedelta(minutes=5)).isoformat()
+        r["targetSlotIst"]=(slot+dt.timedelta(minutes=30)).isoformat()
+        with self.assertRaises(q.RequestHold) as ctx:
+            q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,self.cfg,self.apply,self.check)
+        self.assertEqual(ctx.exception.code,"SLOT_DESK_MISMATCH")
+        r["targetSlotIst"]=slot.isoformat()
+        self.log.append({"status":"published","queueAgent":r["agent"],"queueSlot":slot.isoformat()})
+        with self.assertRaises(q.RequestHold) as ctx:
+            q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,self.cfg,self.apply,self.check)
+        self.assertEqual(ctx.exception.code,"SLOT_ALREADY_PUBLISHED")
+
+    def test_due_recovery_day_and_window(self):
+        r=self.req()
+        slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)
+        r["createdAt"]=(slot+dt.timedelta(minutes=20)).isoformat()
+        r["targetSlotIst"]=slot.isoformat()
+        # Late recovery is allowed without falsifying publishAfter or createdAt.
+        self.assertEqual(q.target_slot(r,r["agent"],q.read_json(self.root/"data/newsroom_config.json"),slot+dt.timedelta(minutes=30)),slot)
+        with self.assertRaises(q.RequestHold) as ctx:
+            q.target_slot(r,r["agent"],q.read_json(self.root/"data/newsroom_config.json"),slot+dt.timedelta(minutes=61))
+        self.assertEqual(ctx.exception.code,"SLOT_EXPIRED")
+
+    def test_only_explicit_direct_slot_can_prebuild_within_five_minutes(self):
+        slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)
+        req={"targetSlotIst":slot.isoformat()}
+        self.assertEqual(q.ready_time(req,slot,slot-dt.timedelta(minutes=5),True),slot)
+        self.assertIsNone(q.ready_time(req,slot,slot-dt.timedelta(minutes=6),True))
+        self.assertIsNone(q.ready_time(req,slot,slot-dt.timedelta(minutes=4),False))
+        self.assertIsNone(q.ready_time({},slot,slot-dt.timedelta(minutes=4),True))
+        self.assertEqual(q.ready_time(req,slot,slot,True),slot)
+
+    def test_safe_hold_codes(self):
+        self.assertEqual(q.hold_code(q.RequestHold("MANIFEST_MISSING","hidden"),"intake"),"MANIFEST_MISSING")
+        self.assertEqual(q.hold_code(ValueError("Invalid WebP dimensions/format"),"validation"),"IMAGE")
+        self.assertEqual(q.hold_code(KeyError("untrusted content"),"validation"),"REQUIRED_FIELD_MISSING")
+        self.assertEqual(q.hold_code(ValueError("unrecognized sensitive data"),"intake"),"ENVELOPE_INVALID")
+
 if __name__ == "__main__":
     unittest.main()
+
