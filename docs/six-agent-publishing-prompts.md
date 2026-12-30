@@ -85,4 +85,4 @@ submission as proof of indexation. Other idle work is read-only SEO/indexation
 monitoring; no unattended changes to calculators, URLs, settings or prior posts.
 
 
-The read-only newsroom watchdog records all 30 target slots, pending intake status and the evening live snapshot. For a complete explicit-slot submission arriving within five minutes of release, the trusted writer may build early but cannot push before the target. Always distinguish trigger, complete submission, commit and verified live delivery. Legacy requests without targetSlotIst remain compatible during migration, but are not attributed to a specific slot.
+The read-only newsroom watchdog records all 30 target slots, pending intake status and the evening live snapshot. For a complete explicit-slot submission arriving within five minutes of release, the trusted writer may build early but cannot push before the target. Always distinguish trigger, complete submission, commit and verified live delivery. Legacy requests without targetSlotIst remain compatible until 30 December 2026 IST ends; from 31 December 2026 IST explicit slot identity is required.
