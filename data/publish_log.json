@@ -592,5 +592,17 @@
     "queueTopic": "badampahar-puri-daily-express-launch-2027-01-01",
     "queueRequest": "b2ab87fe-c650-4e59-8d53-f346d4bc5c24",
     "queueSha": "3718dc460ee3edad79b491fdebf20653e6962b05"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T12:59:12.360308+05:30",
+    "status": "published",
+    "slug": "bpsc-2027-exam-calendar-tre-4-aedo-dates",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "bpsc-tre-4-aedo-calendar-2026-12-29",
+    "queueRequest": "dcb7a1d9-8b32-4ac0-b6f4-7a9e801bcf01",
+    "queueSha": "7484e6315dea0cc73eabad14aef3d842f7fa9726"
   }
 ]
