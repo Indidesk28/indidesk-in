@@ -15,7 +15,7 @@
     "timezone": "Asia/Kolkata",
     "maxPostsPerSlot": 1,
     "maxDailyPosts": 30,
-    "minimumGapMinutes": 30,
+    "minimumGapMinutes": 0,
     "prepareMinutesBeforeSlot": 10,
     "skipIfNoMajorNewStory": true,
     "allowImmediateBreakingOutsideSlots": false,
@@ -262,7 +262,7 @@
       }
     ],
     "dailyReportIst": "22:30",
-    "note": "Target slots are not guaranteed live times; a delayed submission is retried without overriding the minimum gap."
+    "note": "Target slots remain staggered, not guaranteed live times; eligible submissions have no mandatory publication gap and delayed submissions are retried safely."
   },
   "topics": [
     "Jobs & Recruitment (Government & Private)",
