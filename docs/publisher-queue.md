@@ -5,7 +5,7 @@ routine verified bilingual news. Antigravity and legacy direct-writing agents
 remain retired. Each desk has six posts maximum per India calendar day; global
 limit 30 including existing publications. Target slots are every 30 minutes from
 07:30 through 22:00 IST, starting ChatGPT 1, alternating through ChatGPT 5
-six times. Prepare ten minutes before each target. See
+six times. Prepare 25 minutes before each target. See
 [six-agent-publishing-prompts.md](six-agent-publishing-prompts.md).
 
 ## Immediate controlled publication
@@ -91,3 +91,8 @@ Infrastructure changes are tested in isolated CI before merging. A real
 verified pilot and actual trigger/deployment evidence are required before
 activating each scheduled editorial task. Preserve existing site functionality,
 Cloudflare configuration, admin authentication and external publishing pauses.
+
+
+## Slot reliability upgrade
+
+New agents record targetSlotIst (exact assigned timestamp with +05:30). Early requests use publishAfter equal to that slot. Late recovery preserves targetSlotIst, uses true createdAt and omits publishAfter; maximum recovery window 60 minutes on the same IST date. Only one publication per explicitly identified slot is allowed. Legacy requests are not automatically assigned to a slot; retain compatibility until all five new tasks are proven. A direct explicit-slot manifest arriving within five minutes of release may be built early; the protected writer still waits until release before pushing. The watchdog workflow reads trusted main, reports the complete daily slot schedule, pending intake diagnostic codes, and a live verification snapshot at 22:30 IST. It never writes main, publishes, deletes refs, or claims an absent request proves why an agent did not execute.
