@@ -604,5 +604,17 @@
     "queueTopic": "bpsc-tre-4-aedo-calendar-2026-12-29",
     "queueRequest": "dcb7a1d9-8b32-4ac0-b6f4-7a9e801bcf01",
     "queueSha": "7484e6315dea0cc73eabad14aef3d842f7fa9726"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T14:00:54.871036+05:30",
+    "status": "published",
+    "slug": "india-women-south-africa-third-t20i-decider-december-30-2026",
+    "category": "Sports",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "india-south-africa-women-third-t20i-decider-2026-12-30",
+    "queueRequest": "4ba9f02f-5953-4a5d-93ed-5493701464c9",
+    "queueSha": "eb1825c44f69c680c0900df004ad6f0c216790f8"
   }
 ]
