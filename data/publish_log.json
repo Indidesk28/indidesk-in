@@ -751,5 +751,18 @@
     "queueRequest": "e99e38ce-1493-4db8-b187-77a2b6469e57",
     "queueSha": "1d14c2af063ea1cd328cb2fe7c10196a5646a1a5",
     "queueSlot": "2026-12-30T21:30:00+05:30"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T22:34:50.854166+05:30",
+    "status": "published",
+    "slug": "bcci-tommy-simsek-india-mens-cricket-head-physiotherapist",
+    "category": "Sports",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "bcci-tommy-simsek-head-physiotherapist-2026-12-30",
+    "queueRequest": "de8c718f-2908-4b2a-9482-5faba791d71e",
+    "queueSha": "3fe04477a28739283d9056c283daf4c77fcc756f",
+    "queueSlot": "2026-12-30T22:00:00+05:30"
   }
 ]
