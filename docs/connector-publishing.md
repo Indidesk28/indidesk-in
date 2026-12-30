@@ -10,8 +10,9 @@ pull request, direct writes to main or manual indexing.
 
 Read latest main's config, existing posts and ledger, and all pending
 publish-request refs with pagination (including both headline languages, topicKey
-and UUID). Verify caps: six per desk, 30 globally, one at a time, 30 minutes
-between actual article-data updates. Prepare 10 minutes before the intended slot.
+and UUID). Verify caps: six per desk, 30 globally, one at a time. There is no
+mandatory publication gap between validated articles. Prepare 10 minutes before
+the intended slot, which remains a staggered target.
 No artificial delay for a due article. Hold unverified or sensitive material
 privately. Do not submit duplicate work or synthetic fixtures.
 
@@ -50,7 +51,8 @@ Create only one new branch `publish-request/<agent>/<uuid>` from latest main.
 Use the exact manifest path `.github/publish-requests/<uuid>.json`;
 confirm branch/head SHA, read back the same JSON, verify the change list. The
 manifest push emits an immediate signal; the protected main workflow validates
-and publishes at most one due article, preserving spacing, category and quota.
+and publishes at most one due article, preserving the exclusive lock, category
+and quota without a mandatory time gap.
 A five-minute scheduled recovery checks retained submissions. Do not create a
 duplicate if the trigger is delayed, GitHub cancels a pending job or Cloudflare
 takes time. Do not delete a branch; the protected publisher cleans only the
