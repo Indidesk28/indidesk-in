@@ -9,6 +9,27 @@
     "chatgpt-3": 6,
     "chatgpt-4": 6,
     "chatgpt-5": 6,
-    "antigravity": 6
+    "antigravity": 0
+  },
+  "connectorImageIngest": true,
+  "agentCategories": {
+    "chatgpt-1": [
+      "News",
+      "India",
+      "Politics"
+    ],
+    "chatgpt-2": [
+      "Finance"
+    ],
+    "chatgpt-3": [
+      "Jobs"
+    ],
+    "chatgpt-4": [
+      "Tech"
+    ],
+    "chatgpt-5": [
+      "Sports",
+      "Entertainment"
+    ]
   }
 }
