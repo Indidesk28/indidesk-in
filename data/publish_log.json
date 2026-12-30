@@ -690,5 +690,17 @@
     "queueRequest": "1321eed8-a2a4-417e-bcc8-8933bbdb7b3b",
     "queueSha": "ae9b3221b0fdb5f4051dd89c4b972711a344ce6b",
     "queueSlot": "2026-12-30T20:00:00+05:30"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T20:51:23.335955+05:30",
+    "status": "published",
+    "slug": "jk-bank-po-prelims-postponed-december-31-2026-january-2027",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "jk-bank-po-prelims-postponed-december-31-2026-january-2027",
+    "queueRequest": "0b86b768-7e52-4372-82f3-ead9dc5f380a",
+    "queueSha": "3b2a2e3e80cce0e413de3aef5f59acfabdc846be"
   }
 ]
