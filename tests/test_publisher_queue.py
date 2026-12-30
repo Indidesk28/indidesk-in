@@ -32,6 +32,8 @@ class QueueTests(unittest.TestCase):
         self.apply = q.load_module("apply", ROOT / ".github/admin-apply-request.py").apply
         self.check = q.load_module("quality", ROOT / "scripts/check_future_draft.py").check_draft
         self.log = []
+        (self.root / "news").mkdir()
+        (self.root / "news" / "index.html").write_text("Internal route fixture")
 
     def req(self, agent="chatgpt-1", topic="test-unique", slug="test-unique"):
         rid = str(uuid.uuid4())
@@ -45,12 +47,12 @@ class QueueTests(unittest.TestCase):
             "post":{"slug":slug, "category":"India", "labels":["India"], "isNews":False,
                 "title":{"en":title,"hi":"अप्रकाशित परीक्षण"},
                 "excerpt":{"en":desc,"hi":"आंतरिक परीक्षण केवल।"},
-                "body":{"en":'<h2>Internal test</h2><p><a href="https://www.india.gov.in/">Official portal</a></p><span data-admin-request="'+rid+'" hidden></span>',
-                        "hi":'<h2>परीक्षण</h2><p><a href="https://www.india.gov.in/">सरकारी पोर्टल</a></p>'},
+                "body":{"en":'<h2>Internal test</h2><p>'+("An isolated fixture sentence is used only for safe local testing. "*24)+'<a href="https://www.india.gov.in/">Official portal</a> <a href="/news/">News</a></p><span data-admin-request="'+rid+'" hidden></span>',
+                        "hi":'<h2>परीक्षण</h2><p><a href="https://www.india.gov.in/">सरकारी पोर्टल</a> <a href="/news/">समाचार</a></p>'},
                 "seoTitle":title,"seoTitleHi":"अप्रकाशित परीक्षण","metaDescription":desc,"metaDescriptionHi":"आंतरिक परीक्षण।",
                 "primaryKeyword":"queue testing", "keywords":["queue testing"], "readTime":"2 min",
                 "thumb":"/assets/thumbs/"+slug+".webp","thumbAlt":"Test fixture","thumbAltHi":"परीक्षण चित्र",
-                "thumbIsAiGenerated":False,"thumbIsLicensedPhoto":False,"faqs":[],
+                "thumbIsAiGenerated":True,"thumbIsLicensedPhoto":False,"faqs":[{"q":"Fixture?","a":"Internal test only."}],
                 "adminRequestId":rid,"editorialApproved":True}}
 
     def apply_req(self, r, posts=None, check=None):
@@ -156,6 +158,51 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(q.validate_envelope(r2, r2["agent"], r2["id"], release_time), self.now)
         with self.assertRaisesRegex(ValueError, "Stale"):
             q.validate_envelope(r2, r2["agent"], r2["id"], self.now + dt.timedelta(hours=55))
+
+    def test_direct_controlled_caps_and_gap(self):
+        self.assertEqual(self.cfg["dailyLimit"], 30)
+        self.assertEqual(self.cfg["batchLimit"], 1)
+        self.assertEqual(self.cfg["minimumGapMinutes"], 30)
+        self.assertEqual([self.cfg["agentLimits"][f"chatgpt-{n}"] for n in range(1,6)], [6]*5)
+        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 0)
+        ago=lambda minutes:(self.now-dt.timedelta(minutes=minutes)).isoformat()
+        # A slow build's commit is newer than the article's stored timestamp.
+        log=[{"status":"published","timestampIst":ago(35)}]
+        self.assertEqual(q.gap_remaining(log, [], ago(22), self.now, 30), dt.timedelta(minutes=8))
+        self.assertEqual(q.gap_remaining(log, [], ago(30), self.now, 30), dt.timedelta(0))
+        # Also account for legacy/manual publications recorded independently.
+        posts=[{"publishedAt":ago(5)}]
+        self.assertEqual(q.gap_remaining([], posts, ago(45), self.now, 30), dt.timedelta(minutes=25))
+        with self.assertRaisesRegex(ValueError,"publication gap"):
+            q.gap_remaining([], [], ago(45), self.now, 0)
+
+    def test_gap_defers_before_fetching_or_writing_any_candidate(self):
+        q.write_json(self.root / "data/publish_log.json", [])
+        fresh=dt.datetime.now(dt.timezone.utc).isoformat()
+        with patch.object(q,"git",side_effect=["", "a"*40, "a"*40+"\trefs/heads/main", fresh]), \
+             patch.object(q,"request_refs") as scan:
+            q.run(self.root, True)
+            scan.assert_not_called()
+        self.assertEqual(q.read_json(self.source), self.old)
+
+    def test_optimized_image_cannot_bypass_editorial_structure(self):
+        r=self.req()
+        r["post"]["faqs"]=[]
+        with self.assertRaisesRegex(ValueError,"requires FAQs"):
+            self.apply_req(r)
+
+    def test_direct_event_targets_only_its_submission(self):
+        rid1, rid2=str(uuid.uuid4()),str(uuid.uuid4())
+        a=("refs/heads/publish-request/chatgpt-1/"+rid1, "a"*40, "chatgpt-1", rid1)
+        b=("refs/heads/publish-request/chatgpt-2/"+rid2, "b"*40, "chatgpt-2", rid2)
+        with patch.object(q,"refs",return_value=[a,b]):
+            self.assertEqual(q.request_refs(self.root,a[0][len("refs/heads/"):]),[a])
+            self.assertEqual(q.request_refs(self.root),[a,b])
+            self.assertEqual(q.request_refs(self.root,"publish-request/chatgpt-3/"+str(uuid.uuid4())),[])
+            with self.assertRaisesRegex(ValueError,"inactive"):
+                q.request_refs(self.root,"publish-request/antigravity/"+rid1)
+            with self.assertRaisesRegex(ValueError,"Invalid"):
+                q.request_refs(self.root,"main")
 
 if __name__ == "__main__":
     unittest.main()

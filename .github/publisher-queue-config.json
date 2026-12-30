@@ -1,11 +1,11 @@
 {
   "enabled": true,
   "timezone": "Asia/Kolkata",
-  "dailyLimit": 40,
-  "batchLimit": 4,
+  "dailyLimit": 30,
+  "batchLimit": 1,
   "agentLimits": {
-    "chatgpt-1": 8,
-    "chatgpt-2": 8,
+    "chatgpt-1": 6,
+    "chatgpt-2": 6,
     "chatgpt-3": 6,
     "chatgpt-4": 6,
     "chatgpt-5": 6,
@@ -31,5 +31,6 @@
       "Sports",
       "Entertainment"
     ]
-  }
+  },
+  "minimumGapMinutes": 30
 }

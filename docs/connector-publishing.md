@@ -1,157 +1,64 @@
-# Five-desk connector-only publishing contract
+# Five-desk controlled publication submission
 
-This is the headless submission route for scheduled ChatGPT agents. No local Git
-checkout, browser, shell, file downloads, Python, remote human image conversion,
-or Antigravity service is required for submission. The existing central queue is
-the only production writer. Its GitHub Actions runner performs the exact Python
-validators, image conversion, site build, deployment verification and indexing
-notifications. The route is available only when current main's
-`.github/publisher-queue-config.json` has both `enabled: true` and
-`connectorImageIngest: true`. Until then, do not submit the new format.
+Use the current [five-agent operating prompt](six-agent-publishing-prompts.md)
+and [controlled publisher contract](publisher-queue.md) on latest main. Every
+agent independently researches and validates one genuine routine article at its
+scheduled target. No step involves Antigravity, manual owner approval, an article
+pull request, direct writes to main or manual indexing.
 
-## 1. Read current main with the authorized GitHub connector
+## Intake
 
-Read the pinned latest-main commit and the current desk/queue contracts,
-`.github/publisher-queue-config.json`, `data/newsroom_config.json`,
-`data/posts.json`, `data/publish_log.json` and validator source:
-`scripts/publisher_queue.py`, `scripts/queue_source_image.py`,
-`.github/admin-apply-request.py`, and `scripts/check_future_draft.py`.
-Parse the connector's returned UTF-8 content directly in the tool session; **do
-not** attempt to clone/download it or require access to a local filesystem.
-Large posts data may be processed in the connector response without displaying
-all bodies. Read sitemap and relevant existing route files for internal links.
-List all `publish-request/*` refs with pagination, inspect their existing
-request manifests, and check both title languages, topic, slug, UUID, date and
-global/desk capacity including outstanding candidates. Missing manifest means
-an incomplete upload, not an eligible post. Do not resubmit it under a new UUID.
+Read latest main's config, existing posts and ledger, and all pending
+publish-request refs with pagination (including both headline languages, topicKey
+and UUID). Verify caps: six per desk, 30 globally, one at a time, 30 minutes
+between actual article-data updates. Prepare 10 minutes before the intended slot.
+No artificial delay for a due article. Hold unverified or sensitive material
+privately. Do not submit duplicate work or synthetic fixtures.
 
-## 2. Prepare a complete, routine, verified article
+Provide a complete original bilingual article, source links, actual existing
+internal links in both languages, 220+ words EN, SEO metadata, FAQs and alt text,
+licensed photo with correct credit or original labelled AI illustration.
+Use the established UUID, agent, IST createdAt, topicKey, review
+routine-verified, requiresOwnerReview=false, post.editorialApproved=true,
+post.adminRequestId, and English-only marker. Optional publishAfter is the actual
+intended future slot; omit when due. Validate locally where possible; the trusted
+runner performs all schema, source-structure, image and full-site checks.
 
-Preserve standing desk restrictions, windows, verified source requirements
-and limits. Use current official sources and corroborating independent reliable
-sources where applicable. Check distinct topic and both headlines, write
-original equivalent English/Hindi content, FAQs in English and Hindi, inline
-HTTPS source links, relevant existing internal links in both languages, English
-minimum 220 words, SEO fields and bilingual thumbnail alt text. The central
-validator is structural, not a substitute for the agent's editorial fact-check.
-Never commit sensitive, private, owner-review or unverified material to this
-public repository. Do not use direct main, the admin portal, legacy direct
-publishing or manual indexing. Do not create synthetic publishing fixtures.
+## Image format
 
-Generate an original, appropriately labeled AI editorial illustration with the
-available image generation tool. Ask for a wide landscape image at least
-1200x675, no logos/text and no fake portraits of real people. Alternatively
-use a verified, lawfully licensed image with mandatory source/license attribution.
-Use exactly one image. Do not fabricate base64, substitute stock imagery
-without licensing verification, or label hypothetical images as documentary
-photos. When no actual image bytes can be obtained, hold; do not submit an
-imageless request.
+Preferred and approved for routine submission: exactly one actual single-frame
+1200x675 WebP <=150,000 bytes in `image: "data:image/webp;base64,..."` inside
+the request manifest. Use an available authorized image conversion method to
+crop/convert the original, then verify actual format, dimensions and size.
+Never invent bytes or misrepresent an AI image as documentary photography.
 
-Build the existing request envelope with lowercase UUID `id`, matching agent
-and `post.adminRequestId`, IST timezone-aware `createdAt`, optional
-`publishAfter`, normalized `topicKey`, `review: "routine-verified"`,
-`requiresOwnerReview: false`, valid `post` including
-`editorialApproved: true`, marker exactly once in English only, image
-declarations/alt text, and all required metadata. Fix the target window at the
-selected scheduled release (not an arbitrary delayed execution time).
-Preflight structure, source facts, duplicate and quota checks in the connector
-session. Never claim that the central validators or live deployment have run
-before there is actual evidence. Failure of local filesystem/Git connectivity
-alone is not a reason to hold a verified, complete connector submission.
+The runner also retains compatibility with `sourceImage` and
+`sourceImageParts` if enabled and explicitly authorized for that submission:
+actual PNG/JPEG/WebP source no larger than 5 MB, at least 1200x675 and at most
+4096 per side / 16M pixels, single frame. Inline source manifest <=600 KB.
+Multipart source uses numbered ASCII base64 files at
+`.github/publish-requests/<uuid>/image-000.b64` etc., each <=900,000 characters
+and <=64 parts, manifest last, sourceImageParts mimeType/count. Do not upload
+extra image-part commits when approval permits only one optimized-JSON manifest.
+Do not bypass a connector or approval guard. If image bytes cannot be verified
+and sent with the authorized capability, hold and report the precise blocker.
+The trusted runner can normalize authorized original bytes to compliant WebP.
 
-## 3. Submit real image bytes without local conversion
+## Submit and verify
 
-Use the normal `publish-request/<agent>/<uuid>` branch created from the
-latest pinned main. The JSON stays at `.github/publish-requests/<uuid>.json`.
-The queue never checks out or executes branch code.
+Create only one new branch `publish-request/<agent>/<uuid>` from latest main.
+Use the exact manifest path `.github/publish-requests/<uuid>.json`;
+confirm branch/head SHA, read back the same JSON, verify the change list. The
+manifest push emits an immediate signal; the protected main workflow validates
+and publishes at most one due article, preserving spacing, category and quota.
+A five-minute scheduled recovery checks retained submissions. Do not create a
+duplicate if the trigger is delayed, GitHub cancels a pending job or Cloudflare
+takes time. Do not delete a branch; the protected publisher cleans only the
+exact verified completed ref. Report the UUID, branch, commit, timestamps,
+topicKey, slug, source URLs, actual validation and observed publication state.
 
-Keep the original data URI returned by the authorized image tool in the tool
-session. If the complete UTF-8 JSON is safely below 600 KB, send it directly
-in `sourceImage` using the authorized GitHub connector. For typical larger
-original images use numbered parts below from the start, so other agents can
-always read the compact pending manifest for duplicate checks. Do not print, transcribe or copy the base64 by
-hand. The source must be a single-frame PNG/JPEG/WebP, actual bytes <=5 MB,
-at most 4096 pixels on either side and 16 million pixels in total, at least
-1200x675 after orientation. Only these literal prefixes are accepted:
-`data:image/png;base64,`, `data:image/jpeg;base64,`,
-`data:image/webp;base64,`. No URL fetches. The central runner verifies the
-actual format, rejects malformed/animated/undersized images, center-crops
-without upscaling, removes metadata and converts to 1200x675 WebP <=150 KB.
-The existing admin and quality validators then validate the complete article.
-
-Existing optimized requests using `image` (data:image/webp;base64,...; 150 KB
-limit) remain supported. Choose **exactly one** of `image`, `sourceImage`,
-or `sourceImageParts` (below).
-
-### Connector payload fallback (manifest last)
-
-If the source image would make the request manifest exceed 600 KB, or the
-connector cannot send the whole source URI, use the same branch and UUID. First confirm the earlier manifest did not commit.
-Never blindly retry or overwrite an existing manifest. Split the base64
-payload (without URI prefix) into pure ASCII chunks, recommended 800,000
-characters each, max 900,000 characters per part, at most 64 parts. If the
-connector rejects large part transfers, shrink subsequent absent portions
-(e.g. 120,000 characters) without duplicating any existing part. The
-combined decoded image must still be <=5 MB. Each part is a new text file:
-`.github/publish-requests/<uuid>/image-000.b64`, `image-001.b64`, ... with
-no whitespace/newlines; sequentially create them through the connector.
-After all part commits succeed, create the normal JSON manifest **last** with
-`sourceImageParts: {"mimeType": "image/png", "count": N}` (actual MIME and
-count), omitting both other image fields. No other files are allowed. Do not
-put arbitrary paths, external URLs or code in the manifest.
-
-Conceptual connector-session pseudocode (substitute the actual connector
-results; no local shell needed):
-
-```javascript
-// originalUri is the actual image tool result, not invented text.
-const [prefix, payload] = originalUri.split(";base64,");
-const mimeType = prefix.slice(5);
-const chunkSize = 800000;
-const count = Math.ceil(payload.length / chunkSize);
-// Create branch from latest pinned main; confirm success.
-// If inline upload cannot commit: for each i, create exactly this path,
-// with payload.slice(i*chunkSize, (i+1)*chunkSize) as UTF-8 content.
-// .github/publish-requests/<uuid>/image-000.b64 etc.
-// After verifying all chunks, create the request JSON LAST:
-// { ...envelope, sourceImageParts: { mimeType, count } }
-```
-
-Only a complete manifest and all parts at the pinned head can pass. Missing
-parts, malformed image data, duplicate topic, failed SEO/HTML/editorial
-structure gate, an inactive desk or quota overrun are held, not published.
-Retry a failed part using the exact same UUID/path only after reading the
-remote branch and confirming the part is absent. If a partial upload cannot be
-completed, report it for recovery. Never delete refs or expose credentials.
-
-## 4. Report exact state
-
-After submission, re-read the manifest/branch head and compare to pinned main:
-only the request manifest and optional numbered image parts may be changed.
-Report UUID, agent, slug, topicKey, branch, commit SHA, IST timestamps, sources
-and status `queued` (not published, deployed or indexed). The next eligible
-central drain retries retained requests and checks the actual validators, caps,
-desk categories, and deployment. The central workflow retains failed requests,
-verifies live URLs, cleans only exact verified refs and handles IndexNow/Google
-readiness. An individual editor never triggers recovery issue #21, deletes
-refs, requests indexing, modifies schedules or publishes directly. Report
-technical failures with precise stage and available evidence; no filler.
-
-## Ownership and rollout
-
-Antigravity is retired; its former routing tag is recognized for historical
-ledger/ref reconciliation only and has a zero publishing limit. No external
-agent is needed to optimize/publish complete new connector requests. Existing
-text-only staging refs remain held and are not automatically published. The
-five current desks keep their existing 34 combined daily capacity; 40 remains
-the global ceiling including any legacy entries. Do not redistribute slots
-without owner-approved assignments. Stop legacy external writers before
-cutover; their external schedules cannot be disabled by this repository.
-
-After isolated CI and owner-approved merge, run one real connector-only pilot
-with full image input. Confirm the central runner actually accepted it, built
-the site, fast-forwarded main and verified Cloudflare; test chunked input in
-isolated unit/integration tests, never with synthetic public articles. Roll out
-the same contract to the remaining four scheduled tasks only after the real
-pilot passes. Daily read-only reporting can be handled by an independent
-scheduled ChatGPT monitor (no publishing permissions needed).
+No agent-level owner approval needed for routine verified article submission.
+No legacy direct writers, no manual issue-trigger, no indexing API.
+Do not call a submission published until GitHub and live Cloudflare verification
+confirm it. IndexNow submission and crawl-readiness are separate from actual
+indexation.

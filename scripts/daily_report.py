@@ -68,46 +68,21 @@ def generate_report(target_date: str, val_result: dict) -> str:
         f"- **SEO validation:** {val_result.get('errorCount', 0)} errors, {val_result.get('warningCount', 0)} warnings",
         f"- **Broken internal links / anchors:** {len(val_result.get('brokenLinks', []))}",
         "",
-        "## 7-Slot Daily Newsroom Report (IST)",
+        "## Five-desk controlled publication report (IST)",
         "",
-        "| Time | Scheduled Category | Post 1 Status | Post 2 Status | Published Story / Reason for Skipping |",
-        "| --- | --- | --- | --- | --- |",
+        "| Agent | Target release slots (IST) | Recorded publications | Actual publication timestamps (IST) |",
+        "| --- | --- | ---: | --- |",
     ]
-
     daily_slots = ((config.get("schedule") or {}).get("dailySlots") or [])
+    desk_slots = collections.defaultdict(list)
     for slot_cfg in daily_slots:
-        time_key = slot_cfg.get("timeIst", "")
-        label = slot_cfg.get("label", time_key)
-        cat = slot_cfg.get("category", "")
-        slot_entries = [e for e in day_log if e.get("slot") == time_key]
-        p1 = next((e for e in slot_entries if e.get("postRole") == "post1"), None)
-        p2 = next((e for e in slot_entries if e.get("postRole") == "post2"), None)
-
-        def fmt_status(entry):
-            if not entry:
-                return "Pending"
-            st = str(entry.get("status", "")).lower()
-            if st == "published":
-                return "Published"
-            if st == "failed":
-                return "Failed"
-            return "Skipped"
-
-        details = []
-        for role_lbl, entry in (("P1", p1), ("P2", p2)):
-            if not entry:
-                continue
-            slug = entry.get("slug") or ""
-            notes = (entry.get("notes") or "").replace("|", "/").strip()
-            if entry.get("status") == "published" and slug:
-                details.append(f"{role_lbl}: `{slug}`")
-            elif notes:
-                details.append(f"{role_lbl}: {notes}")
-            else:
-                details.append(f"{role_lbl}: {entry.get('status', 'skipped')}")
-        detail_txt = " ; ".join(details) if details else "Slot not yet executed on this date"
-        lines.append(f"| {label} | {cat} | {fmt_status(p1)} | {fmt_status(p2)} | {detail_txt} |")
-
+        if slot_cfg.get("agent"):
+            desk_slots[slot_cfg["agent"]].append(slot_cfg["timeIst"])
+    for agent, slots in sorted(desk_slots.items()):
+        entries = [e for e in day_log if e.get("status") == "published" and e.get("queueAgent") == agent]
+        actual = ", ".join(f"{e.get('timestampIst', 'time unknown')} ({e.get('slug', 'slug unknown')})" for e in entries)
+        lines.append(f"| {agent} | {', '.join(slots)} | {len(entries)} | {actual or 'None recorded'} |")
+    lines.extend(["", "Publication ledger entries are not by themselves proof of live Cloudflare delivery or search indexing. Check the corresponding Actions verification summaries."])
     lines.extend([
         "",
         "## Category-Wise Publishing Count",
@@ -121,7 +96,7 @@ def generate_report(target_date: str, val_result: dict) -> str:
 
     lines.extend([
         "",
-        f"## Articles Published on {target_date}",
+        f"## Articles Recorded on {target_date}",
         "",
     ])
     if day_posts:
@@ -157,7 +132,7 @@ def generate_report(target_date: str, val_result: dict) -> str:
 
     lines.extend([
         "",
-        "## Manual Approval Queue",
+        "## Exceptional Private Editorial Holds",
         "",
     ])
     if pending:
@@ -167,7 +142,7 @@ def generate_report(target_date: str, val_result: dict) -> str:
             else:
                 lines.append(f"- {item}")
     else:
-        lines.append("- Queue is empty.")
+        lines.append("- No exceptional holds recorded.")
 
     lines.extend([
         "",

@@ -111,11 +111,11 @@ class DeploymentVerificationTests(unittest.TestCase):
                 v.cleanup_ref(ROOT, REF, SHA)
             self.assertEqual(git.call_count, 1)
 
-    def test_indexnow_only_new_urls_and_non_blocking(self):
+    def test_indexnow_new_and_retained_verified_urls_and_non_blocking(self):
         import check_google_readiness
         import notify_indexnow
         with patch.object(v.q, "read_json", side_effect=[{"enabled": True}, [POST], [ENTRY]]), \
-             patch.object(v.q, "git", side_effect=[SHA, "[]", SHA+"\trefs/heads/main"]), \
+             patch.object(v.q, "git", side_effect=[SHA, "[]", SHA+"\trefs/heads/main", SHA+"\trefs/heads/main"]), \
              patch.object(v.q, "refs", return_value=[(REF, SHA, "chatgpt-1", RID)]), \
              patch.object(v, "verify_live", return_value=[(RID, URL)]), \
              patch.object(v, "cleanup_ref") as cleanup, \
@@ -129,16 +129,18 @@ class DeploymentVerificationTests(unittest.TestCase):
             self.assertTrue(any("INDEXNOW SUBMITTED" in c.args[0] for c in report.call_args_list))
             self.assertTrue(any("GOOGLE READINESS OK" in c.args[0] for c in report.call_args_list))
 
-        # Retained completed ref (already in old_ids) must not re-submit to IndexNow
+        # Retained completed ref may have missed notification because prior deployment verification failed.
         with patch.object(v.q, "read_json", side_effect=[{"enabled": True}, [POST], [ENTRY]]), \
-             patch.object(v.q, "git", side_effect=[SHA, SHA+"\trefs/heads/main"]), \
+             patch.object(v.q, "git", side_effect=[SHA, SHA+"\trefs/heads/main", SHA+"\trefs/heads/main"]), \
              patch.object(v.q, "refs", return_value=[(REF, SHA, "chatgpt-1", RID)]), \
              patch.object(v, "verify_live", return_value=[(RID, URL)]), \
              patch.object(v, "cleanup_ref"), \
              patch.object(v, "report"), \
-             patch.object(notify_indexnow, "submit_indexnow") as ix:
+             patch.object(notify_indexnow, "submit_indexnow", return_value={"status":"submitted","httpStatus":200,"urls":[URL],"detail":"ok"}) as ix, \
+             patch.object(check_google_readiness, "check_urls", return_value={"status":"crawl-ready","gscConnected":False,"results":[]}) as gr:
             v.run(ROOT, SHA, 0)
-            ix.assert_not_called()
+            ix.assert_called_once_with(ROOT, [URL])
+            gr.assert_called_once()
 
 if __name__ == "__main__":
     unittest.main()

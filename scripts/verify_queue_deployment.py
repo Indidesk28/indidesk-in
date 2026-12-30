@@ -158,10 +158,10 @@ def run(root, base_sha, timeout, verify_empty=False):
         report("VERIFIED LIVE: " + rid + " " + url + " (bilingual payload, image, canonical and generated feeds/sitemaps)")
     if q.git(root, "ls-remote", "--heads", "origin", "refs/heads/main") != head + "\trefs/heads/main":
         raise VerificationError("Main changed during verification; no ref cleanup")
-    for rid, (ref, sha) in clean.items():
-        cleanup_ref(root, ref, sha)
-        report("CLEANED VERIFIED REQUEST: " + rid + " " + sha)
-    new_urls = [url for rid, url in verified if rid not in old_ids]
+    # Notify both newly pushed and previously retained, now-verified entries.
+    # A retry after a Cloudflare delay must not silently skip notifications.
+    notify_ids = {rid for rid, _ in verified if rid not in old_ids or rid in clean}
+    new_urls = [url for rid, url in verified if rid in notify_ids]
     if new_urls:
         try:
             import notify_indexnow
@@ -181,7 +181,7 @@ def run(root, base_sha, timeout, verify_empty=False):
             report("INDEXNOW ERROR: " + str(ix_err))
         try:
             import check_google_readiness
-            g_entries = [{"url": url, "isNews": bool(work[rid][1].get("isNews"))} for rid, url in verified if rid not in old_ids]
+            g_entries = [{"url": url, "isNews": bool(work[rid][1].get("isNews"))} for rid, url in verified if rid in notify_ids]
             gr = check_google_readiness.check_urls(g_entries)
             gsc_note = "GSC inspected" if gr.get("gscConnected") else "GSC not connected (crawl-ready check only)"
             if gr["status"] == "crawl-ready":
@@ -191,6 +191,13 @@ def run(root, base_sha, timeout, verify_empty=False):
                 report(f"GOOGLE READINESS ISSUES: {'; '.join(bad) or 'robots/sitemap check failed'} — {gsc_note}.")
         except Exception as g_err:
             report("GOOGLE READINESS ERROR: " + str(g_err))
+    # Cleanup only after the notification attempts; retrying a notification is safe.
+    # If main or the request changes, retain the ref for a fresh verification.
+    if q.git(root, "ls-remote", "--heads", "origin", "refs/heads/main") != head + "\trefs/heads/main":
+        raise VerificationError("Main changed during notification; no ref cleanup")
+    for rid, (ref, sha) in clean.items():
+        cleanup_ref(root, ref, sha)
+        report("CLEANED VERIFIED REQUEST: " + rid + " " + sha)
     report("Indexing remains a separate Search Console check; live deployment and IndexNow submission are not proof of indexing.")
 
 if __name__ == "__main__":

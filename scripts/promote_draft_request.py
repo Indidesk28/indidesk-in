@@ -3,7 +3,7 @@
 
 Draft branches (`draft-request/<agent>/<uuid>`) are NEVER scanned or published by
 `scripts/publisher_queue.py`. An article can only enter the central queue after
-Antigravity attaches a compliant 1200x675 single-frame WebP (<=150 KB), validates
+an authorized editor attaches a compliant 1200x675 single-frame WebP (<=150 KB), validates
 the complete envelope against all existing queue/admin/quality checks, and pushes
 `publish-request/<agent>/<uuid>`.
 """
@@ -117,7 +117,7 @@ def build_publish_envelope(draft: dict, image_bytes: bytes, root: Path, now: dt.
         stamp = q.validate_envelope(envelope, agent, request_id, now)
         release_at = q.parse_publish_after(envelope, stamp)
         validate_now = max(now, release_at + dt.timedelta(seconds=5)) if (release_at and release_at > now) else now
-        candidate = q.apply_candidate(fake, envelope, agent, request_id, validate_now, posts, log, cfg, apply, check)
+        candidate = q.apply_candidate(fake, envelope, agent, request_id, validate_now, posts, log, cfg, apply, check, link_root=root)
         if candidate is None:
             raise ValueError("Request already published")
     return envelope
