@@ -1,0 +1,23 @@
+name: IndiDesk immediate publication signal
+
+on:
+  push:
+    branches:
+      - 'publish-request/chatgpt-1/**'
+      - 'publish-request/chatgpt-2/**'
+      - 'publish-request/chatgpt-3/**'
+      - 'publish-request/chatgpt-4/**'
+      - 'publish-request/chatgpt-5/**'
+    paths:
+      - '.github/publish-requests/*.json'
+
+# Unprivileged signal only. Never check out or execute submission-branch code.
+permissions: {}
+
+jobs:
+  signal:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Publication submitted; the trusted main-branch workflow will validate its data."
