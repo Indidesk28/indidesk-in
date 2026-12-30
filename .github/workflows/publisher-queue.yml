@@ -20,6 +20,9 @@ on:
       - '.github/publisher-queue-config.json'
       - 'data/newsroom_config.json'
       - 'scripts/daily_report.py'
+      - 'scripts/newsroom_watchdog.py'
+      - 'tests/test_newsroom_watchdog.py'
+      - '.github/workflows/newsroom-watchdog.yml'
       - '.github/workflows/publisher-queue.yml'
       - '.github/workflows/publication-signal.yml'
   # Trusted main workflow receives an unprivileged signal on each complete submission.
@@ -66,6 +69,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_indexnow.py
       - run: python3 -m unittest discover -s tests -p test_google_readiness.py
       - run: python3 -m unittest discover -s tests -p test_draft_staging.py
+      - run: python3 -m unittest discover -s tests -p test_newsroom_watchdog.py
       - run: python3 -m py_compile scripts/daily_report.py
   publish:
     if: >-
@@ -143,3 +147,4 @@ jobs:
         env:
           BASE_SHA: ${{ steps.drain_base.outputs.base_sha }}
         run: python3 scripts/verify_queue_deployment.py --base-sha "$BASE_SHA" --timeout 360
+
