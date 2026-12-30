@@ -568,5 +568,17 @@
     "queueTopic": "jkssb-advertisement-14-2026-sub-inspector-recruitment",
     "queueRequest": "b3cd1758-8e6d-4173-8c7a-52e9a23d79c1",
     "queueSha": "dc2c64f9e098d257f072b17c028fa78984f04f47"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T12:07:56.998585+05:30",
+    "status": "published",
+    "slug": "jio-allianz-general-insurance-irdai-registration-december-2026",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "jio-allianz-general-insurance-irdai-registration-2026-12-29",
+    "queueRequest": "d3cb2ff6-1e45-4c75-b44d-984ffdb33d76",
+    "queueSha": "f930a5cb8e914b2992c45755640b559150e0e9f5"
   }
 ]
