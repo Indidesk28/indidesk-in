@@ -92,7 +92,7 @@ class QueueTests(unittest.TestCase):
             self.apply_req(r)
 
     def test_duplicate_topic_across_agents(self):
-        r = self.req(agent="antigravity")
+        r = self.req(agent="chatgpt-2")
         self.log.append({"status":"published","queueTopic":r["topicKey"]})
         with self.assertRaisesRegex(ValueError, "Topic already published"):
             self.apply_req(r)
