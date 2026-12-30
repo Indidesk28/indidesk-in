@@ -21,7 +21,7 @@ internal links in both languages, 220+ words EN, SEO metadata, FAQs and alt text
 licensed photo with correct credit or original labelled AI illustration.
 Use the established UUID, agent, IST createdAt, topicKey, review
 routine-verified, requiresOwnerReview=false, post.editorialApproved=true,
-post.adminRequestId, and English-only marker. Always specify targetSlotIst (the exact assigned India-calendar release timestamp, YYYY-MM-DDTHH:MM:00+05:30). Set publishAfter to that same timestamp if early; omit publishAfter if recovering after the scheduled time. Do not backdate createdAt or assign another desk’s slot. Recover the same UUID only within 60 minutes of its target. Legacy manifests without targetSlotIst remain temporarily compatible. Validate locally where possible; the trusted
+post.adminRequestId, and English-only marker. Always specify targetSlotIst (the exact assigned India-calendar release timestamp, YYYY-MM-DDTHH:MM:00+05:30). Set publishAfter to that same timestamp if early; omit publishAfter if recovering after the scheduled time. Do not backdate createdAt or assign another desk’s slot. Recover the same UUID only within 60 minutes of its target. Legacy manifests without targetSlotIst remain compatible through 30 December 2026 IST only; from 31 December the writer holds them with SLOT_REQUIRED. Validate locally where possible; the trusted
 runner performs all schema, source-structure, image and full-site checks.
 
 ## Image format
