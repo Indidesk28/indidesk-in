@@ -628,5 +628,17 @@
     "queueTopic": "rigetti-cdac-108-qubit-system-acceptance-2026-12-29",
     "queueRequest": "a699e1c4-6098-4282-850f-7331b49e7fae",
     "queueSha": "16d5e46cba05c1af808f55f7623839a4223d25ca"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T15:57:58.940004+05:30",
+    "status": "published",
+    "slug": "haryana-police-constable-pmt-result-2026-pst-january-2027",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "hssc-male-constable-pmt-result-pst-2026-12-29",
+    "queueRequest": "99a90c76-c928-4831-899a-e6fd5060c3a8",
+    "queueSha": "d2c31cdd6af81fa431ef69047efc4102ceef3581"
   }
 ]
