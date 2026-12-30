@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/publisher_queue.py'
+      - 'scripts/queue_source_image.py'
+      - 'tests/test_queue_source_image.py'
       - 'tests/test_publisher_queue.py'
       - 'scripts/verify_queue_deployment.py'
       - 'tests/test_queue_deployment.py'
@@ -48,6 +50,7 @@ jobs:
           python-version: '3.12'
       - run: pip install --no-cache-dir pillow
       - run: python3 -m unittest discover -s tests -p test_publisher_queue.py
+      - run: python3 -m unittest discover -s tests -p test_queue_source_image.py
       - run: python3 -m unittest discover -s tests -p test_queue_deployment.py
       - run: python3 -m unittest discover -s tests -p test_indexnow.py
       - run: python3 -m unittest discover -s tests -p test_google_readiness.py

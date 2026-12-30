@@ -5,12 +5,7 @@ The owner granted standing authorization for routine verified publishing on 29 D
 ## Agent contract
 
 Use one unique request branch per candidate, created from current main:
-`publish-request/<agent>/<uuid>`, where agent is chatgpt-1 through chatgpt-5 or
-antigravity and uuid is a lowercase UUID. Submit only one file at
-`.github/publish-requests/<uuid>.json` on that branch. Never merge the request
-branch or edit shared article data, sitemaps, images, workflows or main.
-The queue reads only the pinned JSON blob; it does not check out the branch
-or run any submitted code. This is a durable inbox, not an agent login boundary:
+`publish-request/<agent>/<uuid>`, where agent is chatgpt-1 through chatgpt-5 and uuid is a lowercase UUID. Antigravity is retired (zero cap); historical refs remain recognizable. Submit a complete manifest at `.github/publish-requests/<uuid>.json`; when the current config enables connectorImageIngest, optional numbered original-image parts may be added before the manifest according to [connector-publishing.md](connector-publishing.md). Never merge the request branch or edit shared article data, sitemaps, existing images, workflows or main. The queue reads only pinned data blobs; it does not check out the branch or run submitted code. This is a durable inbox, not an agent login boundary:
 agent labels are routing tags, and repository write credentials must be managed
 separately. Do not share a broad owner token with an untrusted agent.
 
@@ -31,7 +26,7 @@ Request fields:
   append the required hidden span marker to the English body (not Hindi), and
   set editorialApproved=true only after applicable editorial review. Reuse the
   current admin validator contract, with a unique slug and 1200×675 WebP image.
-- `image`: data:image/webp;base64, followed by the encoded image (max 150 KB).
+- Exactly one image transport: legacy `image` (data:image/webp;base64, max 150 KB), `sourceImage` (actual PNG/JPEG/WebP data URI; complete manifest <=600 KB), or `sourceImageParts` (bounded numbered base64 files for original image <=5 MB, manifest last). For source formats the trusted queue verifies and optimizes the image and passes the existing WebP and post validators. See [connector-publishing.md](connector-publishing.md).
 
 This repository is public: never place sensitive, private, owner-review or unverified material, credentials, personal data, or unpublished allegations into a request branch. Hold it privately instead. A request branch is visible on GitHub even if it never reaches the website.
 
@@ -52,9 +47,8 @@ A replayed request is a no-op. Two matching topics cannot pass in one batch:
 the second sees the first in memory. Invalid requests remain held.
 
 Approved daily ceilings (not minimums): 8 each for chatgpt-1 and chatgpt-2;
-6 each for the remaining three ChatGPT agents and Antigravity, 40 total per
-India calendar day. These caps apply to the queue; existing legacy posts count
-toward the global cap, but concurrent direct writers can bypass it. Exclusive desk assignments and submission times are defined during phased agent migration. Do not start all six agents at once.
+6 each for the remaining three ChatGPT agents; 34 combined, with a hard global limit of 40 per India calendar day including legacy posts. Antigravity has a zero cap and no active desk. These caps apply to the queue; existing legacy posts count
+toward the global cap, but concurrent direct writers can bypass it. Exclusive desk assignments and submission times are defined during phased agent migration. Migrate the five active desks individually.
 
 The scheduled and dispatch jobs share the admin writer's concurrency group and push only
 a fast-forward commit from the latest main when production mode is explicitly
@@ -74,7 +68,7 @@ The production job runs `scripts/verify_queue_deployment.py` before the drain fo
 3. Define final agent identities, quotas, and IST schedule. Migrate one agent
    at a time, stop its direct main-publishing routine, confirm queue + deploy +
    sitemap/URL verification, then migrate the rest. Keep owner-only admin
-   workflow intact. Do not allow six independent direct-main publishers.
+   workflow intact. Do not allow independent direct-main publishers.
 4. Enable the queue config and recurring drain only after owner-approved
    activation. Establish a deployment verification monitor and alert on held
    requests, build errors, and delayed deploys.
@@ -121,7 +115,6 @@ General rules:
 - Individual endpoint/check failures are logged (`PARTIAL` / `ISSUES` / `ERROR`) in the Actions summary without blocking verified ref cleanup or falsely failing a live Cloudflare deployment.
 - HTTP `200`/`202` and `crawl-ready` confirm **submission / crawl readiness only**, never actual search-engine indexing. Follow up at 24h, 72h, and 7 days.
 
-## Text-only fallback for scheduled agents
+## Connector-only intake for scheduled agents
 
-If an unattended agent runtime cannot embed binary WebP bytes into a GitHub connector call, use the isolated staging inbox documented in [docs/draft-staging.md](draft-staging.md) (`draft-request/<agent>/<uuid>`). Draft branches are never auto-published until Antigravity attaches a compliant `1200×675` WebP (`<= 150 KB`) and promotes them into `publish-request/<agent>/<uuid>`.
-
+When connectorImageIngest is enabled on main, the new [connector-only contract](connector-publishing.md) is the preferred headless route. Agents use authenticated connector responses directly and submit the actual image bytes; the runner handles the image conversion and all validators. No local Git, Python, browser or Antigravity dependency. The old [text-only staging inbox](draft-staging.md) is retained solely for historical/recovery purposes. It never auto-publishes, and no new text-only staging task is required.
