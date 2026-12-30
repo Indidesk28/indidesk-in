@@ -664,5 +664,18 @@
     "queueTopic": "tnpsc-group-iv-11-2026-hall-ticket-2026-12-30",
     "queueRequest": "f10e7cb2-9fa6-49c6-a1f7-2a53f0a2b3d8",
     "queueSha": "275d153a418d377a407e2a742ac628e2fe05ff6a"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T20:40:19.039785+05:30",
+    "status": "published",
+    "slug": "rbi-nbfc-branch-closure-two-month-notice-draft-december-2026",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "rbi-nbfc-branch-closure-notice-draft-december-2026",
+    "queueRequest": "0533a8eb-a979-41a9-bce5-06c4f06259d2",
+    "queueSha": "40f667a36e8da7ef7b725184d7f2fd81ce7bdbbe",
+    "queueSlot": "2026-12-30T20:30:00+05:30"
   }
 ]
