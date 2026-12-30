@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serial, fail-closed publication inbox; never force-push or execute draft code."""
+"""Event-driven controlled publication; never force-push or execute submission code."""
 import argparse
 import datetime as dt
 import importlib.util
@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 
 import queue_source_image as source_image
@@ -132,7 +133,7 @@ def check_duplicate(req, posts, log):
             if a and a == b:
                 raise ValueError("Duplicate bilingual headline")
 
-def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, check, source_sha=None):
+def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, check, source_sha=None, link_root=None):
     stamp = validate_envelope(req, agent, request_id, now)
     release_at = parse_publish_after(req, stamp)
     if release_at is not None and release_at > now:
@@ -153,10 +154,11 @@ def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, c
     existed = image.exists()
     try:
         mode = source_image.source_mode(req)
+        if mode != "image" and cfg.get("connectorImageIngest") is not True:
+            raise ValueError("Connector image ingest is disabled")
+        # Every image transport must pass the same editorial structure gate.
+        source_image.validate_connector_post(link_root or root, req, read_json(root / "data/newsroom_config.json"))
         if mode != "image":
-            if cfg.get("connectorImageIngest") is not True:
-                raise ValueError("Connector image ingest is disabled")
-            source_image.validate_connector_post(root, req, read_json(root / "data/newsroom_config.json"))
             req = source_image.prepare_request(
                 req, (lambda i: read_image_part(root, source_sha, request_id, i)) if source_sha else None)
         with tempfile.TemporaryDirectory() as directory:
@@ -176,7 +178,35 @@ def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, c
             image.unlink()
         raise
 
-def run(root, publish=False):
+def gap_remaining(log, posts, latest_content_commit, now, minutes):
+    """Use the latest article-data commit as well as stored article timestamps.
+
+    A build may take minutes after publishedAt is assigned. The last content
+    commit is a conservative lower bound on the previous production push.
+    Full git history is required by the production workflow.
+    """
+    if type(minutes) is not int or minutes < 30:
+        raise ValueError("Invalid publication gap; expected at least 30 minutes")
+    stamps = [parse_timestamp(latest_content_commit, "last article commit")]
+    for entry in log:
+        if entry.get("status") == "published" and entry.get("timestampIst"):
+            stamps.append(parse_timestamp(entry["timestampIst"], "published ledger"))
+    for post in posts:
+        if post.get("publishedAt"):
+            stamps.append(parse_timestamp(post["publishedAt"], "published article"))
+    return max(dt.timedelta(0), max(stamps) + dt.timedelta(minutes=minutes) - now)
+
+def request_refs(root, request_branch=None):
+    """A direct event only authorizes inspection of its own data-only ref."""
+    if request_branch is None:
+        return refs(root)
+    ref = "refs/heads/" + request_branch
+    match = REQUEST_REF.fullmatch(ref)
+    if not match or match.group(1) == "antigravity":
+        raise ValueError("Invalid or inactive direct publication branch")
+    return [item for item in refs(root) if item[0] == ref]
+
+def run(root, publish=False, request_branch=None):
     cfg = read_json(root / ".github/publisher-queue-config.json")
     if publish and not cfg["enabled"]:
         raise RuntimeError("Production queue is disabled; owner activation required")
@@ -188,12 +218,25 @@ def run(root, publish=False):
     now = dt.datetime.now(dt.timezone.utc)
     posts_path, log_path = root/"data/posts.json", root/"data/publish_log.json"
     posts, log = read_json(posts_path), read_json(log_path)
+    if cfg.get("batchLimit") != 1:
+        raise RuntimeError("Controlled publication requires exactly one article per write")
+    last_content_commit = git(root, "log", "-1", "--format=%cI", "--", "data/posts.json")
+    if not last_content_commit:
+        raise RuntimeError("Cannot establish latest article publication; full git history required")
+    remaining = gap_remaining(log, posts, last_content_commit, now, cfg.get("minimumGapMinutes"))
+    earliest_push = now + remaining
+    # If the gap is almost over, validate/build during the last few minutes.
+    # This avoids adding a full build duration to every 30-minute interval.
+    if remaining > dt.timedelta(minutes=5):
+        print(f"DEFER: minimum publication gap; retry after {earliest_push!s}")
+        return
+    candidate_time = max(now, earliest_push)
     original_posts = posts.copy()
     completed = {p.get("adminRequestId") for p in posts}
     apply = load_module("queue_admin", root/".github/admin-apply-request.py").apply
     check = load_module("queue_quality", root/"scripts/check_future_draft.py").check_draft
     pending = []
-    for ref, sha, agent, rid in refs(root):
+    for ref, sha, agent, rid in request_refs(root, request_branch):
         if rid in completed:
             continue
         try:
@@ -211,7 +254,7 @@ def run(root, publish=False):
         if len(accepted) >= cfg["batchLimit"]:
             break
         try:
-            candidate = apply_candidate(root, req, agent, rid, now, posts, log, cfg, apply, check, source_sha=sha)
+            candidate = apply_candidate(root, req, agent, rid, candidate_time, posts, log, cfg, apply, check, source_sha=sha)
         except (ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.CalledProcessError):
             print(f"HOLD {agent}/{rid}: duplicate, quota, image, or quality check failed")
             continue
@@ -240,8 +283,14 @@ def run(root, publish=False):
     if not publish:
         print(f"DRY RUN: {len(accepted)} draft(s) validated; no commit or push.")
         return
+    remaining_seconds = (earliest_push - dt.datetime.now(dt.timezone.utc)).total_seconds()
+    if remaining_seconds > 0:
+        print(f"Validated and built; waiting {remaining_seconds:.0f}s for the minimum publication gap")
+        time.sleep(remaining_seconds)
+    if dt.datetime.now(dt.timezone.utc) < earliest_push:
+        raise RuntimeError("Publication clock moved; retry without pushing")
     if git(root, "ls-remote", "origin", "refs/heads/main").split("\t")[0] != base:
-        raise RuntimeError("Main moved; all requests remain queued")
+        raise RuntimeError("Main moved; submission retained for a fresh retry")
     git(root, "-c", "user.name=IndiDesk queue publisher", "-c", "user.email=indidesk28@gmail.com",
         "commit", "-m", f"Publish {len(accepted)} validated queue article(s)")
     # A non-fast-forward push fails safely if another publisher wins the race.
@@ -251,5 +300,6 @@ def run(root, publish=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--request-branch", help="Inspect only the validated branch from a direct submission event")
     args = parser.parse_args()
-    run(ROOT, args.publish)
+    run(ROOT, args.publish, args.request_branch)
