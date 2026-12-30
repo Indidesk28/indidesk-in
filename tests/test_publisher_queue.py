@@ -162,7 +162,7 @@ class QueueTests(unittest.TestCase):
     def test_direct_controlled_caps_and_gap(self):
         self.assertEqual(self.cfg["dailyLimit"], 30)
         self.assertEqual(self.cfg["batchLimit"], 1)
-        self.assertEqual(self.cfg["minimumGapMinutes"], 30)
+        self.assertEqual(self.cfg["minimumGapMinutes"], 0)
         self.assertEqual([self.cfg["agentLimits"][f"chatgpt-{n}"] for n in range(1,6)], [6]*5)
         self.assertEqual(self.cfg["agentLimits"]["antigravity"], 0)
         ago=lambda minutes:(self.now-dt.timedelta(minutes=minutes)).isoformat()
@@ -173,16 +173,31 @@ class QueueTests(unittest.TestCase):
         # Also account for legacy/manual publications recorded independently.
         posts=[{"publishedAt":ago(5)}]
         self.assertEqual(q.gap_remaining([], posts, ago(45), self.now, 30), dt.timedelta(minutes=25))
-        with self.assertRaisesRegex(ValueError,"publication gap"):
-            q.gap_remaining([], [], ago(45), self.now, 0)
+        # Disabled gap must not delay even a just-published article.
+        self.assertEqual(q.gap_remaining(log, posts, ago(0), self.now, 0), dt.timedelta(0))
+        for invalid in (-1, 1, 29, None, True):
+            with self.assertRaisesRegex(ValueError, "publication gap"):
+                q.gap_remaining([], [], ago(45), self.now, invalid)
 
     def test_gap_defers_before_fetching_or_writing_any_candidate(self):
+        self.cfg["minimumGapMinutes"] = 30
+        q.write_json(self.root / ".github/publisher-queue-config.json", self.cfg)
         q.write_json(self.root / "data/publish_log.json", [])
         fresh=dt.datetime.now(dt.timezone.utc).isoformat()
         with patch.object(q,"git",side_effect=["", "a"*40, "a"*40+"\trefs/heads/main", fresh]), \
              patch.object(q,"request_refs") as scan:
             q.run(self.root, True)
             scan.assert_not_called()
+        self.assertEqual(q.read_json(self.source), self.old)
+
+    def test_zero_gap_scans_immediately_after_recent_publication(self):
+        q.write_json(self.root / "data/publish_log.json", [])
+        fresh=dt.datetime.now(dt.timezone.utc).isoformat()
+        with patch.object(q,"git",side_effect=["", "a"*40, "a"*40+"\trefs/heads/main", fresh]), \
+             patch.object(q,"load_module"), \
+             patch.object(q,"request_refs",return_value=[]) as scan:
+            q.run(self.root, True)
+            scan.assert_called_once_with(self.root, None)
         self.assertEqual(q.read_json(self.source), self.old)
 
     def test_optimized_image_cannot_bypass_editorial_structure(self):

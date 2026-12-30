@@ -10,9 +10,10 @@ routine work. Sensitive, disputed, legally risky or unverified content stays pri
 
 One article per slot, six maximum per desk, 30 maximum in total. Start research
 and preparation ten minutes before each target; submit when ready at the target
-slot, not ten minutes after it. The writer enforces a minimum 30-minute gap
-between changes to published article data. Actual delivery can be later because
-of CI, deploy, quota, previous-publication spacing or verified retry. No filler.
+slot, not ten minutes after it. The owner-approved minimum publication gap is
+zero: each eligible article may publish as soon as the exclusive writer is free
+and validation succeeds. Target slots remain staggered. Actual delivery can be
+later because of CI, deploy, quota, exclusive lock or verified retry. No filler.
 
 | Desk | Exclusive subjects | Publish targets (IST) | Preparation starts (IST) |
 |---|---|---|---|
@@ -75,7 +76,7 @@ verification summaries. Report actual stages: submitted / deployed and verified 
 index notification attempted / search indexation separately. Do not label a
 request live unless verified. Only the trusted workflow cleans exact verified
 refs. Fix structural or factual problems privately and reverify; never bypass
-caps, gap, verification, or protected writer. Skip a slot instead of inventing
+caps, verification, or protected writer. Skip a slot instead of inventing
 a story. No Antigravity.
 
 ## Monitoring

@@ -22,10 +22,11 @@ six times. Prepare ten minutes before each target. See
    dates, HTML, SEO, FAQs, actual image, and the complete built site. Structural
    validation supplements, not replaces, the agent's source fact-check.
 4. It writes at most one article per fast-forward push; never force-pushes main.
-   It enforces at least 30 minutes between article-data changes using the last
-   relevant Git commit timestamp and article/log timestamps. If only a few
-   minutes remain, it can build in advance while holding the same lock, but
-   cannot write before the gap has expired. It rechecks main before pushing.
+   The owner-approved `minimumGapMinutes` is zero: due articles may publish
+   immediately after validation and the prior live deployment check, without
+   a forced time gap. The exclusive concurrency lock, one-article write limit,
+   and recheck of main before pushing remain mandatory. If a positive gap of
+   at least 30 minutes is explicitly configured in future, it is enforced.
 5. It verifies actual live Cloudflare article payload, canonical, thumbnail,
    sitemap/news sitemap/RSS and public article indexes. Only after live proof
    does it attempt automatic indexing notifications and clean the exact
