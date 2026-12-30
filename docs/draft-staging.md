@@ -1,4 +1,6 @@
-# Text-only draft staging inbox (`draft-request/*`)
+# Legacy text-only draft staging inbox (`draft-request/*`)
+
+**Retired for new scheduled submissions.** Use [connector-publishing.md](connector-publishing.md) when enabled on main. Existing staging refs remain nonpublishing and may only be recovered by the owner or authorized central maintainer; Antigravity is no longer an active agent.
 
 Some unattended/scheduled agent runtimes cannot transfer binary WebP bytes into a
 GitHub connector call or reach `https://indidesk.in/` directly.
@@ -15,7 +17,7 @@ To prevent failed runs **without** ever publishing an imageless article:
    - Include `imagePrompt` (20–1500 chars): text-free, logo-free editorial illustration prompt with no fake real-person portraits.
 3. **Duplicate checks without outbound HTTP:**
    - Read `data/posts.json`, `sitemap.xml`, and `news-sitemap.xml` directly from `Indidesk28/indidesk-in`. Live canonical/sitemap/IndexNow/Google checks happen centrally after deployment via `scripts/verify_queue_deployment.py`.
-4. **Promotion to the real queue (Antigravity):**
+4. **Owner-authorized recovery to the real queue (central maintainer):**
    - Inspect pending drafts:
      `python3 scripts/promote_draft_request.py list`
    - Generate/optimize a compliant `1200×675` single-frame WebP (`<= 150 KB`), validate end-to-end, and promote to `publish-request/<agent>/<uuid>`:
