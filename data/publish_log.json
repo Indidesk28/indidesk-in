@@ -616,5 +616,17 @@
     "queueTopic": "india-south-africa-women-third-t20i-decider-2026-12-30",
     "queueRequest": "4ba9f02f-5953-4a5d-93ed-5493701464c9",
     "queueSha": "eb1825c44f69c680c0900df004ad6f0c216790f8"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T14:56:49.559126+05:30",
+    "status": "published",
+    "slug": "rigetti-cdac-bengaluru-108-qubit-quantum-computer-acceptance",
+    "category": "Tech",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-4",
+    "queueTopic": "rigetti-cdac-108-qubit-system-acceptance-2026-12-29",
+    "queueRequest": "a699e1c4-6098-4282-850f-7331b49e7fae",
+    "queueSha": "16d5e46cba05c1af808f55f7623839a4223d25ca"
   }
 ]

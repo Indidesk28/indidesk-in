@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/rigetti-cdac-bengaluru-108-qubit-quantum-computer-acceptance/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T14:56:49.559126+05:30</news:publication_date>
+      <news:title>Rigetti says C-DAC accepts 108-qubit quantum computer in Bengaluru</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/india-women-south-africa-third-t20i-decider-december-30-2026/</loc>
     <news:news>
       <news:publication>
