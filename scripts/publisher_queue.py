@@ -163,6 +163,9 @@ def target_slot(req, agent, newsroom, now):
     """Optional during migration: exact IST slot, independent of execution time."""
     raw = req.get("targetSlotIst")
     if raw is None:
+        require_from = newsroom.get("schedule", {}).get("slotIdentityRequiredFromIst")
+        if require_from and now.astimezone(IST).date() >= dt.date.fromisoformat(require_from):
+            raise RequestHold("SLOT_REQUIRED", "Explicit assigned slot identity required after cutover")
         return None
     try:
         stamp = parse_timestamp(raw, "targetSlotIst")
