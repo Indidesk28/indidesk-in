@@ -12,10 +12,13 @@ import sys
 import tempfile
 import unicodedata
 
+import queue_source_image as source_image
+
 ROOT = Path(__file__).resolve().parent.parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 REQUEST_REF = re.compile(r"refs/heads/publish-request/(chatgpt-[1-5]|antigravity)/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$")
 SHA = re.compile(r"[a-f0-9]{40}")
+UUID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
 TOPIC = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SLUG = TOPIC
 MAX_REQUEST_BYTES = 600_000
@@ -49,9 +52,23 @@ def fetch_request(root, ref, sha, request_id):
     if git(root, "rev-parse", "FETCH_HEAD") != sha:
         raise ValueError("Request changed during fetch; retry next cycle")
     object_name = f"{sha}:.github/publish-requests/{request_id}.json"
-    if int(git(root, "cat-file", "-s", object_name)) > MAX_REQUEST_BYTES:
-        raise ValueError("Request too large")
+    size = int(git(root, "cat-file", "-s", object_name))
+    if not 0 < size <= MAX_REQUEST_BYTES:
+        raise ValueError("Request manifest too large; use numbered image parts")
     return json.loads(git(root, "show", object_name))
+
+def read_image_part(root, sha, request_id, index):
+    # All paths are derived from the pinned ref identity, never from draft input.
+    if not SHA.fullmatch(sha) or not UUID.fullmatch(request_id):
+        raise ValueError("Invalid pinned image part identity")
+    object_name = f"{sha}:.github/publish-requests/{request_id}/image-{index:03d}.b64"
+    size = int(git(root, "cat-file", "-s", object_name))
+    if not 0 < size <= source_image.MAX_PART_BYTES:
+        raise ValueError("Image part too large")
+    part = git(root, "show", object_name)
+    if len(part) != size:
+        raise ValueError("Image part must be plain ASCII base64 without whitespace")
+    return part
 
 def normalized(text):
     return "".join(c for c in unicodedata.normalize("NFKC", text).casefold()
@@ -100,7 +117,7 @@ def quota(log, posts, cfg, agent, now):
     slugs = {e.get("slug") for e in published if e.get("slug")}
     slugs.update(p["slug"] for p in posts if p.get("date") == day)
     return (len(slugs) < cfg["dailyLimit"]
-            and sum(e.get("queueAgent") == agent for e in published) < cfg["agentLimits"][agent])
+            and sum(e.get("queueAgent") == agent for e in published) < cfg["agentLimits"].get(agent, 0))
 
 def check_duplicate(req, posts, log):
     p = req["post"]
@@ -115,7 +132,7 @@ def check_duplicate(req, posts, log):
             if a and a == b:
                 raise ValueError("Duplicate bilingual headline")
 
-def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, check):
+def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, check, source_sha=None):
     stamp = validate_envelope(req, agent, request_id, now)
     release_at = parse_publish_after(req, stamp)
     if release_at is not None and release_at > now:
@@ -125,6 +142,8 @@ def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, c
     if not quota(log, posts, cfg, agent, now):
         raise ValueError("Daily quota reached; still queued")
     check_duplicate(req, posts, log)
+    if "agentCategories" in cfg and req["post"].get("category") not in cfg["agentCategories"].get(agent, []):
+        raise ValueError("Article category outside assigned desk")
     slug = req["post"]["slug"]
     if not isinstance(slug, str) or not SLUG.fullmatch(slug):
         raise ValueError("Invalid slug")
@@ -133,6 +152,13 @@ def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, c
     before = source.read_bytes()
     existed = image.exists()
     try:
+        mode = source_image.source_mode(req)
+        if mode != "image":
+            if cfg.get("connectorImageIngest") is not True:
+                raise ValueError("Connector image ingest is disabled")
+            source_image.validate_connector_post(root, req, read_json(root / "data/newsroom_config.json"))
+            req = source_image.prepare_request(
+                req, (lambda i: read_image_part(root, source_sha, request_id, i)) if source_sha else None)
         with tempfile.TemporaryDirectory() as directory:
             request = Path(directory) / "request.json"
             write_json(request, req)
@@ -185,9 +211,9 @@ def run(root, publish=False):
         if len(accepted) >= cfg["batchLimit"]:
             break
         try:
-            candidate = apply_candidate(root, req, agent, rid, now, posts, log, cfg, apply, check)
-        except (ValueError, TypeError, KeyError, AttributeError, OSError):
-            print(f"HOLD {agent}/{rid}: duplicate, quota, or quality check failed")
+            candidate = apply_candidate(root, req, agent, rid, now, posts, log, cfg, apply, check, source_sha=sha)
+        except (ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.CalledProcessError):
+            print(f"HOLD {agent}/{rid}: duplicate, quota, image, or quality check failed")
             continue
         if candidate is None:
             continue
