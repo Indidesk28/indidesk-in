@@ -179,14 +179,16 @@ def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, c
         raise
 
 def gap_remaining(log, posts, latest_content_commit, now, minutes):
-    """Use the latest article-data commit as well as stored article timestamps.
+    """Return zero for the owner-approved disabled gap, otherwise use publication timestamps.
 
     A build may take minutes after publishedAt is assigned. The last content
     commit is a conservative lower bound on the previous production push.
     Full git history is required by the production workflow.
     """
-    if type(minutes) is not int or minutes < 30:
-        raise ValueError("Invalid publication gap; expected at least 30 minutes")
+    if type(minutes) is not int or (minutes != 0 and minutes < 30):
+        raise ValueError("Invalid publication gap; expected 0 (disabled) or at least 30 minutes")
+    if minutes == 0:
+        return dt.timedelta(0)
     stamps = [parse_timestamp(latest_content_commit, "last article commit")]
     for entry in log:
         if entry.get("status") == "published" and entry.get("timestampIst"):
