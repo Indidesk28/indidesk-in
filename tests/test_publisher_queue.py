@@ -272,6 +272,16 @@ class QueueTests(unittest.TestCase):
         self.assertIsNone(q.ready_time({},slot,slot-dt.timedelta(minutes=4),True))
         self.assertEqual(q.ready_time(req,slot,slot,True),slot)
 
+    def test_cutover_blocks_old_unidentified_requests(self):
+        r=self.req()
+        newsroom=q.read_json(self.root/"data/newsroom_config.json")
+        before=dt.datetime(2026,12,30,23,59,tzinfo=q.IST)
+        after=dt.datetime(2026,12,31,0,0,tzinfo=q.IST)
+        self.assertIsNone(q.target_slot(r,r["agent"],newsroom,before))
+        with self.assertRaises(q.RequestHold) as ctx:
+            q.target_slot(r,r["agent"],newsroom,after)
+        self.assertEqual(ctx.exception.code,"SLOT_REQUIRED")
+
     def test_safe_hold_codes(self):
         self.assertEqual(q.hold_code(q.RequestHold("MANIFEST_MISSING","hidden"),"intake"),"MANIFEST_MISSING")
         self.assertEqual(q.hold_code(ValueError("Invalid WebP dimensions/format"),"validation"),"IMAGE")
