@@ -652,5 +652,17 @@
     "queueTopic": "delhi-jind-hydrogen-train-safety-inspection-2026-12-30",
     "queueRequest": "cf9ac1fb-7713-4bc8-8ace-9d226de4ac61",
     "queueSha": "1d7ca6889a60d5b41a2c6cbc0e2f216a730a3ac6"
+  },
+  {
+    "date": "2026-12-30",
+    "timestampIst": "2026-12-30T19:20:30.711480+05:30",
+    "status": "published",
+    "slug": "tnpsc-group-4-hall-ticket-2027-january-10-exam",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "tnpsc-group-iv-11-2026-hall-ticket-2026-12-30",
+    "queueRequest": "f10e7cb2-9fa6-49c6-a1f7-2a53f0a2b3d8",
+    "queueSha": "275d153a418d377a407e2a742ac628e2fe05ff6a"
   }
 ]
