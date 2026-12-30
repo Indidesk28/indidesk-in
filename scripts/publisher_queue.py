@@ -48,14 +48,62 @@ def refs(root):
             result.append((ref, sha, *match.groups()))
     return result
 
+class RequestHold(ValueError):
+    """Stable safe diagnostic; never log untrusted request text."""
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+def hold_code(err, stage):
+    if isinstance(err, RequestHold):
+        return err.code
+    if isinstance(err, json.JSONDecodeError):
+        return "MANIFEST_JSON"
+    if isinstance(err, KeyError):
+        return "REQUIRED_FIELD_MISSING"
+    if isinstance(err, subprocess.CalledProcessError):
+        return "GIT_FETCH_OR_OBJECT"
+    if isinstance(err, OSError):
+        return "IMAGE_OR_IO"
+    # Only fixed codes appear in public logs; never emit request-controlled data.
+    msg = str(err)
+    for needle, code in (
+        ("identity", "REQUEST_IDENTITY"), ("owner review", "OWNER_REVIEW"),
+        ("topic key", "TOPIC_KEY"), ("timestamp", "REQUEST_TIMESTAMP"),
+        ("publishAfter", "RELEASE_TIME"), ("Stale", "STALE_DRAFT"),
+        ("quota", "DAILY_QUOTA"), ("Duplicate", "DUPLICATE"),
+        ("already published", "DUPLICATE"), ("outside assigned desk", "WRONG_DESK"),
+        ("slug", "SLUG"), ("image", "IMAGE"), ("Image", "IMAGE"),
+        ("WebP", "IMAGE"), ("FAQs", "FAQ"), ("word count", "ARTICLE_LENGTH"),
+        ("link", "SOURCE_OR_INTERNAL_LINK"), ("SEO", "SEO"),
+        ("marker", "REQUEST_MARKER"), ("body", "BODY_HTML"),
+        ("markup", "BODY_HTML"), ("Quality check", "EDITORIAL_QUALITY"),
+        ("plain text", "TEXT_FIELD"), ("labels", "LABELS"),
+    ):
+        if isinstance(err, ValueError) and needle in msg:
+            return code
+    return "ENVELOPE_INVALID" if stage == "intake" else "ARTICLE_INVALID"
+
+def hold(agent, rid, sha, stage, err):
+    code = hold_code(err, stage)
+    line = f"HOLD {agent}/{rid}: {code} (stage={stage}, sha={sha})"
+    print(line, flush=True)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(line + "\n\n")
+
 def fetch_request(root, ref, sha, request_id):
     git(root, "fetch", "--no-tags", "--depth=1", "origin", ref)
     if git(root, "rev-parse", "FETCH_HEAD") != sha:
-        raise ValueError("Request changed during fetch; retry next cycle")
+        raise RequestHold("REF_CHANGED", "Request changed during fetch; retry next cycle")
     object_name = f"{sha}:.github/publish-requests/{request_id}.json"
-    size = int(git(root, "cat-file", "-s", object_name))
+    try:
+        size = int(git(root, "cat-file", "-s", object_name))
+    except subprocess.CalledProcessError as exc:
+        raise RequestHold("MANIFEST_MISSING", "Submission branch has no complete manifest") from exc
     if not 0 < size <= MAX_REQUEST_BYTES:
-        raise ValueError("Request manifest too large; use numbered image parts")
+        raise RequestHold("MANIFEST_SIZE", "Request manifest too large or empty")
     return json.loads(git(root, "show", object_name))
 
 def read_image_part(root, sha, request_id, index):
@@ -111,6 +159,47 @@ def validate_envelope(req, agent, request_id, now):
         raise ValueError("Stale request; reverify before resubmitting")
     return stamp
 
+def target_slot(req, agent, newsroom, now):
+    """Optional during migration: exact IST slot, independent of execution time."""
+    raw = req.get("targetSlotIst")
+    if raw is None:
+        return None
+    try:
+        stamp = parse_timestamp(raw, "targetSlotIst")
+    except (ValueError, TypeError) as exc:
+        raise RequestHold("SLOT_FORMAT", "Invalid targetSlotIst") from exc
+    if stamp.isoformat() != raw or stamp.utcoffset() != dt.timedelta(hours=5, minutes=30) or stamp.second or stamp.microsecond:
+        raise RequestHold("SLOT_FORMAT", "Use YYYY-MM-DDTHH:MM:00+05:30")
+    slots = newsroom.get("schedule", {}).get("dailySlots", [])
+    if not any(s.get("agent") == agent and s.get("timeIst") == stamp.strftime("%H:%M") for s in slots):
+        raise RequestHold("SLOT_DESK_MISMATCH", "Target slot is not assigned to this desk")
+    if stamp.date() != now.astimezone(IST).date():
+        raise RequestHold("SLOT_DATE", "Target slot must be on the current India calendar day")
+    if now - stamp > dt.timedelta(minutes=60):
+        raise RequestHold("SLOT_EXPIRED", "Missed slot exceeds the one-hour recovery window")
+    if req.get("publishAfter") is not None and parse_timestamp(req["publishAfter"], "publishAfter") != stamp:
+        raise RequestHold("SLOT_RELEASE_MISMATCH", "publishAfter must equal targetSlotIst when supplied")
+    return stamp
+
+def effective_release(req, agent, newsroom, created_at, now):
+    release_at = parse_publish_after(req, created_at)
+    return target_slot(req, agent, newsroom, now) or release_at
+
+def slot_already_published(log, agent, slot):
+    return slot is not None and any(
+        e.get("status") == "published" and e.get("queueAgent") == agent
+        and e.get("queueSlot") == slot.isoformat() for e in log)
+
+def ready_time(req, release_at, now, direct):
+    """A complete explicit-slot event can build at most five minutes early.
+    The production push remains gated by the release timestamp.
+    """
+    if release_at is None or release_at <= now:
+        return now
+    if direct and req.get("targetSlotIst") and release_at - now <= dt.timedelta(minutes=5):
+        return release_at
+    return None
+
 def quota(log, posts, cfg, agent, now):
     day = now.astimezone(IST).date().isoformat()
     published = [e for e in log if e.get("status") == "published" and e.get("date") == day]
@@ -135,11 +224,15 @@ def check_duplicate(req, posts, log):
 
 def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, check, source_sha=None, link_root=None):
     stamp = validate_envelope(req, agent, request_id, now)
-    release_at = parse_publish_after(req, stamp)
+    newsroom = read_json(root / "data/newsroom_config.json")
+    slot = target_slot(req, agent, newsroom, now)
+    release_at = effective_release(req, agent, newsroom, stamp, now)
     if release_at is not None and release_at > now:
         raise ValueError("Scheduled for later release; still queued")
     if any(p.get("adminRequestId") == request_id for p in posts):
         return None
+    if slot_already_published(log, agent, slot):
+        raise RequestHold("SLOT_ALREADY_PUBLISHED", "One publication per assigned slot")
     if not quota(log, posts, cfg, agent, now):
         raise ValueError("Daily quota reached; still queued")
     check_duplicate(req, posts, log)
@@ -232,33 +325,36 @@ def run(root, publish=False, request_branch=None):
     if remaining > dt.timedelta(minutes=5):
         print(f"DEFER: minimum publication gap; retry after {earliest_push!s}")
         return
-    candidate_time = max(now, earliest_push)
+    push_not_before = earliest_push
     original_posts = posts.copy()
     completed = {p.get("adminRequestId") for p in posts}
     apply = load_module("queue_admin", root/".github/admin-apply-request.py").apply
     check = load_module("queue_quality", root/"scripts/check_future_draft.py").check_draft
     pending = []
+    newsroom = read_json(root / "data/newsroom_config.json")
     for ref, sha, agent, rid in request_refs(root, request_branch):
         if rid in completed:
             continue
         try:
             req = fetch_request(root, ref, sha, rid)
             timestamp = validate_envelope(req, agent, rid, now)
-            release_at = parse_publish_after(req, timestamp)
-            if release_at is not None and release_at > now:
+            release_at = effective_release(req, agent, newsroom, timestamp, now)
+            ready = ready_time(req, release_at, now, bool(request_branch))
+            if ready is None:
                 print(f"DEFER {agent}/{rid}: scheduled for {release_at.isoformat()} (not yet due)")
                 continue
-            pending.append((release_at or timestamp, timestamp, rid, agent, sha, req))
-        except (ValueError, TypeError, KeyError, AttributeError, subprocess.CalledProcessError):
-            print(f"HOLD {agent}/{rid}: invalid, changed, or needs review")
+            pending.append((release_at or timestamp, timestamp, rid, agent, sha, req, ready))
+        except (ValueError, TypeError, KeyError, AttributeError, subprocess.CalledProcessError) as err:
+            hold(agent, rid, sha, "intake", err)
     accepted = []
-    for _, _, rid, agent, sha, req in sorted(pending, key=lambda item: (item[0], item[1], item[2])):
+    for _, _, rid, agent, sha, req, ready in sorted(pending, key=lambda item: (item[0], item[1], item[2])):
         if len(accepted) >= cfg["batchLimit"]:
             break
         try:
+            candidate_time = max(earliest_push, ready)
             candidate = apply_candidate(root, req, agent, rid, candidate_time, posts, log, cfg, apply, check, source_sha=sha)
-        except (ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.CalledProcessError):
-            print(f"HOLD {agent}/{rid}: duplicate, quota, image, or quality check failed")
+        except (ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.CalledProcessError) as err:
+            hold(agent, rid, sha, "validation", err)
             continue
         if candidate is None:
             continue
@@ -266,8 +362,10 @@ def run(root, publish=False, request_branch=None):
         log.append({"date": candidate["date"], "timestampIst": candidate["publishedAt"],
                     "status": "published", "slug": candidate["slug"], "category": candidate["category"],
                     "postRole": "queue", "queueAgent": agent, "queueTopic": req["topicKey"],
-                    "queueRequest": rid, "queueSha": sha})
+                    "queueRequest": rid, "queueSha": sha,
+                    **({"queueSlot": req["targetSlotIst"]} if req.get("targetSlotIst") else {})})
         accepted.append(candidate)
+        push_not_before = max(push_not_before, candidate_time)
         print(f"READY {agent}/{rid}: {candidate['slug']}")
     if not accepted:
         print("No eligible draft found; no build or push.")
@@ -285,11 +383,11 @@ def run(root, publish=False, request_branch=None):
     if not publish:
         print(f"DRY RUN: {len(accepted)} draft(s) validated; no commit or push.")
         return
-    remaining_seconds = (earliest_push - dt.datetime.now(dt.timezone.utc)).total_seconds()
+    remaining_seconds = (push_not_before - dt.datetime.now(dt.timezone.utc)).total_seconds()
     if remaining_seconds > 0:
-        print(f"Validated and built; waiting {remaining_seconds:.0f}s for the minimum publication gap")
+        print(f"Validated and built; waiting {remaining_seconds:.0f}s for the intended release or safety gap")
         time.sleep(remaining_seconds)
-    if dt.datetime.now(dt.timezone.utc) < earliest_push:
+    if dt.datetime.now(dt.timezone.utc) < push_not_before:
         raise RuntimeError("Publication clock moved; retry without pushing")
     if git(root, "ls-remote", "origin", "refs/heads/main").split("\t")[0] != base:
         raise RuntimeError("Main moved; submission retained for a fresh retry")
@@ -305,3 +403,4 @@ if __name__ == "__main__":
     parser.add_argument("--request-branch", help="Inspect only the validated branch from a direct submission event")
     args = parser.parse_args()
     run(ROOT, args.publish, args.request_branch)
+
