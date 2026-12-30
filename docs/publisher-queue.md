@@ -121,3 +121,7 @@ General rules:
 - Individual endpoint/check failures are logged (`PARTIAL` / `ISSUES` / `ERROR`) in the Actions summary without blocking verified ref cleanup or falsely failing a live Cloudflare deployment.
 - HTTP `200`/`202` and `crawl-ready` confirm **submission / crawl readiness only**, never actual search-engine indexing. Follow up at 24h, 72h, and 7 days.
 
+## Text-only fallback for scheduled agents
+
+If an unattended agent runtime cannot embed binary WebP bytes into a GitHub connector call, use the isolated staging inbox documented in [docs/draft-staging.md](draft-staging.md) (`draft-request/<agent>/<uuid>`). Draft branches are never auto-published until Antigravity attaches a compliant `1200×675` WebP (`<= 150 KB`) and promotes them into `publish-request/<agent>/<uuid>`.
+

@@ -13,6 +13,8 @@ on:
       - 'scripts/check_google_readiness.py'
       - 'tests/test_google_readiness.py'
       - '.github/indexation-config.json'
+      - 'scripts/promote_draft_request.py'
+      - 'tests/test_draft_staging.py'
       - '.github/publisher-queue-config.json'
       - '.github/workflows/publisher-queue.yml'
   # 02:00–16:30 UTC = 07:30–22:00 IST, inclusive (30 daily slots).
@@ -49,6 +51,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_queue_deployment.py
       - run: python3 -m unittest discover -s tests -p test_indexnow.py
       - run: python3 -m unittest discover -s tests -p test_google_readiness.py
+      - run: python3 -m unittest discover -s tests -p test_draft_staging.py
   drain:
     needs: tests
     if: >-
