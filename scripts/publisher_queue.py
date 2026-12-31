@@ -22,7 +22,7 @@ SHA = re.compile(r"[a-f0-9]{40}")
 UUID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
 TOPIC = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SLUG = TOPIC
-MAX_REQUEST_BYTES = 600_000
+MAX_REQUEST_BYTES = 7_000_000
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
