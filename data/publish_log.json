@@ -943,5 +943,17 @@
     "queueTopic": "dsssb-advertisement-07-2026-1994-vacancies-december-30",
     "queueRequest": "54163c48-312a-4fb2-84b2-0a05f331624e",
     "queueSha": "872648eb383b2326a4bb208eadd9b8df21abbfec"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T15:46:44.251985+05:30",
+    "status": "published",
+    "slug": "india-agriculture-roadmap-2027-market-access-integrated-farming",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "agriculture-ministry-2027-three-priority-roadmap-december-30",
+    "queueRequest": "486d121c-bea0-4413-9c99-dc2d7a407acc",
+    "queueSha": "ac7cda3c8cdb06edadadf64af573c2246b3acbee"
   }
 ]
