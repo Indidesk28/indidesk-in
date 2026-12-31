@@ -198,7 +198,7 @@ class ConnectorCandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"disabled"):
             self.apply_req(r)
         self.cfg["connectorImageIngest"]=True
-        r["agent"]="chatgpt-5"
+        r["agent"]="chatgpt-6"
         with self.assertRaisesRegex(ValueError,"quota"):
             self.apply_req(r)
         r["agent"]="other"

@@ -8,8 +8,8 @@
     "chatgpt-2": 10,
     "chatgpt-3": 10,
     "chatgpt-4": 10,
-    "chatgpt-5": 0,
-    "antigravity": 60
+    "chatgpt-5": 10,
+    "antigravity": 50
   },
   "connectorImageIngest": true,
   "agentCategories": {
@@ -57,7 +57,17 @@
       "Entertainment",
       "Govt Schemes"
     ],
-    "chatgpt-5": [],
+    "chatgpt-5": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ],
     "antigravity": [
       "News",
       "India",

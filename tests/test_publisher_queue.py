@@ -123,7 +123,8 @@ class QueueTests(unittest.TestCase):
 
     def test_ref_validation(self):
         self.assertIsNotNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/antigravity/"+str(uuid.uuid4())))
-        self.assertIsNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/chatgpt-5/"+str(uuid.uuid4())))
+        self.assertIsNotNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/chatgpt-5/"+str(uuid.uuid4())))
+        self.assertIsNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/chatgpt-6/"+str(uuid.uuid4())))
         self.assertIsNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/other/"+str(uuid.uuid4())))
 
     def test_publish_after_defers_until_due(self):
@@ -168,8 +169,8 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(self.cfg["agentLimits"]["chatgpt-2"], 10)
         self.assertEqual(self.cfg["agentLimits"]["chatgpt-3"], 10)
         self.assertEqual(self.cfg["agentLimits"]["chatgpt-4"], 10)
-        self.assertEqual(self.cfg["agentLimits"]["chatgpt-5"], 0)
-        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 60)
+        self.assertEqual(self.cfg["agentLimits"]["chatgpt-5"], 10)
+        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 50)
         ago=lambda minutes:(self.now-dt.timedelta(minutes=minutes)).isoformat()
         # A slow build's commit is newer than the article's stored timestamp.
         log=[{"status":"published","timestampIst":ago(35)}]
@@ -223,8 +224,9 @@ class QueueTests(unittest.TestCase):
             self.assertEqual(q.request_refs(self.root,"publish-request/chatgpt-2/"+rid1),[])
             self.assertEqual(q.request_refs(self.root,"publish-request/chatgpt-3/"+rid1),[])
             self.assertEqual(q.request_refs(self.root,"publish-request/chatgpt-4/"+rid1),[])
+            self.assertEqual(q.request_refs(self.root,"publish-request/chatgpt-5/"+rid1),[])
             with self.assertRaisesRegex(ValueError,"Invalid"):
-                q.request_refs(self.root,"publish-request/chatgpt-5/"+rid1)
+                q.request_refs(self.root,"publish-request/chatgpt-6/"+rid1)
             with self.assertRaisesRegex(ValueError,"Invalid"):
                 q.request_refs(self.root,"main")
 

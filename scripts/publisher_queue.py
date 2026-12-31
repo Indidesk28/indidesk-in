@@ -17,7 +17,7 @@ import queue_source_image as source_image
 
 ROOT = Path(__file__).resolve().parent.parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-REQUEST_REF = re.compile(r"refs/heads/publish-request/(antigravity|chatgpt-1|chatgpt-2|chatgpt-3|chatgpt-4)/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$")
+REQUEST_REF = re.compile(r"refs/heads/publish-request/(antigravity|chatgpt-1|chatgpt-2|chatgpt-3|chatgpt-4|chatgpt-5)/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$")
 SHA = re.compile(r"[a-f0-9]{40}")
 UUID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
 TOPIC = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
