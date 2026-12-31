@@ -165,8 +165,9 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(self.cfg["batchLimit"], 1)
         self.assertEqual(self.cfg["minimumGapMinutes"], 0)
         self.assertEqual(self.cfg["agentLimits"]["chatgpt-1"], 5)
-        self.assertEqual([self.cfg["agentLimits"][f"chatgpt-{n}"] for n in range(2,6)], [0]*4)
-        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 25)
+        self.assertEqual(self.cfg["agentLimits"]["chatgpt-2"], 5)
+        self.assertEqual([self.cfg["agentLimits"][f"chatgpt-{n}"] for n in range(3,6)], [0]*3)
+        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 20)
         ago=lambda minutes:(self.now-dt.timedelta(minutes=minutes)).isoformat()
         # A slow build's commit is newer than the article's stored timestamp.
         log=[{"status":"published","timestampIst":ago(35)}]
@@ -217,8 +218,9 @@ class QueueTests(unittest.TestCase):
             self.assertEqual(q.request_refs(self.root),[a,b])
             self.assertEqual(q.request_refs(self.root,"publish-request/antigravity/"+str(uuid.uuid4())),[])
             self.assertEqual(q.request_refs(self.root,"publish-request/chatgpt-1/"+rid1),[])
+            self.assertEqual(q.request_refs(self.root,"publish-request/chatgpt-2/"+rid1),[])
             with self.assertRaisesRegex(ValueError,"Invalid"):
-                q.request_refs(self.root,"publish-request/chatgpt-2/"+rid1)
+                q.request_refs(self.root,"publish-request/chatgpt-3/"+rid1)
             with self.assertRaisesRegex(ValueError,"Invalid"):
                 q.request_refs(self.root,"main")
 
