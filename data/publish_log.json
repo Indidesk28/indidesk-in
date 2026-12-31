@@ -895,5 +895,17 @@
     "queueTopic": "nmc-medical-faculty-age-limit-draft-2026-12-28",
     "queueRequest": "d793bdba-8605-4114-b9c9-6d8079202df5",
     "queueSha": "832a3c54b1335e6b6d275e5e420cfe680ef7490e"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T13:36:17.967927+05:30",
+    "status": "published",
+    "slug": "iaf-avalanche-relief-kashmir-ladakh-195-civilians-rescued-december-2026",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-1",
+    "queueTopic": "iaf-avalanche-relief-kashmir-ladakh-2026-12-30",
+    "queueRequest": "76fa6207-3463-49ec-8ac8-56883b395cd0",
+    "queueSha": "e6169a5633bbc5728ef1fe4cfd833995617c9ba0"
   }
 ]
