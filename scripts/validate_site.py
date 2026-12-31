@@ -338,17 +338,6 @@ def run_validation() -> dict:
             root_el = tree.getroot()
             urls = root_el.findall("sm:url", ns_sm)
             sitemap_stats["newsSitemapUrls"] = len(urls)
-            locs = [u.findtext("sm:loc", default="", namespaces=ns_sm) for u in urls]
-            target_sports = "ind-w-vs-sa-w-1st-t20i-2026-shafali-verma-india-win"
-            # Only require if still within 48h window of latest post
-            if isinstance(posts, list) and posts:
-                latest_d = datetime.date.fromisoformat(max(p["date"] for p in posts))
-                sports_post = next((p for p in posts if p.get("slug") == target_sports), None)
-                if sports_post and (latest_d - datetime.date.fromisoformat(sports_post["date"])).days <= 2:
-                    has_it = any(target_sports in loc for loc in locs)
-                    sitemap_stats["newsSitemapHasRecentSports"] = has_it
-                    if not has_it:
-                        errors.append(f"news-sitemap.xml missing eligible Sports article: {target_sports}")
         except Exception as exc:
             errors.append(f"Invalid XML in news-sitemap.xml: {exc}")
     else:

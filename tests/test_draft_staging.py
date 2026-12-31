@@ -30,7 +30,7 @@ class DraftStagingTests(unittest.TestCase):
     def draft(self):
         return {
             "id": self.rid,
-            "agent": "chatgpt-3",
+            "agent": "antigravity",
             "createdAt": self.now.isoformat(),
             "topicKey": "unique-draft-staging-fixture-2026-12-30",
             "review": "routine-verified",
@@ -66,13 +66,14 @@ class DraftStagingTests(unittest.TestCase):
         }
 
     def test_draft_ref_never_matches_publish_queue(self):
-        ref = f"refs/heads/draft-request/chatgpt-3/{self.rid}"
+        ref = f"refs/heads/draft-request/antigravity/{self.rid}"
         self.assertIsNotNone(pdr.DRAFT_REF.fullmatch(ref))
         self.assertIsNone(q.REQUEST_REF.fullmatch(ref))
+        self.assertIsNone(pdr.DRAFT_REF.fullmatch(f"refs/heads/draft-request/chatgpt-3/{self.rid}"))
 
     def test_valid_draft_and_promote_builds_valid_envelope(self):
         d = self.draft()
-        pdr.validate_draft_envelope(d, "chatgpt-3", self.rid, self.now, [], [])
+        pdr.validate_draft_envelope(d, "antigravity", self.rid, self.now, [], [])
         env = pdr.build_publish_envelope(d, make_webp(), ROOT, self.now)
         self.assertTrue(env["image"].startswith("data:image/webp;base64,"))
         self.assertNotIn("imagePrompt", env)
@@ -81,12 +82,12 @@ class DraftStagingTests(unittest.TestCase):
         d = self.draft()
         d["imagePrompt"] = "too short"
         with self.assertRaisesRegex(ValueError, "imagePrompt"):
-            pdr.validate_draft_envelope(d, "chatgpt-3", self.rid, self.now, [], [])
+            pdr.validate_draft_envelope(d, "antigravity", self.rid, self.now, [], [])
 
         d = self.draft()
         d["image"] = "data:image/webp;base64,AAAA"
         with self.assertRaisesRegex(ValueError, "text-only"):
-            pdr.validate_draft_envelope(d, "chatgpt-3", self.rid, self.now, [], [])
+            pdr.validate_draft_envelope(d, "antigravity", self.rid, self.now, [], [])
 
         with self.assertRaisesRegex(ValueError, "1200x675"):
             pdr.validate_webp_bytes(make_webp(size=(640, 360)))

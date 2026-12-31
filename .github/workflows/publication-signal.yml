@@ -3,11 +3,7 @@ name: IndiDesk immediate publication signal
 on:
   push:
     branches:
-      - 'publish-request/chatgpt-1/**'
-      - 'publish-request/chatgpt-2/**'
-      - 'publish-request/chatgpt-3/**'
-      - 'publish-request/chatgpt-4/**'
-      - 'publish-request/chatgpt-5/**'
+      - 'publish-request/antigravity/**'
     paths:
       - '.github/publish-requests/*.json'
 

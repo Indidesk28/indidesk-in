@@ -1161,12 +1161,19 @@ def build_sitemap(posts: list[dict]) -> None:
 
 def build_news_sitemap(posts: list[dict]) -> None:
     """Google News sitemap listing eligible recent news articles (last 48 hours)."""
-    recent_cutoff = (datetime.date.fromisoformat(max(p["date"] for p in posts)) - datetime.timedelta(days=2)).isoformat()
+    cutoff_utc = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=48)
     news_cats = ("News", "India", "Politics", "Finance", "Sports")
-    news_posts = [
-        p for p in posts
-        if p["date"] >= recent_cutoff and (p.get("isNews") is True or (p.get("isNews") is not False and p["category"] in news_cats))
-    ]
+    news_posts = []
+    for p in posts:
+        if not (p.get("isNews") is True or (p.get("isNews") is not False and p["category"] in news_cats)):
+            continue
+        pub_raw = p.get("publishedAt") or (p["date"] + "T00:00:00+05:30")
+        try:
+            pub_dt = datetime.datetime.fromisoformat(pub_raw.replace("Z", "+00:00")).astimezone(datetime.timezone.utc)
+        except ValueError:
+            continue
+        if pub_dt >= cutoff_utc:
+            news_posts.append(p)
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">',

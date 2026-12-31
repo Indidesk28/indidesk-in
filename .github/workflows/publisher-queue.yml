@@ -30,11 +30,7 @@ on:
     workflows: ["IndiDesk immediate publication signal"]
     types: [completed]
     branches:
-      - 'publish-request/chatgpt-1/**'
-      - 'publish-request/chatgpt-2/**'
-      - 'publish-request/chatgpt-3/**'
-      - 'publish-request/chatgpt-4/**'
-      - 'publish-request/chatgpt-5/**'
+      - 'publish-request/antigravity/**'
   # Five-minute recovery, 07:30–22:25 IST; event-driven submission is the fast path.
   schedule:
     - cron: '*/5 2-16 * * *'

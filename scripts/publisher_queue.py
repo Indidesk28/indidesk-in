@@ -17,7 +17,7 @@ import queue_source_image as source_image
 
 ROOT = Path(__file__).resolve().parent.parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-REQUEST_REF = re.compile(r"refs/heads/publish-request/(chatgpt-[1-5]|antigravity)/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$")
+REQUEST_REF = re.compile(r"refs/heads/publish-request/(antigravity)/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$")
 SHA = re.compile(r"[a-f0-9]{40}")
 UUID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
 TOPIC = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -300,7 +300,7 @@ def request_refs(root, request_branch=None):
         return refs(root)
     ref = "refs/heads/" + request_branch
     match = REQUEST_REF.fullmatch(ref)
-    if not match or match.group(1) == "antigravity":
+    if not match:
         raise ValueError("Invalid or inactive direct publication branch")
     return [item for item in refs(root) if item[0] == ref]
 
@@ -380,7 +380,7 @@ def run(root, publish=False, request_branch=None):
     trust = "about advertise author editor ownership contact editorial-policy fact-checking-policy corrections-policy privacy-policy disclaimer terms".split()
     git(root, "restore", "--", *trust)
     subprocess.run([sys.executable, "scripts/validate_site.py", "--json-out", "/tmp/queue-validation.json"], cwd=root, check=True)
-    paths = "data/posts.json data/publish_log.json article index.html sitemap.xml news-sitemap.xml feed.xml jobs finance news politics technology government-schemes india sports entertainment".split()
+    paths = "data/posts.json data/publish_log.json article index.html sitemap.xml news-sitemap.xml feed.xml _redirects jobs finance news politics technology government-schemes india sports entertainment".split()
     paths += [p["thumb"].lstrip("/") for p in accepted]
     git(root, "add", "--", *paths)
     if not publish:

@@ -35,7 +35,7 @@ class QueueTests(unittest.TestCase):
         (self.root / "news").mkdir()
         (self.root / "news" / "index.html").write_text("Internal route fixture")
 
-    def req(self, agent="chatgpt-1", topic="test-unique", slug="test-unique"):
+    def req(self, agent="antigravity", topic="test-unique", slug="test-unique"):
         rid = str(uuid.uuid4())
         title = "Unique internal queue test verifying an unrelated process"
         desc = "This synthetic internal fixture checks the publishing queue without making any public release, and verifies that the existing article source is preserved."
@@ -94,7 +94,7 @@ class QueueTests(unittest.TestCase):
             self.apply_req(r)
 
     def test_duplicate_topic_across_agents(self):
-        r = self.req(agent="chatgpt-2")
+        r = self.req(agent="antigravity")
         self.log.append({"status":"published","queueTopic":r["topicKey"]})
         with self.assertRaisesRegex(ValueError, "Topic already published"):
             self.apply_req(r)
@@ -116,13 +116,14 @@ class QueueTests(unittest.TestCase):
 
     def test_per_agent_limit(self):
         r = self.req()
-        self.cfg["agentLimits"]["chatgpt-1"] = 1
-        self.log.append({"status":"published","date":"2026-12-29","slug":"something","queueAgent":"chatgpt-1"})
+        self.cfg["agentLimits"]["antigravity"] = 1
+        self.log.append({"status":"published","date":"2026-12-29","slug":"something","queueAgent":"antigravity"})
         with self.assertRaisesRegex(ValueError, "quota"):
             self.apply_req(r)
 
     def test_ref_validation(self):
-        self.assertIsNotNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/chatgpt-5/"+str(uuid.uuid4())))
+        self.assertIsNotNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/antigravity/"+str(uuid.uuid4())))
+        self.assertIsNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/chatgpt-5/"+str(uuid.uuid4())))
         self.assertIsNone(q.REQUEST_REF.fullmatch("refs/heads/publish-request/other/"+str(uuid.uuid4())))
 
     def test_publish_after_defers_until_due(self):
@@ -163,8 +164,8 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(self.cfg["dailyLimit"], 30)
         self.assertEqual(self.cfg["batchLimit"], 1)
         self.assertEqual(self.cfg["minimumGapMinutes"], 0)
-        self.assertEqual([self.cfg["agentLimits"][f"chatgpt-{n}"] for n in range(1,6)], [6]*5)
-        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 0)
+        self.assertEqual([self.cfg["agentLimits"][f"chatgpt-{n}"] for n in range(1,6)], [0]*5)
+        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 30)
         ago=lambda minutes:(self.now-dt.timedelta(minutes=minutes)).isoformat()
         # A slow build's commit is newer than the article's stored timestamp.
         log=[{"status":"published","timestampIst":ago(35)}]
@@ -208,19 +209,29 @@ class QueueTests(unittest.TestCase):
 
     def test_direct_event_targets_only_its_submission(self):
         rid1, rid2=str(uuid.uuid4()),str(uuid.uuid4())
-        a=("refs/heads/publish-request/chatgpt-1/"+rid1, "a"*40, "chatgpt-1", rid1)
-        b=("refs/heads/publish-request/chatgpt-2/"+rid2, "b"*40, "chatgpt-2", rid2)
+        a=("refs/heads/publish-request/antigravity/"+rid1, "a"*40, "antigravity", rid1)
+        b=("refs/heads/publish-request/antigravity/"+rid2, "b"*40, "antigravity", rid2)
         with patch.object(q,"refs",return_value=[a,b]):
             self.assertEqual(q.request_refs(self.root,a[0][len("refs/heads/"):]),[a])
             self.assertEqual(q.request_refs(self.root),[a,b])
-            self.assertEqual(q.request_refs(self.root,"publish-request/chatgpt-3/"+str(uuid.uuid4())),[])
-            with self.assertRaisesRegex(ValueError,"inactive"):
-                q.request_refs(self.root,"publish-request/antigravity/"+rid1)
+            self.assertEqual(q.request_refs(self.root,"publish-request/antigravity/"+str(uuid.uuid4())),[])
+            with self.assertRaisesRegex(ValueError,"Invalid"):
+                q.request_refs(self.root,"publish-request/chatgpt-1/"+rid1)
             with self.assertRaisesRegex(ValueError,"Invalid"):
                 q.request_refs(self.root,"main")
 
     def test_all_five_desk_routes_and_assigned_slots(self):
         categories=["India","Finance","Jobs","Tech","Sports"]
+        # Exercise slot & desk routing logic with a test-only quota/desk config while live config revokes chatgpt-1..5.
+        local_cfg = json.loads(json.dumps(self.cfg))
+        local_cfg["agentLimits"].update({f"chatgpt-{n}": 6 for n in range(1,6)})
+        local_cfg["agentCategories"].update({
+            "chatgpt-1": ["News", "India", "Politics"],
+            "chatgpt-2": ["Finance"],
+            "chatgpt-3": ["Jobs"],
+            "chatgpt-4": ["Tech"],
+            "chatgpt-5": ["Sports", "Entertainment"],
+        })
         for n,cat in enumerate(categories,1):
             with self.subTest(desk=n):
                 r=self.req(agent=f"chatgpt-{n}",slug=f"desk-{n}",topic=f"desk-{n}")
@@ -233,27 +244,30 @@ class QueueTests(unittest.TestCase):
                 r["publishAfter"]=slot.isoformat()
                 q.write_json(self.source,self.old)
                 with self.assertRaisesRegex(ValueError,"later release"):
-                    q.apply_candidate(self.root,r,r["agent"],r["id"],slot-dt.timedelta(minutes=1),self.old,self.log,self.cfg,self.apply,self.check)
-                p=q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,self.cfg,self.apply,self.check)
+                    q.apply_candidate(self.root,r,r["agent"],r["id"],slot-dt.timedelta(minutes=1),self.old,self.log,local_cfg,self.apply,self.check)
+                p=q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,local_cfg,self.apply,self.check)
                 self.assertEqual(p["category"],cat)
                 self.assertEqual(q.read_json(self.source),[p,*self.old])
 
     def test_slot_mismatch_and_duplicate(self):
-        r=self.req()
+        local_cfg = json.loads(json.dumps(self.cfg))
+        local_cfg["agentLimits"]["chatgpt-1"] = 6
+        local_cfg["agentCategories"]["chatgpt-1"] = ["India"]
+        r=self.req(agent="chatgpt-1")
         slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)
         r["createdAt"]=(slot-dt.timedelta(minutes=5)).isoformat()
         r["targetSlotIst"]=(slot+dt.timedelta(minutes=30)).isoformat()
         with self.assertRaises(q.RequestHold) as ctx:
-            q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,self.cfg,self.apply,self.check)
+            q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,local_cfg,self.apply,self.check)
         self.assertEqual(ctx.exception.code,"SLOT_DESK_MISMATCH")
         r["targetSlotIst"]=slot.isoformat()
         self.log.append({"status":"published","queueAgent":r["agent"],"queueSlot":slot.isoformat()})
         with self.assertRaises(q.RequestHold) as ctx:
-            q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,self.cfg,self.apply,self.check)
+            q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,local_cfg,self.apply,self.check)
         self.assertEqual(ctx.exception.code,"SLOT_ALREADY_PUBLISHED")
 
     def test_due_recovery_day_and_window(self):
-        r=self.req()
+        r=self.req(agent="chatgpt-1")
         slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)
         r["createdAt"]=(slot+dt.timedelta(minutes=20)).isoformat()
         r["targetSlotIst"]=slot.isoformat()

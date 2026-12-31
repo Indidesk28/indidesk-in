@@ -4,32 +4,30 @@
   "dailyLimit": 30,
   "batchLimit": 1,
   "agentLimits": {
-    "chatgpt-1": 6,
-    "chatgpt-2": 6,
-    "chatgpt-3": 6,
-    "chatgpt-4": 6,
-    "chatgpt-5": 6,
-    "antigravity": 0
+    "chatgpt-1": 0,
+    "chatgpt-2": 0,
+    "chatgpt-3": 0,
+    "chatgpt-4": 0,
+    "chatgpt-5": 0,
+    "antigravity": 30
   },
   "connectorImageIngest": true,
   "agentCategories": {
-    "chatgpt-1": [
+    "chatgpt-1": [],
+    "chatgpt-2": [],
+    "chatgpt-3": [],
+    "chatgpt-4": [],
+    "chatgpt-5": [],
+    "antigravity": [
       "News",
       "India",
-      "Politics"
-    ],
-    "chatgpt-2": [
-      "Finance"
-    ],
-    "chatgpt-3": [
-      "Jobs"
-    ],
-    "chatgpt-4": [
-      "Tech"
-    ],
-    "chatgpt-5": [
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
       "Sports",
-      "Entertainment"
+      "Entertainment",
+      "Govt Schemes"
     ]
   },
   "minimumGapMinutes": 0

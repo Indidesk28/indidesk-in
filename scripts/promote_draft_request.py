@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import publisher_queue as q  # noqa: E402
 
 DRAFT_REF = re.compile(
-    r"refs/heads/draft-request/(chatgpt-[1-5]|antigravity)/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+    r"refs/heads/draft-request/(antigravity)/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
 )
 MAX_DRAFT_BYTES = 300_000
 MAX_IMAGE_BYTES = 150_000
@@ -199,7 +199,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="List and validate pending draft-request/* branches (read-only)")
     prom = sub.add_parser("promote", help="Attach a verified 1200x675 WebP and validate/push publish-request/*")
-    prom.add_argument("--agent", required=True, choices=["chatgpt-1", "chatgpt-2", "chatgpt-3", "chatgpt-4", "chatgpt-5", "antigravity"])
+    prom.add_argument("--agent", required=True, choices=["antigravity"])
     prom.add_argument("--uuid", required=True, dest="request_id")
     prom.add_argument("--image", required=True, type=Path)
     prom.add_argument("--out", type=Path, default=None)

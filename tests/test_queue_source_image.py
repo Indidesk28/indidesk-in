@@ -89,7 +89,7 @@ class SourceImageUtils(unittest.TestCase):
             git_at(writer,"commit","-m","base")
             git_at(writer,"push","origin","main")
             rid="1f111111-1111-4111-a111-111111111111"
-            branch="publish-request/chatgpt-1/"+rid
+            branch="publish-request/antigravity/"+rid
             ref="refs/heads/"+branch
             git_at(writer,"checkout","-b",branch)
             mime,encoded=image_uri()[5:].split(";base64,",1)
@@ -139,7 +139,7 @@ class ConnectorCandidateTests(unittest.TestCase):
     apply_req=legacy.QueueTests.apply_req
 
     def draft(self):
-        r=self.req(agent="chatgpt-1")
+        r=self.req(agent="antigravity")
         r.pop("image")
         r["sourceImage"]=image_uri()
         p=r["post"]
@@ -198,10 +198,14 @@ class ConnectorCandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"disabled"):
             self.apply_req(r)
         self.cfg["connectorImageIngest"]=True
-        r["agent"]="antigravity"
+        r["agent"]="chatgpt-1"
         with self.assertRaisesRegex(ValueError,"quota"):
             self.apply_req(r)
         r["agent"]="chatgpt-2"
+        with self.assertRaisesRegex(ValueError,"quota"):
+            self.apply_req(r)
+        r["agent"]="antigravity"
+        self.cfg["agentCategories"]["antigravity"]=["Finance"]
         with self.assertRaisesRegex(ValueError,"assigned desk"):
             self.apply_req(r)
 

@@ -11,8 +11,8 @@ import verify_queue_deployment as v
 RID = "10000000-0000-0000-0000-000000000001"
 PENDING = "10000000-0000-0000-0000-000000000002"
 SHA = "a" * 40
-REF = "refs/heads/publish-request/chatgpt-1/" + RID
-ENTRY = {"queueRequest": RID, "queueSha": SHA, "queueAgent": "chatgpt-1",
+REF = "refs/heads/publish-request/antigravity/" + RID
+ENTRY = {"queueRequest": RID, "queueSha": SHA, "queueAgent": "antigravity",
          "slug": "story", "status": "published"}
 POST = {"adminRequestId": RID, "slug": "story", "thumb": "/assets/thumbs/story.webp"}
 URL = "https://indidesk.in/article/story/"
@@ -47,22 +47,22 @@ class DeploymentVerificationTests(unittest.TestCase):
             git.assert_called_once_with(ROOT, "rev-parse", "HEAD")
 
     def test_new_and_completed_selected(self):
-        work, clean = v.select_work([POST], [ENTRY], set(), [(REF, SHA, "chatgpt-1", RID)])
+        work, clean = v.select_work([POST], [ENTRY], set(), [(REF, SHA, "antigravity", RID)])
         self.assertEqual(list(work), [RID])
         self.assertEqual(clean, {RID: (REF, SHA)})
-        work, clean = v.select_work([POST], [ENTRY], {RID}, [(REF, SHA, "chatgpt-1", RID)])
+        work, clean = v.select_work([POST], [ENTRY], {RID}, [(REF, SHA, "antigravity", RID)])
         self.assertEqual(list(work), [RID])
         self.assertEqual(clean, {RID: (REF, SHA)})
 
     def test_pending_never_cleaned(self):
         work, clean = v.select_work([POST], [ENTRY], {RID},
-            [("refs/heads/publish-request/chatgpt-1/" + PENDING, SHA, "chatgpt-1", PENDING)])
+            [("refs/heads/publish-request/antigravity/" + PENDING, SHA, "antigravity", PENDING)])
         self.assertEqual(work, {})
         self.assertEqual(clean, {})
 
     def test_changed_ref_held(self):
         with self.assertRaisesRegex(v.VerificationError, "changed"):
-            v.select_work([POST], [ENTRY], {RID}, [(REF, "b"*40, "chatgpt-1", RID)])
+            v.select_work([POST], [ENTRY], {RID}, [(REF, "b"*40, "antigravity", RID)])
 
     def test_new_ledger_missing_post_fails(self):
         with self.assertRaisesRegex(v.VerificationError, "no matching"):
@@ -116,7 +116,7 @@ class DeploymentVerificationTests(unittest.TestCase):
         import notify_indexnow
         with patch.object(v.q, "read_json", side_effect=[{"enabled": True}, [POST], [ENTRY]]), \
              patch.object(v.q, "git", side_effect=[SHA, "[]", SHA+"\trefs/heads/main", SHA+"\trefs/heads/main"]), \
-             patch.object(v.q, "refs", return_value=[(REF, SHA, "chatgpt-1", RID)]), \
+             patch.object(v.q, "refs", return_value=[(REF, SHA, "antigravity", RID)]), \
              patch.object(v, "verify_live", return_value=[(RID, URL)]), \
              patch.object(v, "cleanup_ref") as cleanup, \
              patch.object(v, "report") as report, \
@@ -132,7 +132,7 @@ class DeploymentVerificationTests(unittest.TestCase):
         # Retained completed ref may have missed notification because prior deployment verification failed.
         with patch.object(v.q, "read_json", side_effect=[{"enabled": True}, [POST], [ENTRY]]), \
              patch.object(v.q, "git", side_effect=[SHA, SHA+"\trefs/heads/main", SHA+"\trefs/heads/main"]), \
-             patch.object(v.q, "refs", return_value=[(REF, SHA, "chatgpt-1", RID)]), \
+             patch.object(v.q, "refs", return_value=[(REF, SHA, "antigravity", RID)]), \
              patch.object(v, "verify_live", return_value=[(RID, URL)]), \
              patch.object(v, "cleanup_ref"), \
              patch.object(v, "report"), \
