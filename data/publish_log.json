@@ -777,5 +777,18 @@
     "queueRequest": "a96f833c-b7a1-4de0-991e-46d3c882078b",
     "queueSha": "578908d74c96c102ecde239e303b2783ae46236e",
     "queueSlot": "2026-12-31T07:30:00+05:30"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T08:15:16.729616+05:30",
+    "status": "published",
+    "slug": "rbi-financial-stability-report-december-2026-bank-stress-tests",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "rbi-financial-stability-report-december-2026-bank-stress-tests",
+    "queueRequest": "b9a0e738-7c41-4d6e-9b25-431e8b7a92fc",
+    "queueSha": "fe97996a014570a51125669fe7b6edd12619bdb3",
+    "queueSlot": "2026-12-31T08:00:00+05:30"
   }
 ]
