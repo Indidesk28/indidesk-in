@@ -4,16 +4,26 @@
   "dailyLimit": 30,
   "batchLimit": 1,
   "agentLimits": {
-    "chatgpt-1": 0,
+    "chatgpt-1": 3,
     "chatgpt-2": 0,
     "chatgpt-3": 0,
     "chatgpt-4": 0,
     "chatgpt-5": 0,
-    "antigravity": 30
+    "antigravity": 27
   },
   "connectorImageIngest": true,
   "agentCategories": {
-    "chatgpt-1": [],
+    "chatgpt-1": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ],
     "chatgpt-2": [],
     "chatgpt-3": [],
     "chatgpt-4": [],

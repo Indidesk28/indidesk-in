@@ -31,6 +31,7 @@ on:
     types: [completed]
     branches:
       - 'publish-request/antigravity/**'
+      - 'publish-request/chatgpt-1/**'
   # Hourly recovery, 07:30–21:30 IST; event-driven submission is the fast path.
   schedule:
     - cron: '0 2-16 * * *'
@@ -75,7 +76,8 @@ jobs:
        github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository &&
-       startsWith(github.event.workflow_run.head_branch, 'publish-request/chatgpt-')) ||
+       (startsWith(github.event.workflow_run.head_branch, 'publish-request/antigravity/') ||
+        startsWith(github.event.workflow_run.head_branch, 'publish-request/chatgpt-1/'))) ||
       (github.event_name == 'issue_comment' && github.event.issue.number == 21 && !github.event.issue.pull_request && github.event.comment.user.id == 373588471 && github.event.comment.user.login == 'Indidesk28' && github.event.comment.author_association == 'OWNER' && github.event.comment.body == '/indidesk-queue-drain'))
     runs-on: ubuntu-latest
     timeout-minutes: 20

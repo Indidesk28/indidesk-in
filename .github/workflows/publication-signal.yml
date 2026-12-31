@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'publish-request/antigravity/**'
+      - 'publish-request/chatgpt-1/**'
     paths:
       - '.github/publish-requests/*.json'
 
