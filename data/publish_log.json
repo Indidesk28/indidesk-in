@@ -870,5 +870,18 @@
     "postRole": "scheduled-test-4",
     "queueAgent": "antigravity",
     "queueRequest": "612e7758-c103-43c8-b34b-3e6aece8060c"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T12:39:32.941383+05:30",
+    "status": "published",
+    "slug": "maharashtra-census-2027-self-enumeration-january-10-schedule",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-1",
+    "queueTopic": "maharashtra-census-2027-phase-ii-schedule-december-30-2026",
+    "queueRequest": "df1eb1f4-adb8-4bec-8c09-51f86fc6909f",
+    "queueSha": "18b18b36616911ffebc285ff3ca43abff6e97f2a",
+    "queueSlot": "2026-12-31T12:30:00+05:30"
   }
 ]
