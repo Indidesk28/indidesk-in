@@ -1099,5 +1099,25 @@
     "queueTopic": "akashvani-digital-radio-channels-december-2026",
     "queueRequest": "cfbca9de-87cb-436c-ad75-4ed9a8a24fb1",
     "queueSha": "0b70dd6c322077a593b30e70842ea556f4ae6b26"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T22:12:04+05:30",
+    "status": "published",
+    "slug": "domestic-lpg-price-hike-reports-misleading-mopng-clarification-2026",
+    "category": "News",
+    "postRole": "pair-trial-dec31",
+    "queueAgent": "antigravity",
+    "queueRequest": "555f6727-fb63-4ffc-8a71-0729d82aa321"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T22:12:09+05:30",
+    "status": "published",
+    "slug": "delimitation-commission-2026-justice-satish-chandra-sharma-mandate-term",
+    "category": "Politics",
+    "postRole": "pair-trial-dec31",
+    "queueAgent": "antigravity",
+    "queueRequest": "bde20af9-b4e4-46d4-a07d-e04ced2781f4"
   }
 ]
