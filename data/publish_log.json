@@ -1119,5 +1119,17 @@
     "postRole": "pair-trial-dec31",
     "queueAgent": "antigravity",
     "queueRequest": "bde20af9-b4e4-46d4-a07d-e04ced2781f4"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T22:52:09.273056+05:30",
+    "status": "published",
+    "slug": "nlmc-17-delhi-mumbai-residential-properties-e-auction-february-2027",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "nlmc-delhi-mumbai-17-residential-properties-february-2027-auction",
+    "queueRequest": "26e686a3-f958-4515-94f1-79dee064261d",
+    "queueSha": "ee29e0d46c72050fe3b512a1e5a5c87113cac425"
   }
 ]
