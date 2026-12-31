@@ -991,5 +991,17 @@
     "queueTopic": "telangana-rythu-bharosa-february-8-2027-announcement",
     "queueRequest": "92e0a34a-7b5f-4f87-b2b1-f8728d382e5b",
     "queueSha": "110a57b49cdb0e7d82f50038a601c304a9bacc79"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T17:52:10.264957+05:30",
+    "status": "published",
+    "slug": "atal-pension-yojana-10-crore-enrolments-2026-eligibility-pension",
+    "category": "Govt Schemes",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "atal-pension-yojana-10-crore-gross-enrolment-december-2026",
+    "queueRequest": "068e2a87-d82f-46f4-a69e-89fc960c3776",
+    "queueSha": "c7c6fdc311ddf5745b27885aa678db82b11767eb"
   }
 ]
