@@ -860,5 +860,15 @@
     "postRole": "scheduled-test-3",
     "queueAgent": "antigravity",
     "queueRequest": "3129245b-0579-47ee-9c56-952fe467da0e"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T11:51:48.303358+05:30",
+    "status": "published",
+    "slug": "sbi-po-final-result-2026-merit-list-1501-selected",
+    "category": "Jobs",
+    "postRole": "scheduled-test-4",
+    "queueAgent": "antigravity",
+    "queueRequest": "612e7758-c103-43c8-b34b-3e6aece8060c"
   }
 ]
