@@ -830,5 +830,15 @@
     "postRole": "agent-1",
     "queueAgent": "antigravity",
     "queueRequest": "380ad127-61f9-4911-b9d4-902aba58ae0c"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T10:50:32.073063+05:30",
+    "status": "published",
+    "slug": "fast-ds-2026-deadline-extended-january-31-2027-foreign-assets",
+    "category": "Finance",
+    "postRole": "scheduled-test-1",
+    "queueAgent": "antigravity",
+    "queueRequest": "e69b751d-ed0b-498e-9f74-0719d4f5531d"
   }
 ]
