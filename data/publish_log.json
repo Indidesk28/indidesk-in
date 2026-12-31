@@ -1015,5 +1015,17 @@
     "queueTopic": "odisha-13-national-highway-projects-sambalpur-december-2026",
     "queueRequest": "faa6f650-9fa8-41ae-ab37-c51fdae09ec7",
     "queueSha": "0ad65ec1813801911d3f3ff8609d8fc8e91a6175"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T18:39:23.854265+05:30",
+    "status": "published",
+    "slug": "puducherry-adb-loan-139-million-water-sanitation-december-2026",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "puducherry-adb-139-million-urban-services-loan-december-2026",
+    "queueRequest": "683a4a68-c2f4-4e5e-9c7e-23f704eb2c80",
+    "queueSha": "19a429a08945b4864de896fd10d0f13c757a688c"
   }
 ]
