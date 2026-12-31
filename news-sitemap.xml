@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/isro-2027-launch-plan-14-missions-nsil-private-sector/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T21:16:39.244921+05:30</news:publication_date>
+      <news:title>ISRO Proposes 14 Launches in 2027; NSIL, Private Plans Add Seven</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/janjati-national-sports-competition-bhubaneswar-december-2026/</loc>
     <news:news>
       <news:publication>
@@ -548,17 +559,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T21:20:08.023929+05:30</news:publication_date>
       <news:title>Ayushman Vay Vandana Card: 1.41 Crore Issued; Eligibility, Wallet Top-Up &amp; Apply Guide</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/bcci-ben-langley-sports-science-medicine-centre-of-excellence/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T21:06:29.116531+05:30</news:publication_date>
-      <news:title>BCCI names Ben Langley to lead sports science and medicine at Centre of Excellence</news:title>
     </news:news>
   </url>
 </urlset>

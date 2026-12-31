@@ -1063,5 +1063,17 @@
     "queueTopic": "janjati-national-sports-competition-bhubaneswar-december-2026",
     "queueRequest": "d79d53ec-840e-4d53-a3f4-4a06628b5a45",
     "queueSha": "ef6052f3c940866a19f3999c096f77faf2ccbaff"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T21:16:39.244921+05:30",
+    "status": "published",
+    "slug": "isro-2027-launch-plan-14-missions-nsil-private-sector",
+    "category": "Tech",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "isro-2027-proposed-launch-calendar",
+    "queueRequest": "6c0277b0-82c6-4624-b84b-668787ab1e7a",
+    "queueSha": "c9f2ff8f9c7bb566753979828dd8492c40dc7a78"
   }
 ]

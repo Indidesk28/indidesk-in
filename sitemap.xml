@@ -260,6 +260,15 @@
   <url><loc>https://indidesk.in/calculators/financial-health/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/calculators/percentage/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url>
+    <loc>https://indidesk.in/article/isro-2027-launch-plan-14-missions-nsil-private-sector/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://indidesk.in/assets/thumbs/isro-2027-launch-plan-14-missions-nsil-private-sector.webp</image:loc>
+      <image:title>ISRO Proposes 14 Launches in 2027; NSIL, Private Plans Add Seven</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/janjati-national-sports-competition-bhubaneswar-december-2026/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
@@ -1180,7 +1189,7 @@
   <url><loc>https://indidesk.in/finance/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/news/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/politics/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://indidesk.in/technology/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://indidesk.in/technology/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/government-schemes/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/india/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/sports/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
