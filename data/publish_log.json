@@ -850,5 +850,15 @@
     "postRole": "scheduled-test-2",
     "queueAgent": "antigravity",
     "queueRequest": "1a78057d-52d2-499b-bc6b-32632a5f47fe"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T11:09:40.810336+05:30",
+    "status": "published",
+    "slug": "pli-scheme-textiles-round-4-deadline-extended-february-28-2027",
+    "category": "Govt Schemes",
+    "postRole": "scheduled-test-3",
+    "queueAgent": "antigravity",
+    "queueRequest": "3129245b-0579-47ee-9c56-952fe467da0e"
   }
 ]
