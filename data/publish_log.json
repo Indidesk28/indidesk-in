@@ -840,5 +840,15 @@
     "postRole": "scheduled-test-1",
     "queueAgent": "antigravity",
     "queueRequest": "e69b751d-ed0b-498e-9f74-0719d4f5531d"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T11:00:15.365043+05:30",
+    "status": "published",
+    "slug": "whatsapp-telegram-sim-binding-rule-january-1-2027-india",
+    "category": "News",
+    "postRole": "scheduled-test-2",
+    "queueAgent": "antigravity",
+    "queueRequest": "1a78057d-52d2-499b-bc6b-32632a5f47fe"
   }
 ]
