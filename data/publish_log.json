@@ -883,5 +883,17 @@
     "queueRequest": "df1eb1f4-adb8-4bec-8c09-51f86fc6909f",
     "queueSha": "18b18b36616911ffebc285ff3ca43abff6e97f2a",
     "queueSlot": "2026-12-31T12:30:00+05:30"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T13:02:19.518919+05:30",
+    "status": "published",
+    "slug": "nmc-medical-faculty-age-limit-75-draft-amendment-2026",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-1",
+    "queueTopic": "nmc-medical-faculty-age-limit-draft-2026-12-28",
+    "queueRequest": "d793bdba-8605-4114-b9c9-6d8079202df5",
+    "queueSha": "832a3c54b1335e6b6d275e5e420cfe680ef7490e"
   }
 ]
