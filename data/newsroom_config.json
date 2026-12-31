@@ -11,7 +11,7 @@
     "updateOnlyWhenExplicitlyAuthorized": true
   },
   "schedule": {
-    "mode": "five-desk-controlled-publication",
+    "mode": "six-agent-batch-prequeue",
     "timezone": "Asia/Kolkata",
     "maxPostsPerSlot": 1,
     "maxDailyPosts": 30,
@@ -25,7 +25,7 @@
         "prepareAtIst": "07:05",
         "label": "07:30 IST",
         "cron": "30 7 * * *",
-        "category": "National, politics, weather",
+        "category": "All categories (suggested: News)",
         "agent": "chatgpt-1"
       },
       {
@@ -33,7 +33,7 @@
         "prepareAtIst": "07:35",
         "label": "08:00 IST",
         "cron": "0 8 * * *",
-        "category": "Finance, economy, banking",
+        "category": "All categories (suggested: Finance)",
         "agent": "chatgpt-2"
       },
       {
@@ -41,7 +41,7 @@
         "prepareAtIst": "08:05",
         "label": "08:30 IST",
         "cron": "30 8 * * *",
-        "category": "Jobs, recruitment, education",
+        "category": "All categories (suggested: Jobs)",
         "agent": "chatgpt-3"
       },
       {
@@ -49,7 +49,7 @@
         "prepareAtIst": "08:35",
         "label": "09:00 IST",
         "cron": "0 9 * * *",
-        "category": "Technology, AI, science",
+        "category": "All categories (suggested: Tech)",
         "agent": "chatgpt-4"
       },
       {
@@ -57,7 +57,7 @@
         "prepareAtIst": "09:05",
         "label": "09:30 IST",
         "cron": "30 9 * * *",
-        "category": "Sports, entertainment",
+        "category": "All categories (suggested: Govt Schemes)",
         "agent": "chatgpt-5"
       },
       {
@@ -65,204 +65,204 @@
         "prepareAtIst": "09:35",
         "label": "10:00 IST",
         "cron": "0 10 * * *",
-        "category": "National, politics, weather",
-        "agent": "chatgpt-1"
+        "category": "All categories (suggested: Finance)",
+        "agent": "antigravity"
       },
       {
         "timeIst": "10:30",
         "prepareAtIst": "10:05",
         "label": "10:30 IST",
         "cron": "30 10 * * *",
-        "category": "Finance, economy, banking",
-        "agent": "chatgpt-2"
+        "category": "All categories (suggested: Finance)",
+        "agent": "chatgpt-1"
       },
       {
         "timeIst": "11:00",
         "prepareAtIst": "10:35",
         "label": "11:00 IST",
         "cron": "0 11 * * *",
-        "category": "Jobs, recruitment, education",
-        "agent": "chatgpt-3"
+        "category": "All categories (suggested: Jobs)",
+        "agent": "chatgpt-2"
       },
       {
         "timeIst": "11:30",
         "prepareAtIst": "11:05",
         "label": "11:30 IST",
         "cron": "30 11 * * *",
-        "category": "Technology, AI, science",
-        "agent": "chatgpt-4"
+        "category": "All categories (suggested: Govt Schemes)",
+        "agent": "chatgpt-3"
       },
       {
         "timeIst": "12:00",
         "prepareAtIst": "11:35",
         "label": "12:00 IST",
         "cron": "0 12 * * *",
-        "category": "Sports, entertainment",
-        "agent": "chatgpt-5"
+        "category": "All categories (suggested: News)",
+        "agent": "chatgpt-4"
       },
       {
         "timeIst": "12:30",
         "prepareAtIst": "12:05",
         "label": "12:30 IST",
         "cron": "30 12 * * *",
-        "category": "National, politics, weather",
-        "agent": "chatgpt-1"
+        "category": "All categories (suggested: Politics)",
+        "agent": "chatgpt-5"
       },
       {
         "timeIst": "13:00",
         "prepareAtIst": "12:35",
         "label": "13:00 IST",
         "cron": "0 13 * * *",
-        "category": "Finance, economy, banking",
-        "agent": "chatgpt-2"
+        "category": "All categories (suggested: News)",
+        "agent": "antigravity"
       },
       {
         "timeIst": "13:30",
         "prepareAtIst": "13:05",
         "label": "13:30 IST",
         "cron": "30 13 * * *",
-        "category": "Jobs, recruitment, education",
-        "agent": "chatgpt-3"
+        "category": "All categories (suggested: Jobs)",
+        "agent": "chatgpt-1"
       },
       {
         "timeIst": "14:00",
         "prepareAtIst": "13:35",
         "label": "14:00 IST",
         "cron": "0 14 * * *",
-        "category": "Technology, AI, science",
-        "agent": "chatgpt-4"
+        "category": "All categories (suggested: Finance)",
+        "agent": "chatgpt-2"
       },
       {
         "timeIst": "14:30",
         "prepareAtIst": "14:05",
         "label": "14:30 IST",
         "cron": "30 14 * * *",
-        "category": "Sports, entertainment",
-        "agent": "chatgpt-5"
+        "category": "All categories (suggested: India)",
+        "agent": "chatgpt-3"
       },
       {
         "timeIst": "15:00",
         "prepareAtIst": "14:35",
         "label": "15:00 IST",
         "cron": "0 15 * * *",
-        "category": "National, politics, weather",
-        "agent": "chatgpt-1"
+        "category": "All categories (suggested: Govt Schemes)",
+        "agent": "chatgpt-4"
       },
       {
         "timeIst": "15:30",
         "prepareAtIst": "15:05",
         "label": "15:30 IST",
         "cron": "30 15 * * *",
-        "category": "Finance, economy, banking",
-        "agent": "chatgpt-2"
+        "category": "All categories (suggested: Sports)",
+        "agent": "chatgpt-5"
       },
       {
         "timeIst": "16:00",
         "prepareAtIst": "15:35",
         "label": "16:00 IST",
         "cron": "0 16 * * *",
-        "category": "Jobs, recruitment, education",
-        "agent": "chatgpt-3"
+        "category": "All categories (suggested: Finance)",
+        "agent": "antigravity"
       },
       {
         "timeIst": "16:30",
         "prepareAtIst": "16:05",
         "label": "16:30 IST",
         "cron": "30 16 * * *",
-        "category": "Technology, AI, science",
-        "agent": "chatgpt-4"
+        "category": "All categories (suggested: Govt Schemes)",
+        "agent": "chatgpt-1"
       },
       {
         "timeIst": "17:00",
         "prepareAtIst": "16:35",
         "label": "17:00 IST",
         "cron": "0 17 * * *",
-        "category": "Sports, entertainment",
-        "agent": "chatgpt-5"
+        "category": "All categories (suggested: News)",
+        "agent": "chatgpt-2"
       },
       {
         "timeIst": "17:30",
         "prepareAtIst": "17:05",
         "label": "17:30 IST",
         "cron": "30 17 * * *",
-        "category": "National, politics, weather",
-        "agent": "chatgpt-1"
+        "category": "All categories (suggested: Finance)",
+        "agent": "chatgpt-3"
       },
       {
         "timeIst": "18:00",
         "prepareAtIst": "17:35",
         "label": "18:00 IST",
         "cron": "0 18 * * *",
-        "category": "Finance, economy, banking",
-        "agent": "chatgpt-2"
+        "category": "All categories (suggested: Sports)",
+        "agent": "chatgpt-4"
       },
       {
         "timeIst": "18:30",
         "prepareAtIst": "18:05",
         "label": "18:30 IST",
         "cron": "30 18 * * *",
-        "category": "Jobs, recruitment, education",
-        "agent": "chatgpt-3"
+        "category": "All categories (suggested: Entertainment)",
+        "agent": "chatgpt-5"
       },
       {
         "timeIst": "19:00",
         "prepareAtIst": "18:35",
         "label": "19:00 IST",
         "cron": "0 19 * * *",
-        "category": "Technology, AI, science",
-        "agent": "chatgpt-4"
+        "category": "All categories (suggested: Jobs)",
+        "agent": "antigravity"
       },
       {
         "timeIst": "19:30",
         "prepareAtIst": "19:05",
         "label": "19:30 IST",
         "cron": "30 19 * * *",
-        "category": "Sports, entertainment",
-        "agent": "chatgpt-5"
+        "category": "All categories (suggested: News)",
+        "agent": "chatgpt-1"
       },
       {
         "timeIst": "20:00",
         "prepareAtIst": "19:35",
         "label": "20:00 IST",
         "cron": "0 20 * * *",
-        "category": "National, politics, weather",
-        "agent": "chatgpt-1"
+        "category": "All categories (suggested: Finance)",
+        "agent": "chatgpt-2"
       },
       {
         "timeIst": "20:30",
         "prepareAtIst": "20:05",
         "label": "20:30 IST",
         "cron": "30 20 * * *",
-        "category": "Finance, economy, banking",
-        "agent": "chatgpt-2"
+        "category": "All categories (suggested: Jobs)",
+        "agent": "chatgpt-3"
       },
       {
         "timeIst": "21:00",
         "prepareAtIst": "20:35",
         "label": "21:00 IST",
         "cron": "0 21 * * *",
-        "category": "Jobs, recruitment, education",
-        "agent": "chatgpt-3"
+        "category": "All categories (suggested: Tech)",
+        "agent": "chatgpt-4"
       },
       {
         "timeIst": "21:30",
         "prepareAtIst": "21:05",
         "label": "21:30 IST",
         "cron": "30 21 * * *",
-        "category": "Technology, AI, science",
-        "agent": "chatgpt-4"
+        "category": "All categories (suggested: India)",
+        "agent": "chatgpt-5"
       },
       {
         "timeIst": "22:00",
         "prepareAtIst": "21:35",
         "label": "22:00 IST",
         "cron": "0 22 * * *",
-        "category": "Sports, entertainment",
-        "agent": "chatgpt-5"
+        "category": "All categories (suggested: News)",
+        "agent": "antigravity"
       }
     ],
     "dailyReportIst": "22:30",
-    "note": "Prepare 25 minutes before target. Submit complete drafts early using targetSlotIst; one valid request per explicit slot, automatic retry within 60 minutes, no mandatory publication gap. Targets are not guaranteed live times.",
+    "note": "Option A batch pre-queue: 6 agents x 5 slots/day = 30 posts (07:30-22:00 IST, 30-min stagger). Agents may pre-queue all same-day slots in one healthy session using matching targetSlotIst and publishAfter; GitHub Actions releases every 30 min with a 60-min recovery window. All agents may publish all 9 categories.",
     "slotIdentityRequiredFromIst": "2027-01-01"
   },
   "topics": [

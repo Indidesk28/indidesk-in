@@ -1,6 +1,9 @@
 name: IndiDesk newsroom watchdog
 on:
-  # Paused after revoking chatgpt-1..5; run manually via workflow_dispatch when needed.
+  # Mid-day check (15:30 IST) and end-of-day verified audit (22:30 IST).
+  schedule:
+    - cron: '0 10 * * *'
+    - cron: '0 17 * * *'
   workflow_dispatch:
   pull_request:
     branches: [main]

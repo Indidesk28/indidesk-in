@@ -16,8 +16,8 @@ class WatchdogTests(unittest.TestCase):
         slots=self.config["schedule"]["dailySlots"]
         self.assertEqual(len(slots),30)
         self.assertEqual(len({s["timeIst"] for s in slots}),30)
-        for i in range(1,6):
-            self.assertEqual(sum(s["agent"]==f"chatgpt-{i}" for s in slots),6)
+        for agent in ("chatgpt-1","chatgpt-2","chatgpt-3","chatgpt-4","chatgpt-5","antigravity"):
+            self.assertEqual(sum(s["agent"]==agent for s in slots),5)
         for s in slots:
             target=dt.datetime.fromisoformat("2026-12-30T"+s["timeIst"]+":00+05:30")
             prepare=dt.datetime.fromisoformat("2026-12-30T"+s["prepareAtIst"]+":00+05:30")
@@ -25,7 +25,7 @@ class WatchdogTests(unittest.TestCase):
     def test_missing_late_early_and_committed_are_distinct(self):
         ledger=[{"status":"published","queueAgent":"chatgpt-1","queueSlot":"2026-12-30T07:30:00+05:30","queueRequest":"id1","timestampIst":"2026-12-30T07:31:00+05:30"}]
         inbox=[{"agent":"chatgpt-2","slot":"2026-12-30T08:00:00+05:30","request":"id2"},
-               {"agent":"chatgpt-2","slot":"2026-12-30T10:30:00+05:30","request":"id3"}]
+               {"agent":"chatgpt-1","slot":"2026-12-30T10:30:00+05:30","request":"id3"}]
         rows=w.slot_rows(self.config,ledger,inbox,self.now)
         self.assertEqual(rows[0]["state"],"COMMITTED_LIVE_UNCHECKED")
         self.assertEqual(rows[1]["state"],"PENDING_OVERDUE")

@@ -162,15 +162,15 @@ class QueueTests(unittest.TestCase):
             q.validate_envelope(r2, r2["agent"], r2["id"], self.now + dt.timedelta(hours=55))
 
     def test_direct_controlled_caps_and_gap(self):
-        self.assertEqual(self.cfg["dailyLimit"], 100)
+        self.assertEqual(self.cfg["dailyLimit"], 30)
         self.assertEqual(self.cfg["batchLimit"], 1)
         self.assertEqual(self.cfg["minimumGapMinutes"], 0)
-        self.assertEqual(self.cfg["agentLimits"]["chatgpt-1"], 10)
-        self.assertEqual(self.cfg["agentLimits"]["chatgpt-2"], 10)
-        self.assertEqual(self.cfg["agentLimits"]["chatgpt-3"], 10)
-        self.assertEqual(self.cfg["agentLimits"]["chatgpt-4"], 10)
-        self.assertEqual(self.cfg["agentLimits"]["chatgpt-5"], 10)
-        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 50)
+        self.assertEqual(self.cfg["agentLimits"]["chatgpt-1"], 5)
+        self.assertEqual(self.cfg["agentLimits"]["chatgpt-2"], 5)
+        self.assertEqual(self.cfg["agentLimits"]["chatgpt-3"], 5)
+        self.assertEqual(self.cfg["agentLimits"]["chatgpt-4"], 5)
+        self.assertEqual(self.cfg["agentLimits"]["chatgpt-5"], 5)
+        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 5)
         ago=lambda minutes:(self.now-dt.timedelta(minutes=minutes)).isoformat()
         # A slow build's commit is newer than the article's stored timestamp.
         log=[{"status":"published","timestampIst":ago(35)}]
@@ -247,8 +247,8 @@ class QueueTests(unittest.TestCase):
                 r=self.req(agent=f"chatgpt-{n}",slug=f"desk-{n}",topic=f"desk-{n}")
                 r["post"]["category"]=cat
                 r["post"]["labels"]=[cat]
-                # Use the exact corresponding 15:00..17:00 target on a controlled clock.
-                slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)+dt.timedelta(minutes=30*(n-1))
+                # Use the exact corresponding 16:30..18:30 target on a controlled clock.
+                slot=dt.datetime(2026,12,29,16,30,tzinfo=q.IST)+dt.timedelta(minutes=30*(n-1))
                 r["createdAt"]=(slot-dt.timedelta(minutes=15)).isoformat()
                 r["targetSlotIst"]=slot.isoformat()
                 r["publishAfter"]=slot.isoformat()
@@ -261,10 +261,10 @@ class QueueTests(unittest.TestCase):
 
     def test_slot_mismatch_and_duplicate(self):
         local_cfg = json.loads(json.dumps(self.cfg))
-        local_cfg["agentLimits"]["chatgpt-1"] = 6
+        local_cfg["agentLimits"]["chatgpt-1"] = 5
         local_cfg["agentCategories"]["chatgpt-1"] = ["India"]
         r=self.req(agent="chatgpt-1")
-        slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)
+        slot=dt.datetime(2026,12,29,16,30,tzinfo=q.IST)
         r["createdAt"]=(slot-dt.timedelta(minutes=5)).isoformat()
         r["targetSlotIst"]=(slot+dt.timedelta(minutes=30)).isoformat()
         with self.assertRaises(q.RequestHold) as ctx:
@@ -278,7 +278,7 @@ class QueueTests(unittest.TestCase):
 
     def test_due_recovery_day_and_window(self):
         r=self.req(agent="chatgpt-1")
-        slot=dt.datetime(2026,12,29,15,0,tzinfo=q.IST)
+        slot=dt.datetime(2026,12,29,16,30,tzinfo=q.IST)
         r["createdAt"]=(slot+dt.timedelta(minutes=20)).isoformat()
         r["targetSlotIst"]=slot.isoformat()
         # Late recovery is allowed without falsifying publishAfter or createdAt.
