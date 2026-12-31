@@ -931,5 +931,17 @@
     "queueTopic": "school-education-year-end-review-2026-december-30",
     "queueRequest": "57782c47-20fe-409e-9d6d-e761c16d8dae",
     "queueSha": "eeff32290d098cbad366a7a83acb8c3e9ff18811"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T14:55:22.291734+05:30",
+    "status": "published",
+    "slug": "dsssb-recruitment-2027-1994-vacancies-nursing-officer-apply-online",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "dsssb-advertisement-07-2026-1994-vacancies-december-30",
+    "queueRequest": "54163c48-312a-4fb2-84b2-0a05f331624e",
+    "queueSha": "872648eb383b2326a4bb208eadd9b8df21abbfec"
   }
 ]
