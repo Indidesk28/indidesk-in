@@ -1075,5 +1075,17 @@
     "queueTopic": "isro-2027-proposed-launch-calendar",
     "queueRequest": "6c0277b0-82c6-4624-b84b-668787ab1e7a",
     "queueSha": "c9f2ff8f9c7bb566753979828dd8492c40dc7a78"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T21:21:28.626935+05:30",
+    "status": "published",
+    "slug": "world-blitz-chess-2026-india-final-standings-carlsen",
+    "category": "Sports",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "world-blitz-chess-2026-final-india-results",
+    "queueRequest": "12a1d9d7-9178-4cf3-9f15-ee041ff56e19",
+    "queueSha": "363a18d6c962ba960cdb48fa71f9c6d14a21729a"
   }
 ]

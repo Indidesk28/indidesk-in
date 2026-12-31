@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/world-blitz-chess-2026-india-final-standings-carlsen/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T21:21:28.626935+05:30</news:publication_date>
+      <news:title>World Blitz Chess 2026: Carlsen Wins Tenth Title, India Misses Medals</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/isro-2027-launch-plan-14-missions-nsil-private-sector/</loc>
     <news:news>
       <news:publication>
@@ -548,17 +559,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T22:43:31.350863+05:30</news:publication_date>
       <news:title>Dehradun’s Rashtrapati Udyan opens Jan 1: ₹20 tickets, hours and attractions</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/ayushman-vay-vandana-card-2026-eligibility-apply-guide/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T21:20:08.023929+05:30</news:publication_date>
-      <news:title>Ayushman Vay Vandana Card: 1.41 Crore Issued; Eligibility, Wallet Top-Up &amp; Apply Guide</news:title>
     </news:news>
   </url>
 </urlset>
