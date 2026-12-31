@@ -1143,5 +1143,17 @@
     "queueTopic": "india-centre-fiscal-deficit-april-november-fy27-december-31",
     "queueRequest": "2f3b7d29-89ca-4c51-a26e-f8d91870b325",
     "queueSha": "d8b9c13050e5b17f9041da0680b11970addfffe0"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T23:50:34.067511+05:30",
+    "status": "published",
+    "slug": "pm-garib-kalyan-anna-yojana-december-2026-free-ration-entitlements",
+    "category": "Govt Schemes",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "pmgkay-nfsa-foodgrain-entitlements-2026-year-end-review",
+    "queueRequest": "8f65c2a4-7e13-4d90-b6f8-9c14305de287",
+    "queueSha": "2f999a2eeb4acf4a104a54c11386dee886ece717"
   }
 ]
