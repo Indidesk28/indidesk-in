@@ -69,7 +69,7 @@ class DraftStagingTests(unittest.TestCase):
         ref = f"refs/heads/draft-request/antigravity/{self.rid}"
         self.assertIsNotNone(pdr.DRAFT_REF.fullmatch(ref))
         self.assertIsNone(q.REQUEST_REF.fullmatch(ref))
-        self.assertIsNone(pdr.DRAFT_REF.fullmatch(f"refs/heads/draft-request/chatgpt-4/{self.rid}"))
+        self.assertIsNone(pdr.DRAFT_REF.fullmatch(f"refs/heads/draft-request/chatgpt-5/{self.rid}"))
 
     def test_valid_draft_and_promote_builds_valid_envelope(self):
         d = self.draft()

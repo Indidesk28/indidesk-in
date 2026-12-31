@@ -201,7 +201,7 @@ class ConnectorCandidateTests(unittest.TestCase):
         r["agent"]="chatgpt-5"
         with self.assertRaisesRegex(ValueError,"quota"):
             self.apply_req(r)
-        r["agent"]="chatgpt-4"
+        r["agent"]="other"
         with self.assertRaisesRegex(ValueError,"quota"):
             self.apply_req(r)
         r["agent"]="antigravity"

@@ -7,6 +7,7 @@ on:
       - 'publish-request/chatgpt-1/**'
       - 'publish-request/chatgpt-2/**'
       - 'publish-request/chatgpt-3/**'
+      - 'publish-request/chatgpt-4/**'
     paths:
       - '.github/publish-requests/*.json'
 
