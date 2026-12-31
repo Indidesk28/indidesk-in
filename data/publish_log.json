@@ -955,5 +955,17 @@
     "queueTopic": "agriculture-ministry-2027-three-priority-roadmap-december-30",
     "queueRequest": "486d121c-bea0-4413-9c99-dc2d7a407acc",
     "queueSha": "ac7cda3c8cdb06edadadf64af573c2246b3acbee"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T16:09:55.418707+05:30",
+    "status": "published",
+    "slug": "uttarakhand-baini-bhuli-yojana-first-instalment-2026",
+    "category": "Govt Schemes",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "uttarakhand-baini-bhuli-first-instalment-2026-12-30",
+    "queueRequest": "62c09805-c2da-42fe-ad0f-d0b233f69a38",
+    "queueSha": "6c080927b0695c1bebaec44eaf4eae45ac06f084"
   }
 ]
