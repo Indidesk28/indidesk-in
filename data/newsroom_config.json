@@ -263,7 +263,7 @@
     ],
     "dailyReportIst": "22:30",
     "note": "Prepare 25 minutes before target. Submit complete drafts early using targetSlotIst; one valid request per explicit slot, automatic retry within 60 minutes, no mandatory publication gap. Targets are not guaranteed live times.",
-    "slotIdentityRequiredFromIst": "2026-12-31"
+    "slotIdentityRequiredFromIst": "2027-01-01"
   },
   "topics": [
     "Jobs & Recruitment (Government & Private)",

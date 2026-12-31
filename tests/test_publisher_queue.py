@@ -164,9 +164,9 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(self.cfg["dailyLimit"], 30)
         self.assertEqual(self.cfg["batchLimit"], 1)
         self.assertEqual(self.cfg["minimumGapMinutes"], 0)
-        self.assertEqual(self.cfg["agentLimits"]["chatgpt-1"], 3)
+        self.assertEqual(self.cfg["agentLimits"]["chatgpt-1"], 5)
         self.assertEqual([self.cfg["agentLimits"][f"chatgpt-{n}"] for n in range(2,6)], [0]*4)
-        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 27)
+        self.assertEqual(self.cfg["agentLimits"]["antigravity"], 25)
         ago=lambda minutes:(self.now-dt.timedelta(minutes=minutes)).isoformat()
         # A slow build's commit is newer than the article's stored timestamp.
         log=[{"status":"published","timestampIst":ago(35)}]
@@ -291,8 +291,8 @@ class QueueTests(unittest.TestCase):
     def test_cutover_blocks_old_unidentified_requests(self):
         r=self.req()
         newsroom=q.read_json(self.root/"data/newsroom_config.json")
-        before=dt.datetime(2026,12,30,23,59,tzinfo=q.IST)
-        after=dt.datetime(2026,12,31,0,0,tzinfo=q.IST)
+        before=dt.datetime(2026,12,31,23,59,tzinfo=q.IST)
+        after=dt.datetime(2027,1,1,0,0,tzinfo=q.IST)
         self.assertIsNone(q.target_slot(r,r["agent"],newsroom,before))
         with self.assertRaises(q.RequestHold) as ctx:
             q.target_slot(r,r["agent"],newsroom,after)
