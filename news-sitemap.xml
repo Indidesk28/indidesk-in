@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/upi-sms-alert-rules-january-1-2027-banking-changes/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T10:04:51.386088+05:30</news:publication_date>
+      <news:title>UPI SMS Alert Rules From January 1, 2027: What Changes for Bank Customers</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/rbi-financial-stability-report-december-2026-bank-stress-tests/</loc>
     <news:news>
       <news:publication>
@@ -361,17 +372,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T10:39:37.647660+05:30</news:publication_date>
       <news:title>December F&amp;O Expiry: Sensex, Nifty Give Up Opening Gains</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/railways-amendment-bill-2026-rajya-sabha-lok-sabha-key-provisions/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T09:32:00+05:30</news:publication_date>
-      <news:title>Railways (Amendment) Bill, 2026 Cleared by Rajya Sabha, Set for Lok Sabha Today: Bullet Train Rules, Penalties &amp; NIA Probe</news:title>
     </news:news>
   </url>
 </urlset>

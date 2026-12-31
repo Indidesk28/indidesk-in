@@ -790,5 +790,15 @@
     "queueRequest": "b9a0e738-7c41-4d6e-9b25-431e8b7a92fc",
     "queueSha": "fe97996a014570a51125669fe7b6edd12619bdb3",
     "queueSlot": "2026-12-31T08:00:00+05:30"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T10:04:51.386088+05:30",
+    "status": "published",
+    "slug": "upi-sms-alert-rules-january-1-2027-banking-changes",
+    "category": "Finance",
+    "postRole": "agent-1",
+    "queueAgent": "antigravity",
+    "queueRequest": "a2b2f6d9-4e29-494d-a722-1925de3835da"
   }
 ]
