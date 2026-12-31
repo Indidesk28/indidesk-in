@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/india-fiscal-deficit-november-2026-fy27-budget-target-63-2-percent/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T23:46:58.228373+05:30</news:publication_date>
+      <news:title>India&#x27;s Fiscal Deficit Reaches 63.2% of FY27 Target by November</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/nlmc-17-delhi-mumbai-residential-properties-e-auction-february-2027/</loc>
     <news:news>
       <news:publication>
@@ -537,50 +548,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T07:41:43.263233+05:30</news:publication_date>
       <news:title>JKSSB SI recruitment 2026: 274 vacancies, applications open January 22</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/pranav-v-world-rapid-chess-champion-2026-istanbul/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T23:24:13.604294+05:30</news:publication_date>
-      <news:title>Pranav V wins World Rapid Chess Championship with unbeaten 10/13</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/himachal-snowfall-narkanda-shimla-new-year-weather-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T23:24:13.604294+05:30</news:publication_date>
-      <news:title>Himachal snowfall: Narkanda sees snow, Shimla hail ahead of New Year</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/vivo-y32-5g-india-launch-8000mah-battery-price/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T23:24:13.604294+05:30</news:publication_date>
-      <news:title>Vivo Y32 5G arrives with 8,000mAh battery; India price from ₹28,999</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/upsc-cds-1-ota-final-result-2026-360-candidates/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T23:24:13.604294+05:30</news:publication_date>
-      <news:title>UPSC CDS I OTA Final Result 2026: 360 Candidates Qualify</news:title>
     </news:news>
   </url>
 </urlset>

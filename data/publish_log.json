@@ -1131,5 +1131,17 @@
     "queueTopic": "nlmc-delhi-mumbai-17-residential-properties-february-2027-auction",
     "queueRequest": "26e686a3-f958-4515-94f1-79dee064261d",
     "queueSha": "ee29e0d46c72050fe3b512a1e5a5c87113cac425"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T23:46:58.228373+05:30",
+    "status": "published",
+    "slug": "india-fiscal-deficit-november-2026-fy27-budget-target-63-2-percent",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "india-centre-fiscal-deficit-april-november-fy27-december-31",
+    "queueRequest": "2f3b7d29-89ca-4c51-a26e-f8d91870b325",
+    "queueSha": "d8b9c13050e5b17f9041da0680b11970addfffe0"
   }
 ]
