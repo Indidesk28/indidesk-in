@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/rbi-loan-recovery-rules-january-1-2027-borrower-protection/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T21:02:28.627755+05:30</news:publication_date>
+      <news:title>RBI Loan Recovery Rules From January 1, 2027: What Borrowers Should Know</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/ap-district-court-recruitment-2027-office-subordinate-1063-vacancies/</loc>
     <news:news>
       <news:publication>
@@ -537,28 +548,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T21:06:29.116531+05:30</news:publication_date>
       <news:title>BCCI names Ben Langley to lead sports science and medicine at Centre of Excellence</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/isro-gaganyaan-g1-orbital-module-environmental-tests-december-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T20:47:22.132806+05:30</news:publication_date>
-      <news:title>ISRO Gaganyaan G1 Clears Orbital Module Tests: What&#x27;s Next?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/oicl-ao-recruitment-2026-596-posts-apply-online/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T20:27:17.805600+05:30</news:publication_date>
-      <news:title>OICL AO Recruitment 2026: Applications Open for 596 Posts</news:title>
     </news:news>
   </url>
 </urlset>

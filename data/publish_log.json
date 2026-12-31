@@ -1039,5 +1039,17 @@
     "queueTopic": "ap-district-court-recruitment-2027-office-subordinate-1063-vacancies",
     "queueRequest": "6e00344a-b9d4-4abf-a27b-c59751b25f03",
     "queueSha": "3b95c377da87b021fe25bb6cd3bef0b6dd6299d0"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T21:02:28.627755+05:30",
+    "status": "published",
+    "slug": "rbi-loan-recovery-rules-january-1-2027-borrower-protection",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-4",
+    "queueTopic": "rbi-loan-recovery-rules-january-1-2027-borrower-protection",
+    "queueRequest": "6c86bd15-27d2-45e3-9b5a-2bb2845c662b",
+    "queueSha": "4756b0a61aded98a72610db70adac85dd63c58a9"
   }
 ]
