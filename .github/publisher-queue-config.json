@@ -1,15 +1,15 @@
 {
   "enabled": true,
   "timezone": "Asia/Kolkata",
-  "dailyLimit": 30,
+  "dailyLimit": 100,
   "batchLimit": 1,
   "agentLimits": {
-    "chatgpt-1": 5,
-    "chatgpt-2": 5,
+    "chatgpt-1": 10,
+    "chatgpt-2": 10,
     "chatgpt-3": 0,
     "chatgpt-4": 0,
     "chatgpt-5": 0,
-    "antigravity": 20
+    "antigravity": 80
   },
   "connectorImageIngest": true,
   "agentCategories": {
