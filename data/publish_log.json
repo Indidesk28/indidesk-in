@@ -1051,5 +1051,17 @@
     "queueTopic": "rbi-loan-recovery-rules-january-1-2027-borrower-protection",
     "queueRequest": "6c86bd15-27d2-45e3-9b5a-2bb2845c662b",
     "queueSha": "4756b0a61aded98a72610db70adac85dd63c58a9"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T21:04:44.547226+05:30",
+    "status": "published",
+    "slug": "janjati-national-sports-competition-bhubaneswar-december-2026",
+    "category": "Sports",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-4",
+    "queueTopic": "janjati-national-sports-competition-bhubaneswar-december-2026",
+    "queueRequest": "d79d53ec-840e-4d53-a3f4-4a06628b5a45",
+    "queueSha": "ef6052f3c940866a19f3999c096f77faf2ccbaff"
   }
 ]
