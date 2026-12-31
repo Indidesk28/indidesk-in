@@ -6,10 +6,10 @@
   "agentLimits": {
     "chatgpt-1": 10,
     "chatgpt-2": 10,
-    "chatgpt-3": 0,
+    "chatgpt-3": 10,
     "chatgpt-4": 0,
     "chatgpt-5": 0,
-    "antigravity": 80
+    "antigravity": 70
   },
   "connectorImageIngest": true,
   "agentCategories": {
@@ -35,7 +35,17 @@
       "Entertainment",
       "Govt Schemes"
     ],
-    "chatgpt-3": [],
+    "chatgpt-3": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ],
     "chatgpt-4": [],
     "chatgpt-5": [],
     "antigravity": [

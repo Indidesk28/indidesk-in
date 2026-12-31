@@ -6,6 +6,7 @@ on:
       - 'publish-request/antigravity/**'
       - 'publish-request/chatgpt-1/**'
       - 'publish-request/chatgpt-2/**'
+      - 'publish-request/chatgpt-3/**'
     paths:
       - '.github/publish-requests/*.json'
 
