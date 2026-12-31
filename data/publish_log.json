@@ -1027,5 +1027,17 @@
     "queueTopic": "puducherry-adb-139-million-urban-services-loan-december-2026",
     "queueRequest": "683a4a68-c2f4-4e5e-9c7e-23f704eb2c80",
     "queueSha": "19a429a08945b4864de896fd10d0f13c757a688c"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T20:25:34.049785+05:30",
+    "status": "published",
+    "slug": "ap-district-court-recruitment-2027-office-subordinate-1063-vacancies",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-4",
+    "queueTopic": "ap-district-court-recruitment-2027-office-subordinate-1063-vacancies",
+    "queueRequest": "6e00344a-b9d4-4abf-a27b-c59751b25f03",
+    "queueSha": "3b95c377da87b021fe25bb6cd3bef0b6dd6299d0"
   }
 ]
