@@ -1087,5 +1087,17 @@
     "queueTopic": "world-blitz-chess-2026-final-india-results",
     "queueRequest": "12a1d9d7-9178-4cf3-9f15-ee041ff56e19",
     "queueSha": "363a18d6c962ba960cdb48fa71f9c6d14a21729a"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T21:30:35.024238+05:30",
+    "status": "published",
+    "slug": "akashvani-281-radio-channels-newsonair-waves-ott-december-2026",
+    "category": "Entertainment",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "akashvani-digital-radio-channels-december-2026",
+    "queueRequest": "cfbca9de-87cb-436c-ad75-4ed9a8a24fb1",
+    "queueSha": "0b70dd6c322077a593b30e70842ea556f4ae6b26"
   }
 ]
