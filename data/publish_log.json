@@ -1155,5 +1155,17 @@
     "queueTopic": "pmgkay-nfsa-foodgrain-entitlements-2026-year-end-review",
     "queueRequest": "8f65c2a4-7e13-4d90-b6f8-9c14305de287",
     "queueSha": "2f999a2eeb4acf4a104a54c11386dee886ece717"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T23:52:58.396111+05:30",
+    "status": "published",
+    "slug": "uidai-aadhaar-email-update-free-until-december-2027",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "uidai-aadhaar-app-email-fee-waiver-extension-2026-12-31",
+    "queueRequest": "c1f4f4a1-5170-4dd4-be21-b9f5757291a5",
+    "queueSha": "ca3300bc2c2794e1d3393cd4cf2e9d6aaffbcebe"
   }
 ]
