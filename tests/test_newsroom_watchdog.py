@@ -14,24 +14,30 @@ class WatchdogTests(unittest.TestCase):
         self.now=dt.datetime(2026,12,30,10,12,tzinfo=q.IST)
     def test_every_slot_has_unique_identity_and_prepares_25_min_early(self):
         slots=self.config["schedule"]["dailySlots"]
-        self.assertEqual(len(slots),30)
-        self.assertEqual(len({s["timeIst"] for s in slots}),30)
+        self.assertEqual(self.config["schedule"]["maxPostsPerSlot"],2)
+        self.assertEqual(len(slots),18)
+        self.assertEqual(len({s["timeIst"] for s in slots}),18)
         for agent in ("chatgpt-1","chatgpt-2","chatgpt-3","chatgpt-4","chatgpt-5","antigravity"):
-            self.assertEqual(sum(s["agent"]==agent for s in slots),5)
+            self.assertEqual(sum(s["agent"]==agent for s in slots),3)
         for s in slots:
             target=dt.datetime.fromisoformat("2026-12-30T"+s["timeIst"]+":00+05:30")
             prepare=dt.datetime.fromisoformat("2026-12-30T"+s["prepareAtIst"]+":00+05:30")
             self.assertEqual(target-prepare,dt.timedelta(minutes=25))
     def test_missing_late_early_and_committed_are_distinct(self):
-        ledger=[{"status":"published","queueAgent":"chatgpt-1","queueSlot":"2026-12-30T07:30:00+05:30","queueRequest":"id1","timestampIst":"2026-12-30T07:31:00+05:30"}]
-        inbox=[{"agent":"chatgpt-2","slot":"2026-12-30T08:00:00+05:30","request":"id2"},
-               {"agent":"chatgpt-1","slot":"2026-12-30T10:30:00+05:30","request":"id3"}]
+        ledger=[
+            {"status":"published","queueAgent":"chatgpt-1","queueSlot":"2026-12-30T06:00:00+05:30","queueRequest":"id1a","timestampIst":"2026-12-30T06:01:00+05:30"},
+            {"status":"published","queueAgent":"chatgpt-1","queueSlot":"2026-12-30T06:00:00+05:30","queueRequest":"id1b","timestampIst":"2026-12-30T06:03:00+05:30"},
+            {"status":"published","queueAgent":"chatgpt-2","queueSlot":"2026-12-30T07:00:00+05:30","queueRequest":"id2a","timestampIst":"2026-12-30T07:02:00+05:30"},
+        ]
+        inbox=[{"agent":"chatgpt-3","slot":"2026-12-30T08:00:00+05:30","request":"id3"},
+               {"agent":"chatgpt-1","slot":"2026-12-30T12:00:00+05:30","request":"id7"}]
         rows=w.slot_rows(self.config,ledger,inbox,self.now)
         self.assertEqual(rows[0]["state"],"COMMITTED_LIVE_UNCHECKED")
-        self.assertEqual(rows[1]["state"],"PENDING_OVERDUE")
-        self.assertEqual(rows[2]["state"],"MISSED_NO_COMPLETE_REQUEST")
+        self.assertEqual(rows[1]["state"],"PARTIAL_OVERDUE")
+        self.assertEqual(rows[2]["state"],"PENDING_OVERDUE")
+        self.assertEqual(rows[3]["state"],"MISSED_NO_COMPLETE_REQUEST")
         self.assertEqual(rows[6]["state"],"READY_EARLY")
         self.assertEqual(rows[-1]["state"],"UPCOMING")
     def test_legacy_ledger_cannot_claim_slot(self):
-        ledger=[{"status":"published","queueAgent":"chatgpt-1","queueRequest":"old","timestampIst":"2026-12-30T07:30:00+05:30"}]
+        ledger=[{"status":"published","queueAgent":"chatgpt-1","queueRequest":"old","timestampIst":"2026-12-30T06:00:00+05:30"}]
         self.assertEqual(w.slot_rows(self.config,ledger,[],self.now)[0]["state"],"MISSED_NO_COMPLETE_REQUEST")

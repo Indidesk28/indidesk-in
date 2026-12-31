@@ -1,9 +1,9 @@
 name: IndiDesk newsroom watchdog
 on:
-  # Mid-day check (15:30 IST) and end-of-day verified audit (22:30 IST).
+  # Check 30 min after every hourly slot (06:30–23:30 IST) + verified end-of-day audit (23:45 IST).
   schedule:
-    - cron: '0 10 * * *'
-    - cron: '0 17 * * *'
+    - cron: '0 1-18 * * *'
+    - cron: '15 18 * * *'
   workflow_dispatch:
   pull_request:
     branches: [main]
@@ -47,7 +47,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           args=()
-          if [ "$EVENT" = "workflow_dispatch" ] || [ "$SCHEDULE" = "0 17 * * *" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$SCHEDULE" = "15 18 * * *" ]; then
             args+=(--verify)
           fi
           python3 scripts/newsroom_watchdog.py --out /tmp/indidesk-watchdog "${args[@]}"

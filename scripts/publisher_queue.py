@@ -188,10 +188,10 @@ def effective_release(req, agent, newsroom, created_at, now):
     release_at = parse_publish_after(req, created_at)
     return target_slot(req, agent, newsroom, now) or release_at
 
-def slot_already_published(log, agent, slot):
-    return slot is not None and any(
+def slot_already_published(log, agent, slot, max_per_slot=1):
+    return slot is not None and sum(
         e.get("status") == "published" and e.get("queueAgent") == agent
-        and e.get("queueSlot") == slot.isoformat() for e in log)
+        and e.get("queueSlot") == slot.isoformat() for e in log) >= max_per_slot
 
 def ready_time(req, release_at, now, direct):
     """A complete explicit-slot event can build at most five minutes early.
@@ -234,8 +234,8 @@ def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, c
         raise ValueError("Scheduled for later release; still queued")
     if any(p.get("adminRequestId") == request_id for p in posts):
         return None
-    if slot_already_published(log, agent, slot):
-        raise RequestHold("SLOT_ALREADY_PUBLISHED", "One publication per assigned slot")
+    if slot_already_published(log, agent, slot, newsroom.get("schedule", {}).get("maxPostsPerSlot", 1)):
+        raise RequestHold("SLOT_ALREADY_PUBLISHED", "Maximum publications reached for assigned slot")
     if not quota(log, posts, cfg, agent, now):
         raise ValueError("Daily quota reached; still queued")
     check_duplicate(req, posts, log)
