@@ -5,6 +5,8 @@ import html
 import json
 import os
 import re
+import subprocess
+import xml.etree.ElementTree as ET
 from email.utils import format_datetime
 from urllib.parse import quote
 
@@ -186,6 +188,14 @@ def category_posts(posts: list[dict], label: str) -> list[dict]:
     return [p for p in posts if label in p["labels"] or p["category"] == label]
 
 
+def category_href(label: str) -> str:
+    if label in CATEGORY_PAGES:
+        return f"/{CATEGORY_PAGES[label][0]}/"
+    if label == "Jobs":
+        return "/jobs/"
+    return f"/category/?label={quote(label)}"
+
+
 def build_category_pages(posts: list[dict]) -> None:
     # Reuse the existing category template: CSS, sidebar, language switch and
     # OneSignal are shared with the search page, not duplicated in a new design.
@@ -350,7 +360,7 @@ def make_post_card(p: dict, eager: bool = False) -> str:
     thumb, alt = get_thumb(p)
     load_attr = 'decoding="async"' if eager else 'loading="lazy" decoding="async"'
     labels_html = "".join(
-        f'<a class="label-tag {cat_class(lbl)}" href="/category/?label={quote(lbl)}">{html.escape(lbl)}</a>'
+        f'<a class="label-tag {cat_class(lbl)}" href="{category_href(lbl)}">{html.escape(lbl)}</a>'
         for lbl in p["labels"][:2]
     )
     return (
@@ -498,7 +508,7 @@ def build_article_pages(posts: list[dict]) -> None:
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
-                {"@type": "ListItem", "position": 2, "name": category, "item": f"{SITE_URL}/category/?label={quote(category)}"},
+                {"@type": "ListItem", "position": 2, "name": category, "item": f"{SITE_URL}{category_href(category)}"},
                 {"@type": "ListItem", "position": 3, "name": title_en, "item": canonical},
             ],
         }
@@ -537,7 +547,7 @@ def build_article_pages(posts: list[dict]) -> None:
             body_en = body_en + faq_html
 
         labels_html = "".join(
-            f'<a class="label-tag {cat_class(lbl)}" href="/category/?label={quote(lbl)}">{html.escape(lbl)}</a>'
+            f'<a class="label-tag {cat_class(lbl)}" href="{category_href(lbl)}">{html.escape(lbl)}</a>'
             for lbl in p["labels"]
         )
         related = pick_related(p, posts, 3)
@@ -610,7 +620,7 @@ def build_article_pages(posts: list[dict]) -> None:
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/" data-i18n="nav_home">Home</a>
             <span>›</span>
-            <a id="id-art-bc-cat" href="/category/?label={quote(category)}">{html.escape(category)}</a>
+            <a id="id-art-bc-cat" href="{category_href(category)}">{html.escape(category)}</a>
             <span>›</span>
             <span id="id-art-bc-title">{html.escape(title_en)}</span>
           </nav>
@@ -686,7 +696,7 @@ def build_legacy_article_index(posts: list[dict]) -> None:
   <meta name="theme-color" content="#101D35"/>
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
-  <link rel="canonical" href="{SITE_URL}/"/>
+  <link rel="canonical" href="{SITE_URL}/article/"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -767,7 +777,7 @@ def build_homepage(posts: list[dict]) -> None:
         f'<div class="lead-media-body">'
         f'<div class="lead-media-kicker"><span class="lead-badge" style="margin:0;">{html.escape(first["category"])}</span>'
         f'<span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Featured Story</span></div>'
-        f'<h2 class="lead-media-title">{html.escape(first["title"]["en"])}</h2>'
+        f'<h1 class="lead-media-title">{html.escape(first["title"]["en"])}</h1>'
         f'<p class="lead-media-excerpt">{html.escape(first["excerpt"]["en"])}</p>'
         f'<div class="lead-media-meta"><span>{fmt_date_en(first["date"])} · {html.escape(first["readTime"])}</span>'
         f'<span class="lead-media-cta">Read Full Story →</span></div>'
@@ -1013,8 +1023,89 @@ def build_homepage(posts: list[dict]) -> None:
         f.write(index_html)
 
 
-def file_lastmod(rel_path: str, fallback: str) -> str:
-    full = os.path.join(ROOT, rel_path)
+def _load_existing_sitemap_lastmods() -> dict[str, str]:
+    sm_path = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.isfile(sm_path):
+        return {}
+    try:
+        tree = ET.parse(sm_path)
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        out: dict[str, str] = {}
+        for u in tree.getroot().findall("sm:url", ns):
+            loc = u.findtext("sm:loc", default="", namespaces=ns).strip()
+            lm = u.findtext("sm:lastmod", default="", namespaces=ns).strip()
+            if loc and lm:
+                out[loc] = lm
+        return out
+    except Exception:
+        return {}
+
+
+def _load_git_file_dates() -> tuple[bool, dict[str, str], set[str]]:
+    """Return (has_full_history, {rel_posix_path: YYYY-MM-DD}, dirty_rel_paths)."""
+    if not os.path.exists(os.path.join(ROOT, ".git")):
+        return False, {}, set()
+    try:
+        shallow = subprocess.run(
+            ["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+            capture_output=True, text=True, timeout=5,
+        )
+        if shallow.returncode != 0:
+            return False, {}, set()
+        dirty: set[str] = set()
+        st = subprocess.run(
+            ["git", "-C", ROOT, "status", "--porcelain"],
+            capture_output=True, text=True, timeout=10,
+        )
+        if st.returncode == 0:
+            for line in st.stdout.splitlines():
+                if len(line) > 3:
+                    p = line[3:].strip().strip('"')
+                    if " -> " in p:
+                        p = p.split(" -> ", 1)[1].strip('"')
+                    dirty.add(p.replace("\\", "/"))
+        if shallow.stdout.strip() == "true":
+            return False, {}, dirty
+        log = subprocess.run(
+            ["git", "-C", ROOT, "log", "--format=COMMIT:%cs", "--name-only"],
+            capture_output=True, text=True, timeout=30,
+        )
+        if log.returncode != 0:
+            return False, {}, dirty
+        dates: dict[str, str] = {}
+        cur_date = ""
+        for raw in log.stdout.splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            if line.startswith("COMMIT:"):
+                cur_date = line[7:].strip()
+            elif cur_date and line not in dates:
+                dates[line.replace("\\", "/")] = cur_date
+        return True, dates, dirty
+    except Exception:
+        return False, {}, set()
+
+
+def file_lastmod(
+    rel_path: str,
+    fallback: str,
+    git_dates: dict[str, str] | None = None,
+    dirty_paths: set[str] | None = None,
+    existing_lastmods: dict[str, str] | None = None,
+    url: str | None = None,
+) -> str:
+    norm = rel_path.replace("\\", "/").lstrip("/")
+    full = os.path.join(ROOT, norm)
+    if dirty_paths is not None and norm in dirty_paths and os.path.exists(full):
+        try:
+            return datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
+        except Exception:
+            pass
+    if git_dates and norm in git_dates:
+        return git_dates[norm]
+    if existing_lastmods and url and url in existing_lastmods:
+        return existing_lastmods[url]
     if os.path.exists(full):
         try:
             return datetime.date.fromtimestamp(os.path.getmtime(full)).isoformat()
@@ -1025,15 +1116,20 @@ def file_lastmod(rel_path: str, fallback: str) -> str:
 
 def build_sitemap(posts: list[dict]) -> None:
     latest_date = max(p["date"] for p in posts) if posts else "2026-12-27"
+    _, git_dates, dirty_paths = _load_git_file_dates()
+    existing_lastmods = _load_existing_sitemap_lastmods()
+    calc_hub_url = f"{SITE_URL}/calculators/"
+    calc_hub_lm = file_lastmod("calculators/index.html", latest_date, git_dates, dirty_paths, existing_lastmods, calc_hub_url)
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
         f'  <url><loc>{SITE_URL}/</loc><lastmod>{latest_date}</lastmod><priority>1.0</priority></url>',
-        f'  <url><loc>{SITE_URL}/calculators/</loc><lastmod>{file_lastmod("calculators/index.html", latest_date)}</lastmod><priority>0.95</priority></url>',
+        f'  <url><loc>{calc_hub_url}</loc><lastmod>{calc_hub_lm}</lastmod><priority>0.95</priority></url>',
     ]
     for c in CALC_SLUGS:
-        lm = file_lastmod(os.path.join(c, "index.html"), latest_date)
-        lines.append(f'  <url><loc>{SITE_URL}/{c}/</loc><lastmod>{lm}</lastmod><priority>0.9</priority></url>')
+        url = f"{SITE_URL}/{c}/"
+        lm = file_lastmod(os.path.join(c, "index.html"), latest_date, git_dates, dirty_paths, existing_lastmods, url)
+        lines.append(f'  <url><loc>{url}</loc><lastmod>{lm}</lastmod><priority>0.9</priority></url>')
     for p in posts:
         prio = "0.9" if p["category"] in ("News", "Finance", "Politics", "Sports") and p["date"] >= "2026-12-25" else "0.8"
         thumb, thumb_alt = get_thumb(p)
@@ -1055,8 +1151,9 @@ def build_sitemap(posts: list[dict]) -> None:
             lm = max(p.get("updated", p["date"]) for p in matching)
             lines.append(f'  <url><loc>{SITE_URL}/{slug}/</loc><lastmod>{lm}</lastmod><priority>0.8</priority></url>')
     for t, prio in TRUST_SLUGS:
-        lm = file_lastmod(os.path.join(t, "index.html"), latest_date)
-        lines.append(f'  <url><loc>{SITE_URL}/{t}/</loc><lastmod>{lm}</lastmod><priority>{prio}</priority></url>')
+        url = f"{SITE_URL}/{t}/"
+        lm = file_lastmod(os.path.join(t, "index.html"), latest_date, git_dates, dirty_paths, existing_lastmods, url)
+        lines.append(f'  <url><loc>{url}</loc><lastmod>{lm}</lastmod><priority>{prio}</priority></url>')
     lines.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
@@ -1141,6 +1238,32 @@ def build_jobs_page(posts: list[dict]) -> None:
         f.write(updated)
 
 
+def build_redirects(posts: list[dict]) -> None:
+    """Emit exact-match 301 redirects from slashless URLs to canonical trailing-slash URLs.
+
+    Cloudflare Workers Static Assets auto-trailing-slash defaults to 307 (temporary).
+    Static exact-match rules in _redirects run before asset matching and return 301.
+    """
+    paths: list[str] = ["calculators", "article", "category"]
+    paths.extend(CALC_SLUGS)
+    paths.extend(f"article/{p['slug']}" for p in posts)
+    paths.extend(slug for _, (slug, _, _) in CATEGORY_PAGES.items())
+    paths.extend(t for t, _ in TRUST_SLUGS)
+    seen: set[str] = set()
+    lines = [
+        "# Generated by scripts/build_site.py — do not edit manually.",
+        "# Permanent 301 trailing-slash redirects (overrides Workers Static Assets 307 default).",
+    ]
+    for raw in paths:
+        clean = raw.strip("/")
+        if not clean or clean in seen:
+            continue
+        seen.add(clean)
+        lines.append(f"/{clean} /{clean}/ 301")
+    with open(os.path.join(ROOT, "_redirects"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def main() -> None:
     with open(POSTS_PATH, "r", encoding="utf-8") as f:
         posts = json.load(f)
@@ -1157,7 +1280,8 @@ def main() -> None:
     build_sitemap(posts)
     build_news_sitemap(posts)
     build_feed(posts)
-    print(f"Built {len(posts)} static articles (with 16:9 WebP hero, attribution & E-E-A-T graph), 11 bilingual trust pages, v4 homepage, Jobs hub auto-list, category SEO pages, sitemap.xml, news-sitemap.xml, and feed.xml.")
+    build_redirects(posts)
+    print(f"Built {len(posts)} static articles (with 16:9 WebP hero, attribution & E-E-A-T graph), 11 bilingual trust pages, v4 homepage, Jobs hub auto-list, category SEO pages, sitemap.xml, news-sitemap.xml, feed.xml, and _redirects.")
 
 
 if __name__ == "__main__":

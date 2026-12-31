@@ -250,7 +250,8 @@
   var categoryRoutes = {
     'Finance': '/finance/', 'News': '/news/', 'Politics': '/politics/',
     'Tech': '/technology/', 'Govt Schemes': '/government-schemes/',
-    'India': '/india/', 'Sports': '/sports/', 'Entertainment': '/entertainment/'
+    'India': '/india/', 'Sports': '/sports/', 'Entertainment': '/entertainment/',
+    'Jobs': '/jobs/'
   };
 
   function categoryHref(label) {
@@ -299,7 +300,7 @@
         '<button class="mobile-menu-btn" id="id-menu-open" type="button" aria-label="Open menu"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="20"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></button>' +
         '<a class="brand-lockup" href="/">' + logoSvg(56, '#101D35') +
           '<div class="brand-wordmark-wrap">' +
-            (isHome ? '<h1 class="brand-wordmark">Indi<span class="w-desk">Desk</span><span class="w-in">.in</span></h1>' : '<span class="brand-wordmark">Indi<span class="w-desk">Desk</span><span class="w-in">.in</span></span>') +
+            '<span class="brand-wordmark">Indi<span class="w-desk">Desk</span><span class="w-in">.in</span></span>' +
             '<span class="brand-rule"></span>' +
             '<span class="brand-tagline" data-i18n="tagline">FAST. VERIFIED. FEARLESS NEWS.</span>' +
           '</div>' +
@@ -549,7 +550,7 @@
           '<div class="lead-media-body">' +
             '<div class="lead-media-kicker"><span class="lead-badge" style="margin:0;">' + catLabel(first.category) + '</span>' +
             '<span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">' + (curLang === 'hi' ? 'प्रमुख ख़बर' : 'Featured Story') + '</span></div>' +
-            '<h2 class="lead-media-title">' + first.title[curLang] + '</h2>' +
+            '<h1 class="lead-media-title">' + first.title[curLang] + '</h1>' +
             '<p class="lead-media-excerpt">' + first.excerpt[curLang] + '</p>' +
             '<div class="lead-media-meta"><span>' + formatDate(first.date, curLang) + ' · ' + readTimeLabel(first.readTime) + '</span>' +
             '<span class="lead-media-cta">' + (curLang === 'hi' ? 'पूरी ख़बर पढ़ें →' : 'Read Full Story →') + '</span></div>' +

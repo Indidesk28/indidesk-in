@@ -452,6 +452,12 @@ def run_validation() -> dict:
             legacy_page = parsed_pages.get(os.path.join(ROOT, "category", "index.html"))
             if not legacy_page or not legacy_page.is_noindex:
                 errors.append("Legacy category/search page must remain noindex")
+            home_page = parsed_pages.get(os.path.join(ROOT, "index.html"))
+            if home_page and home_page.h1_count != 1:
+                errors.append(f"Homepage must have exactly 1 <h1> (found {home_page.h1_count}): index.html")
+            archive_page = parsed_pages.get(os.path.join(ROOT, "article", "index.html"))
+            if archive_page and archive_page.canonical != f"https://{SITE_HOST}/article/":
+                errors.append(f"Article archive must self-canonicalize to https://{SITE_HOST}/article/ (found {archive_page.canonical})")
             for label, (slug, _, description) in CATEGORY_PAGES.items():
                 url = f"https://{SITE_HOST}/{slug}/"
                 fp = os.path.join(ROOT, slug, "index.html")
