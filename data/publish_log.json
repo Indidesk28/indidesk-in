@@ -919,5 +919,17 @@
     "queueTopic": "ecms-electronics-component-manufacturing-employment-projection-2026-12-30",
     "queueRequest": "6fdb7a90-2bc8-4de5-955a-ef1b637a0c92",
     "queueSha": "164465ed1b17a06122e3c1c37966392625be8387"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T14:24:12.623830+05:30",
+    "status": "published",
+    "slug": "school-education-review-2026-78-new-kendriya-vidyalayas-apaar",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "school-education-year-end-review-2026-december-30",
+    "queueRequest": "57782c47-20fe-409e-9d6d-e761c16d8dae",
+    "queueSha": "eeff32290d098cbad366a7a83acb8c3e9ff18811"
   }
 ]
