@@ -1,9 +1,6 @@
 name: IndiDesk newsroom watchdog
 on:
-  schedule:
-    # Independent of ChatGPT. Approximate ten-minute checks and 22:30 IST snapshot.
-    - cron: '2,12,22,32,42,52 1-16 * * *'
-    - cron: '0 17 * * *'
+  # Paused after revoking chatgpt-1..5; run manually via workflow_dispatch when needed.
   workflow_dispatch:
   pull_request:
     branches: [main]

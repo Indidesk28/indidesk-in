@@ -31,9 +31,9 @@ on:
     types: [completed]
     branches:
       - 'publish-request/antigravity/**'
-  # Five-minute recovery, 07:30–22:25 IST; event-driven submission is the fast path.
+  # Hourly recovery, 07:30–21:30 IST; event-driven submission is the fast path.
   schedule:
-    - cron: '*/5 2-16 * * *'
+    - cron: '0 2-16 * * *'
   issue_comment:
     types: [created]
   workflow_dispatch:
