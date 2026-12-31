@@ -979,5 +979,17 @@
     "queueTopic": "iepfa-dividend-backlog-december-2026-iepf-5-claims",
     "queueRequest": "d00cef03-183a-48e5-b597-2579b6db2f0a",
     "queueSha": "1d5f2543d4f69a679950be5bc3bb3101443e9512"
+  },
+  {
+    "date": "2026-12-31",
+    "timestampIst": "2026-12-31T17:19:40.628415+05:30",
+    "status": "published",
+    "slug": "telangana-rythu-bharosa-february-8-2027-payment-9000-crore",
+    "category": "Govt Schemes",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-1",
+    "queueTopic": "telangana-rythu-bharosa-february-8-2027-announcement",
+    "queueRequest": "92e0a34a-7b5f-4f87-b2b1-f8728d382e5b",
+    "queueSha": "110a57b49cdb0e7d82f50038a601c304a9bacc79"
   }
 ]
