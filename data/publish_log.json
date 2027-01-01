@@ -1218,5 +1218,18 @@
     "queueRequest": "ff456e04-3144-400d-9aef-b446baabcc78",
     "queueSha": "b7ecc8eabeb4f504d35b062700bb493c4c8cb324",
     "queueSlot": "2027-01-01T07:00:00+05:30"
+  },
+  {
+    "date": "2027-01-01",
+    "timestampIst": "2027-01-01T07:27:32.897195+05:30",
+    "status": "published",
+    "slug": "nabfid-recruitment-2027-50-analyst-senior-analyst-vacancies",
+    "category": "Jobs",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "nabfid-50-analyst-and-senior-analyst-recruitment-2026-12-30",
+    "queueRequest": "e74b7c2b-8837-40d6-ad1a-65e6fc09c9ef",
+    "queueSha": "f11d0cd7ad2e158ff0b7dfcf4ef0e92236fe464a",
+    "queueSlot": "2027-01-01T07:00:00+05:30"
   }
 ]
