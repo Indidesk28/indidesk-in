@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/india-cricket-january-2027-zimbabwe-odis-australia-tests-schedule/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T14:53:40.281600+05:30</news:publication_date>
+      <news:title>India cricket January 2027: Zimbabwe ODI and Australia Test schedule</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/namaste-scheme-ludhiana-january-2027-sanitation-worker-benefits/</loc>
     <news:news>
       <news:publication>
@@ -592,50 +603,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T14:56:49.559126+05:30</news:publication_date>
       <news:title>Rigetti says C-DAC accepts 108-qubit quantum computer in Bengaluru</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/india-women-south-africa-third-t20i-decider-december-30-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T14:00:54.871036+05:30</news:publication_date>
-      <news:title>India Women vs South Africa: T20I series decider tonight</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/bpsc-2027-exam-calendar-tre-4-aedo-dates/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T12:59:12.360308+05:30</news:publication_date>
-      <news:title>BPSC 2027 exam calendar: TRE 4.0 and AEDO tentative dates</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/badampahar-puri-daily-express-january-1-2027/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T12:51:04.652587+05:30</news:publication_date>
-      <news:title>Badampahar–Puri daily express: January 1 launch planned in Odisha</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/jio-allianz-general-insurance-irdai-registration-december-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T12:07:56.998585+05:30</news:publication_date>
-      <news:title>Jio Allianz Gets IRDAI Registration: What It Means for Insurance Customers</news:title>
     </news:news>
   </url>
 </urlset>
