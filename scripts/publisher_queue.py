@@ -188,6 +188,27 @@ def effective_release(req, agent, newsroom, created_at, now):
     release_at = parse_publish_after(req, created_at)
     return target_slot(req, agent, newsroom, now) or release_at
 
+def slot_limit(newsroom, agent, slot):
+    """Return the cap for a single exact agent/date/time; default otherwise.
+
+    An expired override cannot match a subsequent India-calendar date.
+    Malformed or ambiguous overrides fail closed to the normal slot cap.
+    """
+    schedule = newsroom.get("schedule", {})
+    default = schedule.get("maxPostsPerSlot", 1)
+    if slot is None:
+        return default
+    overrides = schedule.get("slotOverrides", [])
+    if not isinstance(overrides, list):
+        return default
+    matches = [entry for entry in overrides if isinstance(entry, dict)
+               and entry.get("agent") == agent
+               and entry.get("targetSlotIst") == slot.isoformat()]
+    if len(matches) != 1:
+        return default
+    limit = matches[0].get("maxPostsPerSlot")
+    return limit if type(limit) is int and 1 <= limit <= 6 else default
+
 def slot_already_published(log, agent, slot, max_per_slot=1):
     return slot is not None and sum(
         e.get("status") == "published" and e.get("queueAgent") == agent
@@ -234,7 +255,7 @@ def apply_candidate(root, req, agent, request_id, now, posts, log, cfg, apply, c
         raise ValueError("Scheduled for later release; still queued")
     if any(p.get("adminRequestId") == request_id for p in posts):
         return None
-    if slot_already_published(log, agent, slot, newsroom.get("schedule", {}).get("maxPostsPerSlot", 1)):
+    if slot_already_published(log, agent, slot, slot_limit(newsroom, agent, slot)):
         raise RequestHold("SLOT_ALREADY_PUBLISHED", "Maximum publications reached for assigned slot")
     if not quota(log, posts, cfg, agent, now):
         raise ValueError("Daily quota reached; still queued")
