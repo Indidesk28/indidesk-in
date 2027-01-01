@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/pariksha-pe-charcha-2027-registration-january-23-eligibility/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T16:16:14.380799+05:30</news:publication_date>
+      <news:title>Pariksha Pe Charcha 2027: January 23 Registration Deadline Confirmed</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/drdo-69th-foundation-day-january-2027-indigenous-research/</loc>
     <news:news>
       <news:publication>
@@ -636,17 +647,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T18:09:20.141182+05:30</news:publication_date>
       <news:title>Delhi–Jind hydrogen train: route tests complete, safety clearance awaited</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/haryana-police-constable-pmt-result-2026-pst-january-2027/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T15:57:58.940004+05:30</news:publication_date>
-      <news:title>Haryana Police constable PMT results: 23,785 qualify for January PST</news:title>
     </news:news>
   </url>
 </urlset>

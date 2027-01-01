@@ -1309,5 +1309,18 @@
     "queueRequest": "bef2e016-3fc6-404b-9caf-ee013050243e",
     "queueSha": "665ffddcc9ce4f9db8589e2cf13c49b21b30795d",
     "queueSlot": "2027-01-01T15:00:00+05:30"
+  },
+  {
+    "date": "2027-01-01",
+    "timestampIst": "2027-01-01T16:16:14.380799+05:30",
+    "status": "published",
+    "slug": "pariksha-pe-charcha-2027-registration-january-23-eligibility",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-5",
+    "queueTopic": "pariksha-pe-charcha-2027-january-1-ministry-registration-deadline",
+    "queueRequest": "7cfd157a-a2f3-47e0-bd19-67f2c410f93a",
+    "queueSha": "e77ac6549689606b0a6e43a4a923ea739a5806a1",
+    "queueSlot": "2027-01-01T16:00:00+05:30"
   }
 ]
