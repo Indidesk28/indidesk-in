@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/rbi-state-wma-limit-67839-crore-january-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T08:34:35.325558+05:30</news:publication_date>
+      <news:title>RBI Raises State WMA Limit to ₹67,839 Crore From January 1</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/nabfid-recruitment-2027-50-analyst-senior-analyst-vacancies/</loc>
     <news:news>
       <news:publication>
@@ -614,17 +625,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T12:07:56.998585+05:30</news:publication_date>
       <news:title>Jio Allianz Gets IRDAI Registration: What It Means for Insurance Customers</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/jkssb-si-recruitment-2026-274-vacancies/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T07:41:43.263233+05:30</news:publication_date>
-      <news:title>JKSSB SI recruitment 2026: 274 vacancies, applications open January 22</news:title>
     </news:news>
   </url>
 </urlset>
