@@ -38,6 +38,18 @@ class WatchdogTests(unittest.TestCase):
         self.assertEqual(rows[3]["state"],"MISSED_NO_COMPLETE_REQUEST")
         self.assertEqual(rows[6]["state"],"READY_EARLY")
         self.assertEqual(rows[-1]["state"],"UPCOMING")
+    def test_one_time_override_does_not_mark_four_as_duplicate(self):
+        slot = dt.datetime(2027, 1, 1, 15, 0, tzinfo=q.IST)
+        ledger = [{"status":"published", "queueAgent":"chatgpt-4", "queueSlot":slot.isoformat(),
+                   "queueRequest":f"id{i}", "timestampIst":slot.isoformat()} for i in range(4)]
+        rows = w.slot_rows(self.config, ledger, [], slot + dt.timedelta(minutes=30))
+        row = next(r for r in rows if r["slot"] == slot.isoformat() and r["agent"] == "chatgpt-4")
+        self.assertEqual(row["expectedCount"], 4)
+        self.assertEqual(row["state"], "COMMITTED_LIVE_UNCHECKED")
+        self.assertTrue(all(r["expectedCount"] == 2 for r in rows if r is not row))
+        tomorrow = w.slot_rows(self.config, [], [], slot + dt.timedelta(days=1, minutes=30))
+        self.assertTrue(all(r["expectedCount"] == 2 for r in tomorrow))
+
     def test_legacy_ledger_cannot_claim_slot(self):
         ledger=[{"status":"published","queueAgent":"chatgpt-1","queueRequest":"old","timestampIst":"2026-12-30T06:00:00+05:30"}]
         self.assertEqual(w.slot_rows(self.config,ledger,[],self.now)[0]["state"],"MISSED_NO_COMPLETE_REQUEST")

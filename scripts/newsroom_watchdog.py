@@ -15,13 +15,13 @@ ROOT = Path(__file__).resolve().parent.parent
 def slot_rows(newsroom, ledger, inbox, now):
     local = now.astimezone(q.IST)
     date = local.date()
-    max_per_slot = newsroom.get("schedule", {}).get("maxPostsPerSlot", 1)
     rows = []
     for cfg in newsroom["schedule"]["dailySlots"]:
         hour, minute = map(int, cfg["timeIst"].split(":"))
         target = dt.datetime.combine(date, dt.time(hour, minute, tzinfo=q.IST))
         key = target.isoformat()
         agent = cfg["agent"]
+        max_per_slot = q.slot_limit(newsroom, agent, target)
         committed = [e for e in ledger if e.get("status") == "published"
                      and e.get("queueAgent") == agent and e.get("queueSlot") == key]
         pending = [e for e in inbox if e["agent"] == agent and e.get("slot") == key]
