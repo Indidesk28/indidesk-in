@@ -1257,5 +1257,18 @@
     "queueRequest": "50510995-4f4b-4fb2-95cc-d05a5ed2cdf9",
     "queueSha": "d32dccd4233b4325ca7c692b897c0e428c228741",
     "queueSlot": "2027-01-01T08:00:00+05:30"
+  },
+  {
+    "date": "2027-01-01",
+    "timestampIst": "2027-01-01T15:10:05.882577+05:30",
+    "status": "published",
+    "slug": "pmmvy-10-years-2027-maternity-benefit-eligibility-application",
+    "category": "Govt Schemes",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-4",
+    "queueTopic": "pmmvy-ten-years-maternity-benefits-december-2026",
+    "queueRequest": "85d503a3-ba04-4940-9d71-1c9e2635607c",
+    "queueSha": "357181dd818b09ea3527aafbf3df57a9e4a12f93",
+    "queueSlot": "2027-01-01T15:00:00+05:30"
   }
 ]
