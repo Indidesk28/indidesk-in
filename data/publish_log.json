@@ -1270,5 +1270,18 @@
     "queueRequest": "85d503a3-ba04-4940-9d71-1c9e2635607c",
     "queueSha": "357181dd818b09ea3527aafbf3df57a9e4a12f93",
     "queueSlot": "2027-01-01T15:00:00+05:30"
+  },
+  {
+    "date": "2027-01-01",
+    "timestampIst": "2027-01-01T15:10:13.273492+05:30",
+    "status": "published",
+    "slug": "rbi-foreign-exchange-help-desks-january-2027",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-4",
+    "queueTopic": "rbi-foreign-exchange-customer-help-desks-january-2027",
+    "queueRequest": "03eead41-0d55-4d6d-87b7-595bb62c0271",
+    "queueSha": "d79192d6047fc215565d8ed8116dbe812f74a1a5",
+    "queueSlot": "2027-01-01T15:00:00+05:30"
   }
 ]
