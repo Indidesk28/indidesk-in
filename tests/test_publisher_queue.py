@@ -282,6 +282,45 @@ class QueueTests(unittest.TestCase):
             q.apply_candidate(self.root,r,r["agent"],r["id"],slot,self.old,self.log,local_cfg,self.apply,self.check)
         self.assertEqual(ctx.exception.code,"SLOT_ALREADY_PUBLISHED")
 
+    def test_one_time_slot_override_is_exact_and_fourth_post_allowed(self):
+        newsroom = q.read_json(self.root / "data/newsroom_config.json")
+        slot = dt.datetime(2027, 1, 1, 15, 0, tzinfo=q.IST)
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-4", slot), 4)
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-4", slot + dt.timedelta(days=1)), 2)
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-4", slot - dt.timedelta(hours=6)), 2)
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-4", slot + dt.timedelta(hours=6)), 2)
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-3", slot), 2)
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-4", None), 2)
+        for n in (3, 4, 5):
+            with self.subTest(pending_post=n):
+                self.log = [{"status": "published", "queueAgent": "chatgpt-4",
+                             "queueSlot": slot.isoformat(), "date": "2027-01-01"}
+                            for _ in range(n - 1)]
+                r = self.req(agent="chatgpt-4", slug=f"override-{n}", topic=f"override-{n}")
+                r["createdAt"] = (slot - dt.timedelta(minutes=5)).isoformat()
+                r["targetSlotIst"] = r["publishAfter"] = slot.isoformat()
+                q.write_json(self.source, self.old)
+                if n <= 4:
+                    self.assertIsNotNone(q.apply_candidate(self.root, r, r["agent"], r["id"],
+                        slot, self.old, self.log, self.cfg, self.apply, self.check))
+                else:
+                    with self.assertRaises(q.RequestHold) as ctx:
+                        q.apply_candidate(self.root, r, r["agent"], r["id"], slot, self.old,
+                            self.log, self.cfg, self.apply, self.check)
+                    self.assertEqual(ctx.exception.code, "SLOT_ALREADY_PUBLISHED")
+
+    def test_ambiguous_or_invalid_slot_override_fails_closed(self):
+        newsroom = q.read_json(self.root / "data/newsroom_config.json")
+        slot = dt.datetime(2027, 1, 1, 15, 0, tzinfo=q.IST)
+        override = newsroom["schedule"]["slotOverrides"][0]
+        override["maxPostsPerSlot"] = True
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-4", slot), 2)
+        override["maxPostsPerSlot"] = 100
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-4", slot), 2)
+        override["maxPostsPerSlot"] = 4
+        newsroom["schedule"]["slotOverrides"].append(override.copy())
+        self.assertEqual(q.slot_limit(newsroom, "chatgpt-4", slot), 2)
+
     def test_due_recovery_day_and_window(self):
         r=self.req(agent="chatgpt-1")
         slot=dt.datetime(2026,12,29,12,0,tzinfo=q.IST)
