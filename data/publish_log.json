@@ -1244,5 +1244,18 @@
     "queueRequest": "172246a0-bb1e-4bc8-aacd-f47dda9b6191",
     "queueSha": "34ae4a2518efb42ccf0f7593cf5d3bf37c010f45",
     "queueSlot": "2027-01-01T08:00:00+05:30"
+  },
+  {
+    "date": "2027-01-01",
+    "timestampIst": "2027-01-01T08:35:46.932189+05:30",
+    "status": "published",
+    "slug": "namaste-scheme-ludhiana-january-2027-sanitation-worker-benefits",
+    "category": "Govt Schemes",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-3",
+    "queueTopic": "namaste-sanitation-worker-welfare-ludhiana-january-1-2027",
+    "queueRequest": "50510995-4f4b-4fb2-95cc-d05a5ed2cdf9",
+    "queueSha": "d32dccd4233b4325ca7c692b897c0e428c228741",
+    "queueSlot": "2027-01-01T08:00:00+05:30"
   }
 ]
