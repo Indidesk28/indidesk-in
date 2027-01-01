@@ -1283,5 +1283,18 @@
     "queueRequest": "03eead41-0d55-4d6d-87b7-595bb62c0271",
     "queueSha": "d79192d6047fc215565d8ed8116dbe812f74a1a5",
     "queueSlot": "2027-01-01T15:00:00+05:30"
+  },
+  {
+    "date": "2027-01-01",
+    "timestampIst": "2027-01-01T15:16:42.292525+05:30",
+    "status": "published",
+    "slug": "national-anti-doping-amendment-act-2026-presidential-assent",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-4",
+    "queueTopic": "national-anti-doping-amendment-presidential-assent-december-31-2026",
+    "queueRequest": "aaf8328e-f183-46ab-9533-b99a49145a2e",
+    "queueSha": "870cf9aea73111fca841323ff696d87546d6b8d8",
+    "queueSlot": "2027-01-01T15:00:00+05:30"
   }
 ]
