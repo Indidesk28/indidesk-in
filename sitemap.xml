@@ -260,6 +260,15 @@
   <url><loc>https://indidesk.in/calculators/financial-health/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://indidesk.in/calculators/percentage/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url>
+    <loc>https://indidesk.in/article/rbi-non-food-bank-credit-growth-november-2026/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://indidesk.in/assets/thumbs/rbi-non-food-bank-credit-growth-november-2026.webp</image:loc>
+      <image:title>RBI: Non-Food Bank Credit Growth Reaches 20.1% in November</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/rozgar-mela-january-2-2027-71000-appointment-letters/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
@@ -1276,7 +1285,7 @@
       <image:title>How Smart Home Loan Prepayments Can Cut Years Off Your Tenure &amp; Save Lakhs</image:title>
     </image:image>
   </url>
-  <url><loc>https://indidesk.in/finance/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
+  <url><loc>https://indidesk.in/finance/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/news/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/politics/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://indidesk.in/technology/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>

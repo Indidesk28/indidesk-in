@@ -1192,5 +1192,18 @@
     "queueRequest": "a43e81d2-1d65-4b4e-91fa-7c8e1b0539d2",
     "queueSha": "7f99d7580bbbc5f3100ed37e1c823d8b08447fc0",
     "queueSlot": "2027-01-01T06:00:00+05:30"
+  },
+  {
+    "date": "2027-01-01",
+    "timestampIst": "2027-01-01T06:15:05.390310+05:30",
+    "status": "published",
+    "slug": "rbi-non-food-bank-credit-growth-november-2026",
+    "category": "Finance",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-1",
+    "queueTopic": "rbi-sectoral-deployment-bank-credit-november-2026",
+    "queueRequest": "d3e2cb56-9f49-4e97-8d22-f3d54ebaf716",
+    "queueSha": "a8bcc6833583b21bce9f42f1d004d0202d1de2b9",
+    "queueSlot": "2027-01-01T06:00:00+05:30"
   }
 ]
