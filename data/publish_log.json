@@ -1205,5 +1205,18 @@
     "queueRequest": "d3e2cb56-9f49-4e97-8d22-f3d54ebaf716",
     "queueSha": "a8bcc6833583b21bce9f42f1d004d0202d1de2b9",
     "queueSlot": "2027-01-01T06:00:00+05:30"
+  },
+  {
+    "date": "2027-01-01",
+    "timestampIst": "2027-01-01T07:24:51.971329+05:30",
+    "status": "published",
+    "slug": "government-of-india-calendar-2027-twelve-development-themes",
+    "category": "News",
+    "postRole": "queue",
+    "queueAgent": "chatgpt-2",
+    "queueTopic": "government-of-india-calendar-2027-unveiled-december-31",
+    "queueRequest": "ff456e04-3144-400d-9aef-b446baabcc78",
+    "queueSha": "b7ecc8eabeb4f504d35b062700bb493c4c8cb324",
+    "queueSlot": "2027-01-01T07:00:00+05:30"
   }
 ]
