@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currency Converter – USD to INR &amp; Exchange Rates | IndiDesk.in</title>
+<meta name="description" content="Convert Indian rupees, US dollars, euros, pounds, UAE dirhams and other currencies using the latest available reference rates. Free bilingual currency converter.">
+<link rel="canonical" href="https://indidesk.in/currency-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IndiDesk.in">
+<meta property="og:title" content="Currency Converter – USD to INR &amp; Exchange Rates">
+<meta property="og:description" content="Convert INR, USD, EUR, GBP, AED and more using dated reference exchange rates.">
+<meta property="og:url" content="https://indidesk.in/currency-converter/">
+<meta property="og:image" content="https://indidesk.in/assets/indidesk-og.jpg">
+<meta name="theme-color" content="#101D35">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/inr-words.css">
+<link rel="stylesheet" href="/assets/currency-converter.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://indidesk.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://indidesk.in/calculators/"},{"@type":"ListItem","position":3,"name":"Currency Converter","item":"https://indidesk.in/currency-converter/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Converter","url":"https://indidesk.in/currency-converter/","description":"Convert currencies with the latest available reference exchange rates, including USD to INR and INR to USD.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":["en-IN","hi-IN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head>
+<body>
+<div id="site-header-mount"></div>
+<main class="currency-wrap fx-wrap">
+<nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">IndiDesk.in</a> / <a href="/calculators/" data-en="Calculators" data-hi="कैलकुलेटर">Calculators</a></nav>
+<article class="currency-tool fx-tool" id="fx-tool">
+<div class="fx-head">
+  <div><p class="fx-kicker" data-en="Finance tools" data-hi="वित्तीय टूल">Finance tools</p><h1 data-en="Currency Converter" data-hi="मुद्रा कन्वर्टर">Currency Converter</h1><p class="fx-intro" data-en="Convert between Indian rupees and international currencies using the latest available reference exchange rates." data-hi="नवीनतम उपलब्ध संदर्भ विनिमय दरों से भारतीय रुपये और विदेशी मुद्राओं को बदलें।">Convert between Indian rupees and international currencies using the latest available reference exchange rates.</p></div>
+  <div class="currency-switch fx-langs" role="group" aria-label="Language"><button data-lang-btn="en" type="button" aria-pressed="true">English</button><button data-lang-btn="hi" type="button" aria-pressed="false">हिंदी</button></div>
+</div>
+<form id="fx-form" novalidate>
+  <label for="fx-amount" data-en="Amount" data-hi="राशि">Amount</label>
+  <input id="fx-amount" type="number" inputmode="decimal" min="0" max="1000000000000" step="any" value="100" required autocomplete="off">
+  <div class="fx-pair">
+    <div><label for="fx-from" data-en="From" data-hi="से">From</label><select id="fx-from" aria-label="From currency"><option value="USD" selected>USD — US Dollar</option><option value="INR">INR — Indian Rupee</option></select></div>
+    <button id="fx-swap" class="fx-swap" type="button" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+    <div><label for="fx-to" data-en="To" data-hi="में">To</label><select id="fx-to" aria-label="To currency"><option value="INR" selected>INR — Indian Rupee</option><option value="USD">USD — US Dollar</option></select></div>
+  </div>
+  <div class="fx-quick" role="group" aria-label="Popular currency pairs">
+    <button type="button" data-fx-pair="USD-INR">USD → INR</button>
+    <button type="button" data-fx-pair="INR-USD">INR → USD</button>
+    <button type="button" data-fx-pair="AED-INR">AED → INR</button>
+    <button type="button" data-fx-pair="EUR-INR">EUR → INR</button>
+    <button type="button" data-fx-pair="GBP-INR">GBP → INR</button>
+  </div>
+  <div class="fx-result" aria-busy="false" id="fx-result-box">
+    <p class="fx-result-label" data-en="Estimated converted amount" data-hi="अनुमानित बदली गई राशि">Estimated converted amount</p>
+    <output id="fx-result" for="fx-amount fx-from fx-to" aria-live="polite">—</output>
+    <p class="fx-rate" id="fx-rate"></p>
+    <p class="fx-date" id="fx-date"></p>
+  </div>
+  <div class="fx-actions">
+    <button type="submit" id="fx-refresh" data-en="Refresh rate" data-hi="दर अपडेट करें">Refresh rate</button>
+    <button type="button" id="fx-copy" disabled data-en="Copy result" data-hi="परिणाम कॉपी करें">Copy result</button>
+  </div>
+  <p id="fx-status" role="status" aria-live="polite" class="fx-status"></p>
+</form>
+<p class="fx-source"><span data-en="Rate source:" data-hi="दर स्रोत:">Rate source:</span> <a href="https://frankfurter.dev/">Frankfurter</a> · <span data-en="Reference rates, not real-time trading quotes. Rates may be from the latest business day. Bank and money-transfer charges are not included." data-hi="ये संदर्भ दरें हैं, रियल-टाइम ट्रेडिंग दरें नहीं। दरें नवीनतम कार्यदिवस की हो सकती हैं। बैंक और मनी ट्रांसफर शुल्क शामिल नहीं हैं।">Reference rates, not real-time trading quotes. Rates may be from the latest business day. Bank and money-transfer charges are not included.</span></p>
+<noscript><p>Enable JavaScript to fetch exchange rates. मुद्रा दरों के लिए JavaScript चालू करें।</p></noscript>
+<section class="fx-guide">
+<h2 data-en="How to use the currency converter" data-hi="मुद्रा कन्वर्टर का इस्तेमाल कैसे करें?">How to use the currency converter</h2>
+<ol><li data-en="Enter the amount you want to convert." data-hi="जिस राशि को बदलना है, उसे दर्ज करें।">Enter the amount you want to convert.</li><li data-en="Choose the currency you have and the currency you want." data-hi="मूल मुद्रा और इच्छित मुद्रा चुनें।">Choose the currency you have and the currency you want.</li><li data-en="Review the estimated amount, exchange rate and rate date. Use the swap button to reverse the pair." data-hi="अनुमानित राशि, विनिमय दर और दर की तारीख देखें। स्वैप बटन से मुद्रा जोड़ी बदलें।">Review the estimated amount, exchange rate and rate date. Use the swap button to reverse the pair.</li></ol>
+<h2 data-en="How exchange-rate conversion works" data-hi="विनिमय दर से गणना कैसे होती है?">How exchange-rate conversion works</h2>
+<p data-en="Converted amount = original amount × exchange rate. For example, at a purely illustrative rate of 1 USD = 85 INR, 100 USD would equal ₹8,500. This is an example, not today's rate." data-hi="बदली हुई राशि = मूल राशि × विनिमय दर। केवल उदाहरण के लिए, यदि 1 USD = 85 INR हो तो 100 USD = ₹8,500 होंगे। यह आज की दर नहीं है।">Converted amount = original amount × exchange rate. For example, at a purely illustrative rate of 1 USD = 85 INR, 100 USD would equal ₹8,500. This is an example, not today's rate.</p>
+<h2 data-en="Frequently asked questions" data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently asked questions</h2>
+<h3 data-en="Are the exchange rates live trading rates?" data-hi="क्या ये रियल-टाइम ट्रेडिंग दरें हैं?">Are the exchange rates live trading rates?</h3><p data-en="No. The converter requests the latest available published reference rate. Its date is shown beside the conversion; weekends and holidays can delay new rates." data-hi="नहीं। कन्वर्टर नवीनतम उपलब्ध प्रकाशित संदर्भ दर लेता है। गणना के साथ दर की तारीख दिखाई जाती है; सप्ताहांत और छुट्टियों में नई दर देर से मिल सकती है।">No. The converter requests the latest available published reference rate. Its date is shown beside the conversion; weekends and holidays can delay new rates.</p>
+<h3 data-en="Will my bank give me this exact amount?" data-hi="क्या बैंक यही राशि देगा?">Will my bank give me this exact amount?</h3><p data-en="Not necessarily. Banks, card networks and remittance services may apply their own exchange rates, spreads, taxes and fees. Confirm the final amount with your provider." data-hi="ज़रूरी नहीं। बैंक, कार्ड नेटवर्क और रेमिटेंस सेवाएँ अपनी विनिमय दर, मार्जिन, कर और शुल्क लगा सकती हैं। अंतिम राशि अपने सेवा प्रदाता से जाँचें।">Not necessarily. Banks, card networks and remittance services may apply their own exchange rates, spreads, taxes and fees. Confirm the final amount with your provider.</p>
+<h3 data-en="Is my entered amount sent to the rate provider?" data-hi="क्या मेरी दर्ज राशि दर प्रदाता को भेजी जाती है?">Is my entered amount sent to the rate provider?</h3><p data-en="The conversion runs in your browser. Only the selected currency codes are used to request a rate." data-hi="गणना आपके ब्राउज़र में होती है। दर के अनुरोध में केवल चुनी गई मुद्राओं के कोड इस्तेमाल होते हैं।">The conversion runs in your browser. Only the selected currency codes are used to request a rate.</p>
+</section>
+<p class="fx-related"><a href="/calculators/" data-en="All calculators" data-hi="सभी कैलकुलेटर">All calculators</a> · <a href="/inr-to-words/" data-en="INR to words" data-hi="रुपये से शब्द">INR to words</a> · <a href="/gst-calculator/" data-en="GST calculator" data-hi="GST कैलकुलेटर">GST calculator</a></p>
+</article>
+</main>
+<div id="site-footer-mount"></div>
+<script src="/assets/site.js"></script>
+<script src="/assets/currency-converter.js"></script>
+</body>
+</html>
