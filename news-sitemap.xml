@@ -539,15 +539,4 @@
       <news:title>RBI Financial Stability Report: Bank Stress Tests Explained</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://indidesk.in/article/mission-mausam-india-54-weather-radars-10100-rain-gauges-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T07:42:25.167257+05:30</news:publication_date>
-      <news:title>Mission Mausam: India Now Has 54 Operational Weather Radars</news:title>
-    </news:news>
-  </url>
 </urlset>

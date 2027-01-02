@@ -333,12 +333,27 @@ def build_astro_page(posts: list[dict]) -> None:
             '<p id="astro-empty-msg">No Astro articles published yet. Explore the 12 zodiac signs above or check back soon.</p>'
             '<a href="/">Back to Home</a></div>'
         )
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_astro_suite
+    tools_section = (
+        '<div class="col-head" style="margin-bottom:12px;">'
+        '<h2 style="margin:0;font-size:19px;">Free Vedic Astro Tools</h2>'
+        '<span class="col-more">100% browser-based · Private</span>'
+        '</div>'
+        + build_astro_suite.tools_grid_html()
+        + '<div class="col-head" style="margin:18px 0 12px;">'
+        '<h2 style="margin:0;font-size:19px;">12 Zodiac Signs (Rashifal)</h2>'
+        '<span class="col-more">Daily · Weekly · Monthly</span>'
+        '</div>'
+    )
     astro_main = (
         '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/" data-i18n="nav_home">Home</a><span>›</span><span>Astro</span></nav>'
         '<section class="astro-hero">'
         '<h1 id="astro-heading">Astrology &amp; Horoscope (Rashifal)</h1>'
-        '<p id="astro-sub">Traditional zodiac profiles and general daily, weekly, and monthly themes in English and Hindi.</p>'
+        '<p id="astro-sub">Free Janam Kundli, 36-Guna Kundli Matching, Baby Name Letters, Daily Panchang, and bilingual 12-zodiac themes.</p>'
         '</section>'
+        + tools_section +
         '<div class="astro-tabs" role="group" aria-label="Rashifal period">'
         '<button type="button" class="astro-tab-btn active" data-astro-period="daily" aria-pressed="true">Daily</button>'
         '<button type="button" class="astro-tab-btn" data-astro-period="weekly" aria-pressed="false">Weekly</button>'
@@ -1274,6 +1289,11 @@ def build_sitemap(posts: list[dict]) -> None:
             # Membership and article updates determine the section's lastmod.
             lm = max(p.get("updated", p["date"]) for p in matching) if matching else latest_date
             lines.append(f'  <url><loc>{SITE_URL}/{slug}/</loc><lastmod>{lm}</lastmod><priority>0.8</priority></url>')
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_astro_suite
+    for tool_slug in build_astro_suite.ASTRO_TOOL_SLUGS:
+        lines.append(f'  <url><loc>{SITE_URL}/{tool_slug}/</loc><lastmod>{latest_date}</lastmod><priority>0.8</priority></url>')
     for t, prio in TRUST_SLUGS:
         url = f"{SITE_URL}/{t}/"
         lm = file_lastmod(os.path.join(t, "index.html"), latest_date, git_dates, dirty_paths, existing_lastmods, url)
@@ -1379,6 +1399,10 @@ def build_redirects(posts: list[dict]) -> None:
     paths.extend(CALC_SLUGS)
     paths.extend(f"article/{p['slug']}" for p in posts)
     paths.extend(slug for _, (slug, _, _) in CATEGORY_PAGES.items())
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_astro_suite
+    paths.extend(build_astro_suite.ASTRO_TOOL_SLUGS)
     paths.extend(t for t, _ in TRUST_SLUGS)
     seen: set[str] = set()
     lines = [
@@ -1401,6 +1425,7 @@ def main() -> None:
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import build_trust_pages
+    import build_astro_suite
     build_trust_pages.build_all()
     build_public_post_data(posts)
     build_article_pages(posts)
@@ -1409,11 +1434,12 @@ def main() -> None:
     build_jobs_page(posts)
     build_category_pages(posts)
     build_astro_page(posts)
+    build_astro_suite.build_all_astro_tools()
     build_sitemap(posts)
     build_news_sitemap(posts)
     build_feed(posts)
     build_redirects(posts)
-    print(f"Built {len(posts)} static articles (with 16:9 WebP hero, attribution & E-E-A-T graph), 11 bilingual trust pages, v4 homepage, Jobs hub auto-list, category SEO pages, sitemap.xml, news-sitemap.xml, feed.xml, and _redirects.")
+    print(f"Built {len(posts)} static articles (with 16:9 WebP hero, attribution & E-E-A-T graph), 11 bilingual trust pages, v4 homepage, Jobs hub auto-list, category SEO pages, Astro suite (7 tools), sitemap.xml, news-sitemap.xml, feed.xml, and _redirects.")
 
 
 if __name__ == "__main__":
