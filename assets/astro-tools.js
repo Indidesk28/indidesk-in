@@ -509,6 +509,126 @@
     window.addEventListener('indidesk:langchange', renderUI);
   }
 
+  function collectInputSummary(root) {
+    var parts = [];
+    root.querySelectorAll('.astro-form label').forEach(function (lbl) {
+      var ctrl = lbl.querySelector('input, select');
+      if (!ctrl) return;
+      var box = ctrl.closest('[hidden]');
+      if (box) return;
+      var labelText = lbl.firstChild ? lbl.firstChild.textContent.trim() : '';
+      var val = ctrl.tagName === 'SELECT'
+        ? (ctrl.options[ctrl.selectedIndex] ? ctrl.options[ctrl.selectedIndex].text : ctrl.value)
+        : ctrl.value;
+      if (labelText && val) parts.push(labelText + ': ' + val);
+    });
+    return parts.join('  ·  ');
+  }
+
+  function buildPlainReport(root, headerMeta) {
+    var h1 = document.querySelector('.astro-hero h1');
+    var title = h1 ? h1.textContent.trim() : 'IndiDesk Astro Report';
+    var lines = [title, 'IndiDesk.in (' + window.location.href + ')'];
+    if (headerMeta) lines.push(headerMeta);
+    lines.push('---');
+    var res = root.querySelector('.astro-result');
+    if (res) {
+      res.querySelectorAll('.astro-summary-grid > div').forEach(function (card) {
+        var k = card.querySelector('span'), v = card.querySelector('strong');
+        if (k && v) lines.push(k.textContent.trim() + ': ' + v.textContent.trim());
+      });
+      res.querySelectorAll('.astro-score-card').forEach(function (sc) {
+        var txt = sc.innerText.replace(/\s+/g, ' ').trim();
+        if (txt) lines.push(txt);
+      });
+      res.querySelectorAll('.astro-dosha-note p').forEach(function (p) {
+        lines.push('- ' + p.textContent.trim());
+      });
+      res.querySelectorAll('.astro-table tr').forEach(function (tr) {
+        var cells = [];
+        tr.querySelectorAll('th, td').forEach(function (c) { cells.push(c.textContent.trim()); });
+        if (cells.length) lines.push(cells.join(' | '));
+      });
+      res.querySelectorAll('.astro-detail-text').forEach(function (p) {
+        lines.push(p.textContent.trim());
+      });
+    }
+    lines.push('---');
+    lines.push('Note: Traditional, cultural, and informational reading only — not financial, medical, legal, or career advice.');
+    return lines.join('\n');
+  }
+
+  function mountReportActions(root) {
+    if (document.getElementById('astro-report-actions')) return;
+    var printHead = document.createElement('div');
+    printHead.id = 'astro-print-header';
+    printHead.className = 'astro-print-header';
+    var hero = document.querySelector('.astro-hero');
+    if (hero && hero.parentNode) hero.parentNode.insertBefore(printHead, hero);
+
+    var bar = document.createElement('div');
+    bar.id = 'astro-report-actions';
+    bar.className = 'astro-report-actions';
+    root.parentNode.insertBefore(bar, root.nextSibling);
+
+    function syncBarText() {
+      var lang = getLang();
+      bar.innerHTML =
+        '<div class="astro-report-btns">' +
+          '<button type="button" id="astro-pdf-btn" class="astro-btn astro-pdf-btn">' +
+            (lang === 'hi' ? '↓ PDF डाउनलोड / प्रिंट करें' : '↓ Download / Save PDF') +
+          '</button>' +
+          '<button type="button" id="astro-copy-btn" class="astro-btn-sec">' +
+            (lang === 'hi' ? 'रिपोर्ट कॉपी करें' : 'Copy Report') +
+          '</button>' +
+        '</div>' +
+        '<p class="astro-report-hint">' +
+          (lang === 'hi'
+            ? "साफ़ द्विभाषी PDF के लिए प्रिंट विकल्प में 'Save as PDF' चुनें।"
+            : "Choose 'Save as PDF' in the print dialog for a crisp vector PDF (EN/HI).") +
+        '</p>';
+
+      document.getElementById('astro-pdf-btn').addEventListener('click', function () {
+        var meta = collectInputSummary(root);
+        var nowIst = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) + ' IST';
+        var h1 = document.querySelector('.astro-hero h1');
+        printHead.innerHTML =
+          '<div class="astro-ph-top"><strong>IndiDesk<span>.in</span></strong><span>' + esc(nowIst) + '</span></div>' +
+          '<div class="astro-ph-title">' + esc(h1 ? h1.textContent.trim() : 'Vedic Astro Report') + '</div>' +
+          (meta ? '<div class="astro-ph-meta">' + esc(meta) + '</div>' : '');
+        var origTitle = document.title;
+        var slug = (root.getAttribute('data-astro-tool') || 'report');
+        var d = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
+        document.title = 'IndiDesk-' + slug + '-' + d;
+        var restore = function () {
+          document.title = origTitle;
+          window.removeEventListener('afterprint', restore);
+        };
+        window.addEventListener('afterprint', restore);
+        window.print();
+        setTimeout(restore, 1500);
+      });
+
+      document.getElementById('astro-copy-btn').addEventListener('click', function () {
+        var btn = this;
+        var meta = collectInputSummary(root);
+        var txt = buildPlainReport(root, meta);
+        var okLabel = getLang() === 'hi' ? 'कॉपी हो गया ✓' : 'Copied ✓';
+        var origLabel = getLang() === 'hi' ? 'रिपोर्ट कॉपी करें' : 'Copy Report';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            btn.textContent = okLabel;
+            setTimeout(function () { btn.textContent = origLabel; }, 1600);
+          }).catch(function () { window.prompt('Copy report text:', txt); });
+        } else {
+          window.prompt('Copy report text:', txt);
+        }
+      });
+    }
+    syncBarText();
+    window.addEventListener('indidesk:langchange', syncBarText);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var root = document.getElementById('astro-tool-root');
     if (!root) return;
@@ -520,5 +640,6 @@
     else if (kind === 'mangal') initMangal(root);
     else if (kind === 'sade-sati') initSadeSati(root);
     else if (kind === 'panchang') initPanchang(root);
+    mountReportActions(root);
   });
 })();

@@ -282,7 +282,49 @@
           '<div><span>' + u.planet + '</span><strong>' + (lang === 'hi' ? s.planetHi : s.planetEn) + '</strong></div>' +
           '<div><span>' + u.color + '</span><strong>' + (lang === 'hi' ? s.colorHi : s.colorEn) + '</strong></div>' +
           '<div><span>' + u.luckyNum + '</span><strong>' + s.number + '</strong></div>' +
+        '</div>' +
+        '<div class="astro-report-actions astro-detail-actions" style="margin:14px 0 0;">' +
+          '<div class="astro-report-btns">' +
+            '<button type="button" id="rashifal-pdf-btn" class="astro-btn astro-pdf-btn">' + (lang === 'hi' ? '↓ PDF डाउनलोड करें' : '↓ Download / Save PDF') + '</button>' +
+            '<button type="button" id="rashifal-copy-btn" class="astro-btn-sec">' + (lang === 'hi' ? 'कॉपी करें' : 'Copy') + '</button>' +
+          '</div>' +
         '</div>';
+      var pdfBtn = document.getElementById('rashifal-pdf-btn');
+      if (pdfBtn) {
+        pdfBtn.addEventListener('click', function () {
+          var ph = document.getElementById('astro-print-header');
+          if (!ph) {
+            ph = document.createElement('div');
+            ph.id = 'astro-print-header';
+            ph.className = 'astro-print-header';
+            var hero = document.querySelector('.astro-hero');
+            if (hero && hero.parentNode) hero.parentNode.insertBefore(ph, hero);
+          }
+          var nowIst = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) + ' IST';
+          ph.innerHTML =
+            '<div class="astro-ph-top"><strong>IndiDesk<span>.in</span></strong><span>' + nowIst + '</span></div>' +
+            '<div class="astro-ph-title">' + (lang === 'hi' ? s.hi : s.en) + ' — ' + u[period] + ' Rashifal</div>' +
+            '<div class="astro-ph-meta">' + (lang === 'hi' ? s.datesHi : s.datesEn) + '</div>';
+          var orig = document.title;
+          document.title = 'IndiDesk-Rashifal-' + s.id + '-' + period;
+          var restore = function () { document.title = orig; window.removeEventListener('afterprint', restore); };
+          window.addEventListener('afterprint', restore);
+          window.print();
+          setTimeout(restore, 1500);
+        });
+      }
+      var copyBtn = document.getElementById('rashifal-copy-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var txt = (lang === 'hi' ? s.hi : s.en) + ' — ' + u[period] + ' (' + (lang === 'hi' ? s.datesHi : s.datesEn) + ')\n' + s[key] + '\n' + u.element + ': ' + (lang === 'hi' ? s.elementHi : s.elementEn) + ' | ' + u.planet + ': ' + (lang === 'hi' ? s.planetHi : s.planetEn) + ' | ' + u.luckyNum + ': ' + s.number + '\nIndiDesk.in/astro/';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              copyBtn.textContent = lang === 'hi' ? 'कॉपी ✓' : 'Copied ✓';
+              setTimeout(function () { copyBtn.textContent = lang === 'hi' ? 'कॉपी करें' : 'Copy'; }, 1500);
+            });
+          }
+        });
+      }
     }
   }
 
