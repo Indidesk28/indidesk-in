@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/trump-press-conference-iran-campaign-could-last-days-january-2-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T20:54:15.579387+05:30</news:publication_date>
+      <news:title>Trump Press Conference: Iran Campaign Could Last for Days</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/madhya-pradesh-nari-shakti-varsh-2027-jabalpur-women-empowerment/</loc>
     <news:news>
       <news:publication>
@@ -474,25 +485,14 @@
     </news:news>
   </url>
   <url>
-    <loc>https://indidesk.in/article/ap-district-court-recruitment-2027-office-subordinate-1063-vacancies/</loc>
+    <loc>https://indidesk.in/hi/article/trump-press-conference-iran-campaign-could-last-days-january-2-2027/</loc>
     <news:news>
       <news:publication>
         <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
+        <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-31T20:25:34.049785+05:30</news:publication_date>
-      <news:title>AP District Court Recruitment 2027: 1,063 Office Subordinate Vacancies, Apply From January 18</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/puducherry-adb-loan-139-million-water-sanitation-december-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T18:39:23.854265+05:30</news:publication_date>
-      <news:title>Puducherry ADB Loan: India Signs $139.55 Million Deal for Water and Sanitation</news:title>
+      <news:publication_date>2027-01-02T20:54:15.579387+05:30</news:publication_date>
+      <news:title>ट्रंप की प्रेस कॉन्फ्रेंस: ईरान के खिलाफ अभियान कई दिन चल सकता है</news:title>
     </news:news>
   </url>
   <url>
@@ -966,28 +966,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T21:02:28.627755+05:30</news:publication_date>
       <news:title>1 जनवरी 2027 से RBI के ऋण वसूली नियम: उधारकर्ताओं को क्या जानना चाहिए</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/hi/article/ap-district-court-recruitment-2027-office-subordinate-1063-vacancies/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T20:25:34.049785+05:30</news:publication_date>
-      <news:title>आंध्र प्रदेश जिला न्यायालय भर्ती 2027: ऑफिस सबऑर्डिनेट के 1,063 पद, 18 जनवरी से आवेदन</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/hi/article/puducherry-adb-loan-139-million-water-sanitation-december-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T18:39:23.854265+05:30</news:publication_date>
-      <news:title>पुडुचेरी के लिए ADB का 139.55 मिलियन डॉलर का ऋण: जल और सीवेज सेवाओं में सुधार की योजना</news:title>
     </news:news>
   </url>
 </urlset>
