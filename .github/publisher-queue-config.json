@@ -1,7 +1,7 @@
 {
   "enabled": false,
   "timezone": "Asia/Kolkata",
-  "dailyLimit": 3,
+  "dailyLimit": null,
   "batchLimit": 1,
   "agentLimits": {
     "chatgpt-1": 0,
