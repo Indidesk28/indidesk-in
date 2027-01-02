@@ -1,5 +1,65 @@
 [
   {
+    "slug": "gst-calculator-inclusive-exclusive-invoice-price-example",
+    "category": "Finance",
+    "labels": [
+      "Finance",
+      "Calculators",
+      "GST"
+    ],
+    "title": {
+      "en": "GST Calculator: Inclusive vs Exclusive Prices With Examples",
+      "hi": "GST कैलकुलेटर: टैक्स सहित और टैक्स रहित कीमत की गणना"
+    },
+    "excerpt": {
+      "en": "Find the tax amount and invoice total when GST is added to a price or already included in it, using an illustrative 18% rate.",
+      "hi": "18% की उदाहरणात्मक दर पर जानें कि कीमत में GST जोड़ना और पहले से शामिल GST निकालना कैसे अलग है।"
+    },
+    "seoTitle": "GST Calculator: Inclusive vs Exclusive Price Explained",
+    "seoTitleHi": "GST कैलकुलेटर: टैक्स सहित और टैक्स रहित कीमत",
+    "metaDescription": "Calculate GST on exclusive prices and extract included GST from invoice totals. See worked examples at an illustrative 18% rate and avoid common mistakes.",
+    "metaDescriptionHi": "टैक्स रहित कीमत में GST जोड़ें और टैक्स सहित कीमत से GST निकालें। 18% की उदाहरणात्मक दर से दोनों गणनाओं का अंतर समझें।",
+    "primaryKeyword": "GST calculator",
+    "keywords": [
+      "GST calculator",
+      "GST inclusive price",
+      "GST exclusive price",
+      "GST invoice calculation",
+      "reverse GST calculation"
+    ],
+    "thumbAlt": "AI illustration of a calculator, shopping receipts, invoice and Indian rupee coins",
+    "thumbAltHi": "कैलकुलेटर, बिल, रसीद और रुपये के सिक्कों का AI चित्र",
+    "faqs": [
+      {
+        "q": "How do I calculate GST included in ₹1,180 at 18%?",
+        "a": "Divide ₹1,180 by 1.18 to obtain ₹1,000 before tax. The included GST is ₹180."
+      },
+      {
+        "q": "Is 18% always the correct GST rate?",
+        "a": "No. It is an illustrative rate here. Check the rate and treatment applicable to the particular supply."
+      },
+      {
+        "q": "Can I calculate GST by subtracting 18% of an inclusive price?",
+        "a": "No. Divide by 1.18 for the taxable base at 18%; the difference is included tax."
+      }
+    ],
+    "body": {
+      "en": "<p>The same amount on a bill can mean two different things: a taxable value to which GST must be added, or a final price that already includes GST. Selecting the correct mode in IndiDesk's <a href=\"/gst-calculator/\">GST Calculator</a> helps avoid a calculation error.</p><h2>GST-exclusive price: add the tax</h2><p>Suppose the taxable value is ₹1,000 and the applicable combined GST rate in this example is 18%. GST = taxable value × rate ÷ 100 = ₹180. The total invoice price is ₹1,180. More generally, for a base P and percentage rate R, the total is P × (1 + R/100).</p><h2>GST-inclusive price: extract the tax</h2><p>If the stated price is ₹1,180 including the same 18% GST, the pre-tax value is ₹1,180 ÷ 1.18 = ₹1,000, and the included GST is ₹180. Simply calculating 18% of ₹1,180 would produce ₹212.40, which is not the included tax. The correct reverse calculation is tax = inclusive amount × R ÷ (100 + R).</p><table><thead><tr><th>Input mode</th><th>Input amount</th><th>Taxable value</th><th>GST</th><th>Total</th></tr></thead><tbody><tr><td>Exclusive</td><td>₹2,000</td><td>₹2,000</td><td>₹360</td><td>₹2,360</td></tr><tr><td>Inclusive</td><td>₹2,000</td><td>₹1,694.92</td><td>₹305.08</td><td>₹2,000</td></tr></tbody></table><p>Both rows use an illustrative 18% rate and round amounts to two decimal places. No other tax, levy or adjustment is assumed. The same starting number produces different tax amounts because the input represents a different part of the invoice.</p><h2>Which calculation should you choose?</h2><ul><li>If the amount is stated before GST, use the <a href=\"/calculators/gst-exclusive/\">GST-exclusive calculator</a>.</li><li>If the amount quoted already includes GST, use the <a href=\"/calculators/gst-inclusive/\">GST-inclusive calculator</a>.</li><li>Use the actual applicable rate for the item or service, rather than assuming 18% applies to everything.</li></ul><h2>Verify tax treatment before invoicing</h2><p>The calculation only performs the arithmetic. It does not decide whether a supply is taxable or determine classification, place of supply, exemptions, discounts or additional levies. For a standard supply with an 18% combined rate split equally into CGST and SGST, ₹180 of tax would be ₹90 each; where IGST at that rate is applicable, the ₹180 would be IGST instead. Check the applicable rules and official rates. The reverse-tax approach is described in Rule 35 of the <a href=\"https://cbic-gst.gov.in/pdf/01012022-CGST-Rules-2017-amended_Part-A.pdf\">CBIC's CGST Rules compilation</a>; consult the current official provisions for filing or invoices. This example is educational, not tax advice.</p><h2>Frequently asked questions</h2><h3>How do I calculate GST included in ₹1,180 at 18%?</h3><p>Divide ₹1,180 by 1.18 to obtain ₹1,000 before tax. The included GST is ₹180.</p><h3>Is 18% always the correct GST rate?</h3><p>No. It is an illustrative rate here. Check the rate and treatment applicable to the particular supply.</p><h3>Can I calculate GST by subtracting 18% of an inclusive price?</h3><p>No. Divide by 1.18 for the taxable base at 18%; the difference is included tax.</p><span data-admin-request=\"ecff7636-8ffb-4bea-a893-ab08e12208dc\" hidden></span>",
+      "hi": "<p>बिल में लिखी एक ही राशि दो अलग अर्थ रख सकती है: GST से पहले की कीमत या GST सहित अंतिम कीमत। सही विकल्प चुनने के लिए IndiDesk के <a href=\"/gst-calculator/\">GST कैलकुलेटर</a> का इस्तेमाल करें।</p><h2>टैक्स रहित कीमत में GST जोड़ना</h2><p>मान लें टैक्स योग्य कीमत ₹1,000 है और उदाहरण में कुल GST दर 18% है। GST = कीमत × दर ÷ 100 = ₹180। अंतिम बिल ₹1,180 होगा। P मूल कीमत और R प्रतिशत दर होने पर कुल राशि P × (1 + R/100) है।</p><h2>टैक्स सहित कीमत से GST निकालना</h2><p>यदि ₹1,180 की कीमत में 18% GST पहले से शामिल है, तो मूल कीमत ₹1,180 ÷ 1.18 = ₹1,000 है। शामिल GST ₹180 है। सीधे ₹1,180 का 18% निकालने पर ₹212.40 आएगा, जो शामिल टैक्स नहीं है। सही गणना: टैक्स = टैक्स सहित राशि × R ÷ (100 + R)।</p><table><thead><tr><th>प्रकार</th><th>भरी गई राशि</th><th>मूल कीमत</th><th>GST</th><th>कुल</th></tr></thead><tbody><tr><td>GST रहित</td><td>₹2,000</td><td>₹2,000</td><td>₹360</td><td>₹2,360</td></tr><tr><td>GST सहित</td><td>₹2,000</td><td>₹1,694.92</td><td>₹305.08</td><td>₹2,000</td></tr></tbody></table><p>दोनों उदाहरणों में 18% की उदाहरणात्मक दर है और राशि दो दशमलव तक राउंड की गई है। अन्य कर या समायोजन नहीं माने गए हैं। समान इनपुट से अलग टैक्स आता है क्योंकि बिल के अलग हिस्से की गणना हो रही है।</p><h2>कौन सा कैलकुलेटर चुनें?</h2><ul><li>GST से पहले की कीमत है तो <a href=\"/calculators/gst-exclusive/\">GST रहित कैलकुलेटर</a> चुनें।</li><li>कीमत में GST शामिल है तो <a href=\"/calculators/gst-inclusive/\">GST सहित कैलकुलेटर</a> चुनें।</li><li>हर सामान या सेवा पर 18% न मानें; वास्तविक दर भरें।</li></ul><h2>बिल बनाने से पहले नियम देखें</h2><p>यह गणना सिर्फ अंकगणित करती है। इससे आपूर्ति की टैक्स योग्यता, वर्गीकरण, आपूर्ति का स्थान, छूट या अन्य कर तय नहीं होते। 18% की दर को CGST और SGST में समान बाँटने पर ₹180 के टैक्स में दोनों ₹90 होंगे; जहाँ उसी दर पर IGST लागू है, ₹180 IGST होगा। लागू नियम और आधिकारिक दरें देखें। रिवर्स गणना <a href=\"https://cbic-gst.gov.in/pdf/01012022-CGST-Rules-2017-amended_Part-A.pdf\">CBIC के CGST नियमों की संहिता</a> में नियम 35 में समझाई गई है। बिल या रिटर्न के लिए वर्तमान आधिकारिक प्रावधान देखें। यह शैक्षिक उदाहरण है, कर सलाह नहीं।</p>"
+    },
+    "readTime": "4 min read",
+    "isNews": false,
+    "thumb": "/assets/thumbs/gst-calculator-inclusive-exclusive-invoice-price-example.webp",
+    "thumbIsAiGenerated": true,
+    "thumbIsLicensedPhoto": false,
+    "editorialApproved": true,
+    "adminRequestId": "ecff7636-8ffb-4bea-a893-ab08e12208dc",
+    "date": "2027-01-02",
+    "updated": "2027-01-02",
+    "publishedAt": "2027-01-02T12:02:16.985005+05:30",
+    "modifiedAt": "2027-01-02T12:02:16.985005+05:30"
+  },
+  {
     "slug": "fd-calculator-one-lakh-maturity-quarterly-compounding",
     "category": "Finance",
     "labels": [
