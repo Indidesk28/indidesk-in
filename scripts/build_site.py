@@ -134,6 +134,7 @@ CALC_SLUGS = [
     "inflation-calculator",
     "inr-to-words",
     "words-to-inr",
+    "currency-converter",
 ]
 # Standalone general calculators are generated separately; leave the news builder's article logic unchanged.
 with open(os.path.join(ROOT, "calculators", "standalone-slugs.json"), encoding="utf-8") as calc_registry:

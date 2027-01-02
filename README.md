@@ -6,8 +6,8 @@ Static bilingual (English & Hindi) website for **https://indidesk.in**, deployed
 - `/` — Broadsheet homepage (`Breaking` ticker, pre-rendered Lead Story, Top Headlines, 4 color-coded bands, `In Focus`, `Quick Desk`)
 - `/article/<slug>/` — Pre-rendered static HTML article pages (with `NewsArticle`/`Article` & `BreadcrumbList` JSON-LD, OpenGraph/Twitter tags, and instant EN/HI switching)
 - `/article/` — Legacy `?slug=` redirector + full static article directory (`noindex,follow`)
-- `/calculators/` — **Bilingual calculator hub with 257 calculator URLs** (19 established calculator routes and 238 standalone calculator routes)
-- `/<tool>-calculator/` — 19 established calculator routes, including both INR word converters (`WebApplication` & `FAQPage` JSON-LD)
+- `/calculators/` — **Bilingual calculator hub with 258 calculator URLs** (20 established calculator routes and 238 standalone calculator routes)
+- `/<tool>-calculator/` — 20 established calculator routes, including the currency converter and both INR word converters (`WebApplication` & `FAQPage` JSON-LD)
 - `/calculators/<slug>/` — 238 generated standalone calculator pages, with their registry in `calculators/standalone-slugs.json`.
 - `/category/?label=...` — Category & combined article + calculator search viewer (`noindex,follow`)
 - `/about/`, `/contact/`, `/editorial-policy/`, `/privacy-policy/`, `/disclaimer/`, `/terms/` — AdSense-ready trust & legal pages

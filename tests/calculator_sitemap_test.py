@@ -17,7 +17,7 @@ def locations(file):
     return set(urls)
 expected = {"https://indidesk.in/" + slug + "/" for slug in builder.CALC_SLUGS}
 assert len(slugs) == 238
-assert len(builder.CALC_SLUGS) == 257
+assert len(builder.CALC_SLUGS) == 258
 assert expected <= locations(root / "sitemap.xml")
 for slug in slugs:
     assert (root / "calculators" / slug / "index.html").is_file()
@@ -28,4 +28,4 @@ with tempfile.TemporaryDirectory() as temp:
     urls = locations(Path(temp) / "sitemap.xml")
     assert expected <= urls
     assert "https://indidesk.in/article/test-article/" in urls
-print("Sitemap generator: 257 calculator routes, no duplicates, article fixture retained.")
+print("Sitemap generator: 258 calculator routes, no duplicates, article fixture retained.")
