@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {codes,amountValue,rateURL,validateRate,convert}=require('../assets/currency-converter.js');
+assert.equal(new Set(codes).size,codes.length);
+assert.equal(amountValue('0'),0);
+assert.equal(amountValue('12.5'),12.5);
+for(const raw of ['', ' ', '-1', 'Infinity', '1000000000001', 'x'])assert.equal(amountValue(raw),null);
+assert.equal(rateURL('USD','INR'),'https://api.frankfurter.dev/v2/rate/USD/INR');
+assert.throws(()=>rateURL('USD','X/INR'));
+assert.equal(convert(100,85),8500);
+assert.equal(convert(0,85),0);
+assert.equal(convert(100,1),100);
+assert.equal(convert(100,0),null);
+const row={base:'USD',quote:'INR',rate:85,date:'2027-01-01'};
+assert.deepEqual(validateRate(row,'USD','INR'),row);
+for(const bad of [{...row,rate:0},{...row,quote:'EUR'},{...row,date:'2027-02-30'},{...row,date:'not a date'}])assert.throws(()=>validateRate(bad,'USD','INR'));
+console.log('Currency converter math, validation, URL and source-date tests passed.');
