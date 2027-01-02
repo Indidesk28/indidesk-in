@@ -1385,5 +1385,14 @@
     "publishedAt": "2027-01-02T08:40:53.095626+05:30",
     "isNews": true,
     "queueAgent": "antigravity"
+  },
+  {
+    "slug": "us-israel-strikes-iran-january-2027-air-india-gulf-alerts",
+    "category": "News",
+    "title": "U.S.-Israel Launch Fresh Strikes on Iran (Jan 2, 2027): Gulf Alerts, Air India Reroutes & Oil Risk Watch",
+    "date": "2027-01-02",
+    "publishedAt": "2027-01-02T08:46:23.280843+05:30",
+    "isNews": true,
+    "queueAgent": "antigravity"
   }
 ]
