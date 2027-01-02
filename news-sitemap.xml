@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/hssc-tgt-recruitment-2027-1470-teacher-vacancies/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T10:21:14.969996+05:30</news:publication_date>
+      <news:title>HSSC TGT Recruitment 2027: 1,470 Teaching Posts, Apply From January 11</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/us-israel-strikes-iran-january-2027-air-india-gulf-alerts/</loc>
     <news:news>
       <news:publication>
@@ -559,17 +570,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T10:39:35.317260+05:30</news:publication_date>
       <news:title>Small Savings Interest Rates Jan–Mar 2027 (Q4 FY 26-27): PPF, SSY, SCSS &amp; NSC Review</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/upi-sms-alert-rules-january-1-2027-banking-changes/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T10:04:51.386088+05:30</news:publication_date>
-      <news:title>UPI SMS Alert Rules From January 1, 2027: What Changes for Bank Customers</news:title>
     </news:news>
   </url>
 </urlset>
