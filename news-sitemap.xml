@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/iran-news-pm-modi-indian-citizens-safety-west-asia-january-2-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T14:09:18.097033+05:30</news:publication_date>
+      <news:title>Iran News: PM Modi Calls for Restraint, Puts Indians&#x27; Safety First</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/al-nassr-vs-al-hilal-2027-result-ronaldo-saudi-pro-league/</loc>
     <news:news>
       <news:publication>
@@ -504,17 +515,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T14:24:12.623830+05:30</news:publication_date>
       <news:title>School Education Review 2026: 78 New Kendriya Vidyalayas, APAAR and NCERT Updates</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/article/ecms-electronics-component-scheme-81755-direct-jobs-december-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T14:06:56.337232+05:30</news:publication_date>
-      <news:title>ECMS Electronics Scheme: 81,755 Direct Jobs Projected, Segment D Deadlines Explained</news:title>
     </news:news>
   </url>
 </urlset>
