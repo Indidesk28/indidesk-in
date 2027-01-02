@@ -11,6 +11,16 @@ from lxml import html as lh, etree
 SITE = "https://indidesk.in"
 MARK = re.compile(r'<!-- locale-links:start -->.*?<!-- locale-links:end -->\n?', re.S)
 HI_CATS = {'News':'ख़बरें','India':'भारत','Politics':'राजनीति','Finance':'वित्त','Tech':'प्रौद्योगिकी','Jobs':'सरकारी नौकरियाँ','Govt Schemes':'सरकारी योजनाएँ','Sports':'खेल','Entertainment':'मनोरंजन','Astro':'ज्योतिष','Health':'स्वास्थ्य','Calculators':'कैलकुलेटर'}
+HI_CATS.update({'Calculators': 'कैलकुलेटर', 'Agriculture': 'कृषि', 'Banking': 'बैंकिंग', 'Business': 'व्यापार', 'Defence': 'रक्षा', 'Disaster Relief': 'आपदा राहत', 'Economy': 'अर्थव्यवस्था', 'Education': 'शिक्षा', 'Employment': 'रोज़गार', 'Exams': 'परीक्षाएँ', 'Fixed Deposit': 'सावधि जमा', 'Football': 'फुटबॉल', 'Government Assets': 'सरकारी संपत्तियाँ', 'Infrastructure': 'बुनियादी ढाँचा', 'International Relations': 'अंतरराष्ट्रीय संबंध', 'Insurance': 'बीमा', 'Medical Education': 'चिकित्सा शिक्षा', 'Parliament': 'संसद', 'Pension': 'पेंशन', 'Post Office': 'डाकघर', 'Railways': 'रेलवे', 'Recruitment': 'भर्ती', 'Results': 'परिणाम', 'Science': 'विज्ञान', 'Social Welfare': 'सामाजिक कल्याण', 'Space': 'अंतरिक्ष', 'Stock Market': 'शेयर बाज़ार', 'Tax': 'कर', 'Television': 'टेलीविज़न', 'Transport': 'परिवहन', 'Weather': 'मौसम', 'West Asia': 'पश्चिम एशिया', 'Women': 'महिलाएँ', 'World': 'विश्व', 'Bollywood': 'बॉलीवुड', 'Cinema': 'सिनेमा', 'Cricket': 'क्रिकेट', 'Gadgets': 'गैजेट', 'Smartphones': 'स्मार्टफ़ोन', 'Health': 'स्वास्थ्य', 'Water Conservation': 'जल संरक्षण', 'Water Resources': 'जल संसाधन', 'Finance': 'वित्त', 'Technology': 'प्रौद्योगिकी', 'Tech': 'प्रौद्योगिकी', 'Aadhaar': 'आधार', 'Odisha': 'ओडिशा', 'Maharashtra': 'महाराष्ट्र', 'Uttar Pradesh': 'उत्तर प्रदेश', 'Delhi': 'दिल्ली', 'Iran': 'ईरान', 'Karnataka': 'कर्नाटक', 'World Blitz Championship': 'विश्व ब्लिट्ज़ चैंपियनशिप', 'World Rapid Championship': 'विश्व रैपिड चैंपियनशिप'})
+
+def hindi_date(value):
+    names = ('जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर')
+    try:
+        year, month, day = value[:10].split('-')
+        return f"{int(day)} {names[int(month)-1]} {year}"
+    except (ValueError, IndexError, TypeError):
+        return value
+
 HUBS = {'':'भारत की ख़बरें, वित्त और उपयोगी जानकारी','article':'सभी लेख','news':'ताज़ा ख़बरें','india':'भारत की ख़बरें','politics':'राजनीति और चुनाव','finance':'वित्त और व्यापार','technology':'प्रौद्योगिकी','jobs':'सरकारी नौकरियाँ','government-schemes':'सरकारी योजनाएँ','sports':'खेल','entertainment':'मनोरंजन','astro':'ज्योतिष और राशिफल','health':'स्वास्थ्य और कल्याण'}
 TRUST = ['about','author','editor','ownership','contact','editorial-policy','fact-checking-policy','corrections-policy','advertise','privacy-policy','disclaimer','terms']
 ROOT_NAMES={'inflation-calculator':'मुद्रास्फीति कैलकुलेटर','inr-to-words':'रुपये से शब्द','words-to-inr':'शब्दों से रुपये','currency-converter':'मुद्रा कन्वर्टर'}
@@ -111,6 +121,9 @@ def article_doc(en, p, posts_by_slug, translations, variants, builder):
     metadata(doc,slug,seo,desc,p)
     for id,value in [('id-art-title',title),('id-art-bc-title',title),('id-art-bc-cat',HI_CATS.get(p['category'],p['category'])),('id-art-standfirst',p['excerpt']['hi']),('id-art-read',re.sub('min read|mins read|minutes read','मिनट पढ़ें',p['readTime'],flags=re.I))]:
         settext(first(doc,f'//*[@id="{id}"]'),value)
+    for id in ('id-art-date','id-art-updated'):
+        el=first(doc,f'//*[@id="{id}"]')
+        if el is not None and el.get('datetime'):settext(el,hindi_date(el.get('datetime')))
     body=first(doc,'//*[@id="id-art-body"]')
     newbody,toc=builder.add_toc_to_body(p['body']['hi'])
     # Preserve every source paragraph and link; never fabricate translations of English-only FAQs.
@@ -138,7 +151,7 @@ def article_doc(en, p, posts_by_slug, translations, variants, builder):
     return serialize(doc)
 def simple_hub(slug,title,desc,posts,tools=None):
     links=''.join(f'<a href="{hi_route(s)}">{html.escape(t)}</a> · ' for s,t in NAV)
-    cards=''.join(f'<article class="post-card"><div class="post-card-body"><h2 class="post-card-title"><a href="{hi_route("article/"+p["slug"])}">{html.escape(p["title"]["hi"])}</a></h2><p class="post-card-snippet">{html.escape(p["excerpt"]["hi"])}</p><time datetime="{p["date"]}">{p["date"]}</time></div></article>' for p in posts)
+    cards=''.join(f'<article class="post-card"><div class="post-card-body"><h2 class="post-card-title"><a href="{hi_route("article/"+p["slug"])}">{html.escape(p["title"]["hi"])}</a></h2><p class="post-card-snippet">{html.escape(p["excerpt"]["hi"])}</p><time datetime="{p["date"]}">{hindi_date(p["date"])}</time></div></article>' for p in posts)
     if tools is not None:
         cards=''.join(f'<article class="post-card"><div class="post-card-body"><h2 class="post-card-title"><a href="{hi_route(s)}">{html.escape(t["hi"])}</a></h2><p>{html.escape(t.get("descHi") or "")}</p></div></article>' for s,t in tools.items())
     official=''
@@ -218,6 +231,12 @@ def build(root,posts,calc_slugs,builder):
             localized_links(doc,variants);inject_switch(doc,slug,'hi');hi=serialize(doc)
         elif slug in hubs:
             title=HUBS[slug];matching=posts
+            if slug=='':
+                lead, headlines, _=builder.editorial_selection(posts)
+                if lead:
+                    priority=[lead]+headlines
+                    used={p['slug'] for p in priority}
+                    matching=priority+[p for p in posts if p['slug'] not in used]
             if slug not in ('','article'):
                 label='Jobs' if slug=='jobs' else next(k for k,v in builder.CATEGORY_PAGES.items() if v[0]==slug)
                 matching=builder.category_posts(posts,label)
