@@ -53,7 +53,7 @@ try:
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             visit(page, "/calculators/")
-            expect(page.locator("#ich-directory .ich-tool-btn")).to_have_count(256)
+            expect(page.locator("#ich-directory .ich-tool-btn")).to_have_count(257)
             fit(page)
             screenshot(page, width, "directory")
             page.locator("#ich-search").fill("rectangle area")
