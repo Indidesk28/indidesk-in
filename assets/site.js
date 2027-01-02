@@ -483,6 +483,7 @@
   }
 
   var calcIndex = [
+    { name: 'Currency Converter', nameHi: 'मुद्रा कन्वर्टर', url: '/currency-converter/', kw: 'currency converter exchange rate convert foreign money forex INR USD EUR GBP AED dollar rupee' },
     { name: 'INR to Words', nameHi: 'रुपये से शब्द', url: '/inr-to-words/', kw: 'rupees amount cheque lakh crore paise number words' },
     { name: 'Words to INR', nameHi: 'शब्दों से रुपये', url: '/words-to-inr/', kw: 'rupees cheque lakh crore paise words numbers' },
     { name: 'PPF Calculator (7.1%)', nameHi: 'PPF कैलकुलेटर (7.1%)', url: '/ppf-calculator/', kw: 'ppf public provident fund 80c savings post office' },
