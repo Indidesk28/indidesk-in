@@ -1358,5 +1358,32 @@
     "publishedAt": "2027-01-02T08:32:55.223530+05:30",
     "isNews": false,
     "queueAgent": "antigravity"
+  },
+  {
+    "slug": "rbi-new-rules-january-1-2027-fraud-compensation-sms-alerts",
+    "category": "Finance",
+    "title": "New RBI Banking Rules From January 1, 2027: ₹25,000 Fraud Compensation, SMS Alert Changes & Recovery Curbs",
+    "date": "2027-01-02",
+    "publishedAt": "2027-01-02T08:40:33.095626+05:30",
+    "isNews": true,
+    "queueAgent": "antigravity"
+  },
+  {
+    "slug": "21st-rozgar-mela-january-2-2027-71000-appointment-letters",
+    "category": "Jobs",
+    "title": "21st Rozgar Mela Today (January 2, 2027): PM Modi to Distribute Over 71,000 Government Appointment Letters",
+    "date": "2027-01-02",
+    "publishedAt": "2027-01-02T08:40:43.095626+05:30",
+    "isNews": true,
+    "queueAgent": "antigravity"
+  },
+  {
+    "slug": "imd-weather-alert-january-2-2027-fog-rain-snowfall-north-india",
+    "category": "India",
+    "title": "IMD Weather Alert (January 2, 2027): Dense Fog in Delhi, Punjab & UP; Rain, Snowfall Forecast in Hills",
+    "date": "2027-01-02",
+    "publishedAt": "2027-01-02T08:40:53.095626+05:30",
+    "isNews": true,
+    "queueAgent": "antigravity"
   }
 ]
