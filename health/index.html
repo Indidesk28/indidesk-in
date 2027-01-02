@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Health &amp; Wellness Tools – IndiDesk.in</title>
+  <meta name="description" content="Free browser-based BMI, BMR/Calorie, Ideal Body Weight, Water Intake, and Heart Rate calculators with wellness guides on IndiDesk."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Health &amp; Wellness Tools – IndiDesk.in"/>
+  <meta property="og:description" content="Free browser-based BMI, BMR/Calorie, Ideal Body Weight, Water Intake, and Heart Rate calculators with wellness guides on IndiDesk."/>
+  <meta property="og:url" content="https://indidesk.in/health/"/>
+  <meta property="og:image" content="https://indidesk.in/assets/indidesk-og.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="robots" content="index,follow,max-image-preview:large"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Health & Wellness Tools – IndiDesk.in", "description": "Free browser-based BMI, BMR/Calorie, Ideal Body Weight, Water Intake, and Heart Rate calculators with wellness guides on IndiDesk.", "url": "https://indidesk.in/health/", "inLanguage": "en-IN"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indidesk.in/"}, {"@type": "ListItem", "position": 2, "name": "Health", "item": "https://indidesk.in/health/"}]}</script>
+  <meta name="theme-color" content="#101D35"/>
+  <link rel="icon" href="/favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link rel="canonical" href="https://indidesk.in/health/"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/assets/styles.css"/>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "134d5349-ad63-491a-be81-0c759d5b0007",
+        safari_web_id: "web.onesignal.auto.19aac151-6a52-4f31-b603-0bf7908b06b4",
+        promptOptions: {
+          slidedown: {
+            prompts: [
+              {
+                type: "push",
+                autoPrompt: false,
+                text: {
+                  actionMessage: "Get instant breaking news, job alerts, govt schemes & tax updates from IndiDesk.in.",
+                  acceptButton: "Allow",
+                  cancelButton: "Later"
+                },
+                delay: {
+                  pageViews: 1,
+                  timeDelay: 3
+                }
+              }
+            ]
+          }
+        },
+        notifyButton: {
+          enable: true,
+        },
+      });
+    });
+  </script>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main class="page-shell">
+    <div class="container">
+      <div class="content-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/" data-i18n="nav_home">Home</a><span>›</span><span>Health</span></nav><section class="health-hero"><h1 id="health-heading">Health &amp; Wellness Tools</h1><p id="health-sub">Free browser-based BMI, Calorie/BMR, Ideal Weight, Water Intake, and Heart Rate calculators with verified standard formulas.</p></section><div class="health-jump-row"><a href="#bmi" class="health-chip">BMI Calculator</a><a href="#calorie" class="health-chip">Calorie &amp; BMR</a><a href="#ibw" class="health-chip">Ideal Body Weight</a><a href="#water" class="health-chip">Water Intake</a><a href="#heart-rate" class="health-chip">Target Heart Rate</a></div><section class="health-card" id="bmi"><h2>BMI Calculator (WHO &amp; Asian-Indian Cutoffs)</h2><form id="bmi-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;"><div class="astro-form-grid"><label>Weight (kg)<input id="bmi-weight" type="number" step="0.1" min="15" max="300" value="70" required></label><label>Height (cm)<input id="bmi-height" type="number" step="0.5" min="80" max="250" value="170" required></label><div style="display:flex;align-items:flex-end;"><button type="submit" class="astro-btn health-btn">Calculate BMI</button></div></div></form><div id="bmi-out"></div></section><section class="health-card" id="calorie"><h2>Daily Calorie &amp; BMR Calculator (Mifflin-St Jeor)</h2><form id="cal-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;"><div class="astro-form-grid"><label>Sex<select id="cal-sex"><option value="male">Male</option><option value="female">Female</option></select></label><label>Age (years)<input id="cal-age" type="number" min="10" max="110" value="30" required></label><label>Weight (kg)<input id="cal-weight" type="number" step="0.1" min="20" max="300" value="70" required></label><label>Height (cm)<input id="cal-height" type="number" step="0.5" min="90" max="250" value="170" required></label><label>Activity Level<select id="cal-act"><option value="1.2">Sedentary (desk job)</option><option value="1.375">Light (1–3 days/wk)</option><option value="1.55" selected>Moderate (3–5 days/wk)</option><option value="1.725">Active (6–7 days/wk)</option><option value="1.9">Very Active / Athlete</option></select></label><div style="display:flex;align-items:flex-end;"><button type="submit" class="astro-btn health-btn">Calculate Calories</button></div></div></form><div id="cal-out"></div></section><section class="health-card" id="ibw"><h2>Ideal Body Weight Estimator (Devine Formula)</h2><form id="ibw-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;"><div class="astro-form-grid"><label>Sex<select id="ibw-sex"><option value="male">Male</option><option value="female">Female</option></select></label><label>Height (cm)<input id="ibw-height" type="number" step="0.5" min="120" max="240" value="170" required></label><div style="display:flex;align-items:flex-end;"><button type="submit" class="astro-btn health-btn">Estimate Weight</button></div></div></form><div id="ibw-out"></div></section><section class="health-card" id="water"><h2>Daily Water Intake Estimator</h2><form id="wat-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;"><div class="astro-form-grid"><label>Weight (kg)<input id="wat-weight" type="number" step="0.5" min="15" max="250" value="70" required></label><label>Exercise (mins/day)<input id="wat-ex" type="number" min="0" max="300" value="30" required></label><label>Climate<select id="wat-climate"><option value="0">Mild / Cool</option><option value="400" selected>Warm / Indian Summer (+400 ml)</option></select></label></div><button type="submit" class="astro-btn health-btn">Calculate Water Intake</button></form><div id="wat-out"></div></section><section class="health-card" id="heart-rate"><h2>Target Heart Rate Zones</h2><form id="hr-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;"><div class="astro-form-grid"><label>Age (years)<input id="hr-age" type="number" min="10" max="100" value="30" required></label><div style="display:flex;align-items:flex-end;"><button type="submit" class="astro-btn health-btn">Show HR Zones</button></div></div></form><div id="hr-out"></div></section><div class="col-head" style="margin:22px 0 14px;"><h2 id="health-articles-heading" style="margin:0;font-size:19px;">Health &amp; Wellness Guides</h2><span class="col-more" data-i18n="updated_daily">Updated regularly</span></div><div class="posts-grid" id="id-cat-results" data-category="Health"><div class="empty-state" style="grid-column:1/-1;"><p id="health-empty-msg">No Health articles published yet. Use the interactive health tools above or check back soon.</p><a href="/">Back to Home</a></div></div><aside class="astro-disclaimer"><strong id="health-disc-title">Medical &amp; Wellness Disclaimer</strong><span id="health-disc-body">These calculators provide general educational estimates only and do not constitute medical advice, diagnosis, or treatment. Always consult a qualified physician for personalised health, nutrition, or exercise guidance.</span></aside>
+        </div>
+        <aside class="sidebar">
+          <div class="side-card">
+            <div class="col-head teal"><h3 data-i18n="side_calc_title">Popular Calculators</h3></div>
+            <div class="calc-list">
+              <a class="calc-item" href="/emi-calculator/"><span data-i18n="calc_emi">EMI Loan Calculator</span><span>→</span></a>
+              <a class="calc-item" href="/sip-calculator/"><span data-i18n="calc_sip">SIP Return Calculator</span><span>→</span></a>
+              <a class="calc-item" href="/income-tax-calculator/"><span data-i18n="calc_tax">Income Tax FY 26-27</span><span>→</span></a>
+              <a class="calc-item" href="/gst-calculator/"><span data-i18n="calc_gst">GST Calculator</span><span>→</span></a>
+              <a class="calc-item" href="/ppf-calculator/"><span data-i18n="calc_ppf">PPF Calculator</span><span>→</span></a>
+              <a class="calc-item" href="/in-hand-salary-calculator/"><span data-i18n="calc_sal">In-Hand Salary Calculator</span><span>→</span></a>
+            </div>
+          </div>
+          <div class="side-card">
+            <div class="col-head"><h3 data-i18n="side_cat_title">Browse Sections</h3></div>
+            <div class="pill-cloud">
+              <a href="/category/?label=India">India</a>
+              <a href="/category/?label=News">News</a>
+              <a href="/category/?label=Politics">Politics</a>
+              <a href="/category/?label=Finance">Finance</a>
+              <a href="/category/?label=Tech">Tech</a>
+              <a href="/jobs/">Jobs Hub</a>
+              <a href="/category/?label=Govt%20Schemes">Govt Schemes</a>
+              <a href="/category/?label=Sports">Sports</a>
+              <a href="/category/?label=Entertainment">Entertainment</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/health.js" defer></script>
+</body>
+</html>

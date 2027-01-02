@@ -457,7 +457,7 @@ def run_validation() -> dict:
                     continue
                 if page.canonical != url or page.h1_count != 1 or page.meta_description != description:
                     errors.append(f"Incorrect canonical, heading or meta description: {slug}")
-                expected_indexed = bool(matching) or slug == "astro"
+                expected_indexed = bool(matching) or slug in ("astro", "health")
                 if page.is_noindex != (not expected_indexed) or sitemap_locs.count(url) != int(expected_indexed):
                     errors.append(f"Category robots/sitemap policy mismatch: {slug}")
                 expected = {f"/article/{post['slug']}/" for post in matching}

@@ -182,6 +182,7 @@ CATEGORY_PAGES = {
     "Sports": ("sports", "Sports News", "Browse sports news, match reports and updates from IndiDesk."),
     "Entertainment": ("entertainment", "Entertainment News", "Browse entertainment, cinema and film news from IndiDesk."),
     "Astro": ("astro", "Astrology & Horoscope (Rashifal)", "Explore bilingual zodiac sign profiles, daily and weekly rashifal themes, and astrology guides from IndiDesk."),
+    "Health": ("health", "Health & Wellness Tools", "Free browser-based BMI, BMR/Calorie, Ideal Body Weight, Water Intake, and Heart Rate calculators with wellness guides on IndiDesk."),
 }
 
 
@@ -405,6 +406,139 @@ def build_astro_page(posts: list[dict]) -> None:
         f.write(page)
 
 
+def build_health_page(posts: list[dict]) -> None:
+    """Build the dedicated bilingual /health/ hub with 5 interactive health calculators."""
+    with open(os.path.join(ROOT, "category", "index.html"), encoding="utf-8") as f:
+        template = f.read()
+    matching = category_posts(posts, "Health")
+    canonical = f"{SITE_URL}/health/"
+    _, title_label, description = CATEGORY_PAGES["Health"]
+    title_text = f"{title_label} – IndiDesk.in"
+    breadcrumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Health", "item": canonical},
+        ],
+    }
+    collection = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": title_text,
+        "description": description,
+        "url": canonical,
+        "inLanguage": "en-IN",
+    }
+    metadata = (
+        f'<meta property="og:type" content="website"/>\n  '
+        f'<meta property="og:title" content="{html.escape(title_text)}"/>\n  '
+        f'<meta property="og:description" content="{html.escape(description)}"/>\n  '
+        f'<meta property="og:url" content="{canonical}"/>\n  '
+        f'<meta property="og:image" content="{SITE_URL}/assets/indidesk-og.jpg"/>\n  '
+        f'<meta name="twitter:card" content="summary_large_image"/>\n  '
+        f'<meta name="robots" content="index,follow,max-image-preview:large"/>\n  '
+        f'<script type="application/ld+json">{json.dumps(collection, ensure_ascii=False)}</script>\n  '
+        f'<script type="application/ld+json">{json.dumps(breadcrumb, ensure_ascii=False)}</script>'
+    )
+    cards = "".join(make_post_card(p) for p in matching)
+    if not cards:
+        cards = (
+            '<div class="empty-state" style="grid-column:1/-1;">'
+            '<p id="health-empty-msg">No Health articles published yet. Use the interactive health tools above or check back soon.</p>'
+            '<a href="/">Back to Home</a></div>'
+        )
+    health_main = (
+        '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/" data-i18n="nav_home">Home</a><span>›</span><span>Health</span></nav>'
+        '<section class="health-hero">'
+        '<h1 id="health-heading">Health &amp; Wellness Tools</h1>'
+        '<p id="health-sub">Free browser-based BMI, Calorie/BMR, Ideal Weight, Water Intake, and Heart Rate calculators with verified standard formulas.</p>'
+        '</section>'
+        '<div class="health-jump-row">'
+        '<a href="#bmi" class="health-chip">BMI Calculator</a>'
+        '<a href="#calorie" class="health-chip">Calorie &amp; BMR</a>'
+        '<a href="#ibw" class="health-chip">Ideal Body Weight</a>'
+        '<a href="#water" class="health-chip">Water Intake</a>'
+        '<a href="#heart-rate" class="health-chip">Target Heart Rate</a>'
+        '</div>'
+        '<section class="health-card" id="bmi"><h2>BMI Calculator (WHO &amp; Asian-Indian Cutoffs)</h2>'
+        '<form id="bmi-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;">'
+        '<div class="astro-form-grid">'
+        '<label>Weight (kg)<input id="bmi-weight" type="number" step="0.1" min="15" max="300" value="70" required></label>'
+        '<label>Height (cm)<input id="bmi-height" type="number" step="0.5" min="80" max="250" value="170" required></label>'
+        '<div style="display:flex;align-items:flex-end;"><button type="submit" class="astro-btn health-btn">Calculate BMI</button></div>'
+        '</div></form><div id="bmi-out"></div></section>'
+        '<section class="health-card" id="calorie"><h2>Daily Calorie &amp; BMR Calculator (Mifflin-St Jeor)</h2>'
+        '<form id="cal-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;">'
+        '<div class="astro-form-grid">'
+        '<label>Sex<select id="cal-sex"><option value="male">Male</option><option value="female">Female</option></select></label>'
+        '<label>Age (years)<input id="cal-age" type="number" min="10" max="110" value="30" required></label>'
+        '<label>Weight (kg)<input id="cal-weight" type="number" step="0.1" min="20" max="300" value="70" required></label>'
+        '<label>Height (cm)<input id="cal-height" type="number" step="0.5" min="90" max="250" value="170" required></label>'
+        '<label>Activity Level<select id="cal-act">'
+        '<option value="1.2">Sedentary (desk job)</option>'
+        '<option value="1.375">Light (1–3 days/wk)</option>'
+        '<option value="1.55" selected>Moderate (3–5 days/wk)</option>'
+        '<option value="1.725">Active (6–7 days/wk)</option>'
+        '<option value="1.9">Very Active / Athlete</option>'
+        '</select></label>'
+        '<div style="display:flex;align-items:flex-end;"><button type="submit" class="astro-btn health-btn">Calculate Calories</button></div>'
+        '</div></form><div id="cal-out"></div></section>'
+        '<section class="health-card" id="ibw"><h2>Ideal Body Weight Estimator (Devine Formula)</h2>'
+        '<form id="ibw-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;">'
+        '<div class="astro-form-grid">'
+        '<label>Sex<select id="ibw-sex"><option value="male">Male</option><option value="female">Female</option></select></label>'
+        '<label>Height (cm)<input id="ibw-height" type="number" step="0.5" min="120" max="240" value="170" required></label>'
+        '<div style="display:flex;align-items:flex-end;"><button type="submit" class="astro-btn health-btn">Estimate Weight</button></div>'
+        '</div></form><div id="ibw-out"></div></section>'
+        '<section class="health-card" id="water"><h2>Daily Water Intake Estimator</h2>'
+        '<form id="wat-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;">'
+        '<div class="astro-form-grid">'
+        '<label>Weight (kg)<input id="wat-weight" type="number" step="0.5" min="15" max="250" value="70" required></label>'
+        '<label>Exercise (mins/day)<input id="wat-ex" type="number" min="0" max="300" value="30" required></label>'
+        '<label>Climate<select id="wat-climate"><option value="0">Mild / Cool</option><option value="400" selected>Warm / Indian Summer (+400 ml)</option></select></label>'
+        '</div><button type="submit" class="astro-btn health-btn">Calculate Water Intake</button></form><div id="wat-out"></div></section>'
+        '<section class="health-card" id="heart-rate"><h2>Target Heart Rate Zones</h2>'
+        '<form id="hr-form" class="astro-form" style="border:none;padding:0;margin-bottom:12px;">'
+        '<div class="astro-form-grid">'
+        '<label>Age (years)<input id="hr-age" type="number" min="10" max="100" value="30" required></label>'
+        '<div style="display:flex;align-items:flex-end;"><button type="submit" class="astro-btn health-btn">Show HR Zones</button></div>'
+        '</div></form><div id="hr-out"></div></section>'
+        '<div class="col-head" style="margin:22px 0 14px;">'
+        '<h2 id="health-articles-heading" style="margin:0;font-size:19px;">Health &amp; Wellness Guides</h2>'
+        '<span class="col-more" data-i18n="updated_daily">Updated regularly</span>'
+        '</div>'
+        f'<div class="posts-grid" id="id-cat-results" data-category="Health">{cards}</div>'
+        '<aside class="astro-disclaimer">'
+        '<strong id="health-disc-title">Medical &amp; Wellness Disclaimer</strong>'
+        '<span id="health-disc-body">These calculators provide general educational estimates only and do not constitute medical advice, diagnosis, or treatment. Always consult a qualified physician for personalised health, nutrition, or exercise guidance.</span>'
+        '</aside>'
+    )
+    page = template.replace(
+        "<title>Browse Sections &amp; Search – IndiDesk.in</title>",
+        f"<title>{html.escape(title_text)}</title>",
+    ).replace(
+        '<meta name="description" content="Browse India news, business &amp; finance guides, tech updates, job vacancies, and govt schemes on IndiDesk.in."/>',
+        f'<meta name="description" content="{html.escape(description)}"/>',
+    ).replace(
+        '<meta name="robots" content="noindex,follow"/>', metadata,
+    ).replace(
+        f'<link rel="canonical" href="{SITE_URL}/category/"/>',
+        f'<link rel="canonical" href="{canonical}"/>',
+    ).replace(
+        '<div class="col-head" style="margin-bottom:16px;">\n            <h1 id="id-cat-heading">Latest Updates</h1>\n            <span class="col-more" data-i18n="updated_daily">Updated regularly</span>\n          </div>\n          <div class="posts-grid" id="id-cat-results"></div>',
+        health_main,
+    ).replace(
+        "</body>",
+        '  <script src="/assets/health.js" defer></script>\n</body>',
+    )
+    assert 'id="bmi-form"' in page, "Failed to inject Health hub"
+    out_dir = os.path.join(ROOT, "health")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def cat_class(cat: str) -> str:
     return {
         "Finance": "c-fin",
@@ -413,6 +547,7 @@ def cat_class(cat: str) -> str:
         "Jobs": "c-job",
         "Govt Schemes": "c-sch",
         "Astro": "c-astro",
+        "Health": "c-health",
     }.get(cat, "")
 
 
@@ -1285,7 +1420,7 @@ def build_sitemap(posts: list[dict]) -> None:
         ])
     for label, (slug, _, _) in CATEGORY_PAGES.items():
         matching = category_posts(posts, label)
-        if matching or slug == "astro":
+        if matching or slug in ("astro", "health"):
             # Membership and article updates determine the section's lastmod.
             lm = max(p.get("updated", p["date"]) for p in matching) if matching else latest_date
             lines.append(f'  <url><loc>{SITE_URL}/{slug}/</loc><lastmod>{lm}</lastmod><priority>0.8</priority></url>')
@@ -1435,6 +1570,7 @@ def main() -> None:
     build_category_pages(posts)
     build_astro_page(posts)
     build_astro_suite.build_all_astro_tools()
+    build_health_page(posts)
     build_sitemap(posts)
     build_news_sitemap(posts)
     build_feed(posts)

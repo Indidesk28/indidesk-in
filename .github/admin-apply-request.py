@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-CATEGORIES = {"News", "India", "Politics", "Finance", "Tech", "Jobs", "Govt Schemes", "Sports", "Entertainment", "Astro"}
+CATEGORIES = {"News", "India", "Politics", "Finance", "Tech", "Jobs", "Govt Schemes", "Sports", "Entertainment", "Astro", "Health"}
 UUID = re.compile(r"^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 def assert_ok(ok, msg):

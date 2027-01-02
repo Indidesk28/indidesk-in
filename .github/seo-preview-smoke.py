@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright, expect
 root = pathlib.Path(__file__).resolve().parent.parent
 posts = json.loads((root / "data/posts.json").read_text())
 routes = {"Finance":"finance", "News":"news", "Politics":"politics", "Tech":"technology",
-          "Govt Schemes":"government-schemes", "India":"india", "Sports":"sports", "Entertainment":"entertainment", "Astro":"astro"}
+          "Govt Schemes":"government-schemes", "India":"india", "Sports":"sports", "Entertainment":"entertainment", "Astro":"astro", "Health":"health"}
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
