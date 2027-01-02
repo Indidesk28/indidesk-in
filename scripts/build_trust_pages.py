@@ -82,7 +82,7 @@ TEAM_ENTITY = {
 ORG_ENTITY = {
     "@type": "Organization",
     "@id": f"{SITE_URL}/#organization",
-    "name": "IndiDesk",
+    "name": "IndiDesk.in",
     "alternateName": "IndiDesk.in",
     "url": f"{SITE_URL}/",
     "email": "indidesk28@gmail.com",

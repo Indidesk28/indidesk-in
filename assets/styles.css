@@ -1220,3 +1220,7 @@ html:not([data-indidesk-lang="hi"]) [data-lang-block="hi"] { display: none; }
   text-decoration: none;
 }
 .health-chip:hover { background: #DCFCE7; border-color: #22C55E; }
+
+/* Visible, crawlable language navigation without requiring scripts. */
+.locale-page-switch { display:flex; gap:.65rem; align-items:center; flex-wrap:wrap; padding: .5rem 0; margin: 0 auto .65rem; font-size:.86rem; }
+.locale-page-switch a { color:var(--teal,#0f766e); font-weight:600; text-decoration:underline; }

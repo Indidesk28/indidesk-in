@@ -20,3 +20,5 @@
 /data/publish_log.json
 /calculator-requests/
 /admin-portal/requests/
+
+/edge/

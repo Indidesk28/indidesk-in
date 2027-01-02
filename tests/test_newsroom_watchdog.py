@@ -10,7 +10,7 @@ import newsroom_watchdog as w
 
 class WatchdogTests(unittest.TestCase):
     def setUp(self):
-        self.config=q.read_json(ROOT/"data/newsroom_config.json")
+        self.config=q.read_json(ROOT/"tests/fixtures/legacy-hourly-newsroom.json")
         self.now=dt.datetime(2026,12,30,10,12,tzinfo=q.IST)
     def test_every_slot_has_unique_identity_and_prepares_25_min_early(self):
         slots=self.config["schedule"]["dailySlots"]

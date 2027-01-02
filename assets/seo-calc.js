@@ -6,6 +6,7 @@
  const kind=mount.dataset.calcKind;
  const $=id=>document.getElementById(id);
  let lang='en';try{lang=localStorage.getItem('indidesk_lang')==='hi'?'hi':'en';}catch(e){}
+ if(document.querySelector('link[hreflang="hi-IN"]'))lang=location.pathname.startsWith('/hi/')?'hi':'en';
  const legacy=window.IndiDeskLegacy, i18n=window.IndiDeskLegacyI18n;
  const tool=legacy.tools.find(t=>t.id===kind);
  const heading=document.querySelector('h1.article-title'), originalTitle=heading?.textContent;

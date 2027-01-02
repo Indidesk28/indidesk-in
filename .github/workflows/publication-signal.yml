@@ -21,4 +21,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: echo "Publication submitted; the trusted main-branch workflow will validate its data."
+      - run: echo "Draft received; publication requires owner review of the pinned request and manual dispatch."

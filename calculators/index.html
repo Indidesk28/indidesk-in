@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Calculators & Converters (257 Free Tools) – IndiDesk.in</title>
-  <meta name="description" content="Browse 257 free calculators and converters: Indian finance, INR to words, mathematics, geometry, units, dates and everyday calculations."/>
+  <title>Calculators & Converters (258 Free Tools) – IndiDesk.in</title>
+  <meta name="description" content="Browse 258 free calculators and converters: Indian finance, INR to words, mathematics, geometry, units, dates and everyday calculations."/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="IndiDesk.in"/>
-  <meta property="og:title" content="Calculators & Converters (257 Free Tools) – IndiDesk.in"/>
-  <meta property="og:description" content="Browse 257 free calculators and converters: Indian finance, INR to words, mathematics, geometry, units, dates and everyday calculations."/>
+  <meta property="og:title" content="Calculators & Converters (258 Free Tools) – IndiDesk.in"/>
+  <meta property="og:description" content="Browse 258 free calculators and converters: Indian finance, INR to words, mathematics, geometry, units, dates and everyday calculations."/>
   <meta property="og:image" content="https://indidesk.in/assets/indidesk-og.jpg"/>
   <meta property="og:url" content="https://indidesk.in/calculators/"/>
   <meta name="theme-color" content="#101D35"/>
@@ -52,6 +52,11 @@
     });
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indidesk.in/"}, {"@type": "ListItem", "position": 2, "name": "Calculators & Converters", "item": "https://indidesk.in/calculators/"}]}</script>
+<!-- locale-links:start -->
+<link rel="alternate" hreflang="en-IN" href="https://indidesk.in/calculators/"/>
+<link rel="alternate" hreflang="hi-IN" href="https://indidesk.in/hi/calculators/"/>
+<link rel="alternate" hreflang="x-default" href="https://indidesk.in/calculators/"/>
+<!-- locale-links:end -->
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -62,9 +67,9 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/" data-i18n="nav_home">Home</a>
             <span>›</span>
-            <span>Calculators &amp; Converters (257 Free Tools)</span>
+            <span>Calculators &amp; Converters (258 Free Tools)</span>
           </nav>
-          <h1 class="article-title" id="ich-page-title">Calculators &amp; Converters (257 Free Tools)</h1>
+          <h1 class="article-title" id="ich-page-title">Calculators &amp; Converters (258 Free Tools)</h1>
           <div class="article-body">
 <div id="indidesk-calcs">
   <style>
@@ -460,7 +465,7 @@
   <div class="ich-hero">
     <div class="ich-hero-top">
       <div>
-        <span class="ich-badge" id="ich-badge">17 Categories · 257 Tools</span>
+        <span class="ich-badge" id="ich-badge">17 Categories · 258 Tools</span>
         <h2 id="ich-heading">IndiDesk.in Calculator Hub</h2>
         <p id="ich-sub">Explore financial calculators, Indian currency converters, math, measurements and everyday tools. Choose English or हिंदी.</p>
       </div>
@@ -840,6 +845,7 @@
     if (!root) return;
 
     var curLang = 'en';
+    function localeHref(h){return h && h.charAt(0)==='/' && (window.location.pathname||'').startsWith('/hi/') && !h.startsWith('/hi/') ? '/hi'+h : h;}
     var activeCat = 'all';
     var activeId = 'sip';
     var currentCopyText = '';
@@ -855,6 +861,7 @@
     }
     CATS.push({id: 'currency', num: CATS.length + 1, en: 'Currency converters', hi: 'मुद्रा कन्वर्टर', color: '#14646A'});
     TOOLS.push(
+      {id:'inflation', cat:'invest', en:'Inflation Calculator', hi:'मुद्रास्फीति कैलकुलेटर', desc:'Estimate future cost and purchasing power.', descHi:'भविष्य की लागत और क्रय शक्ति का अनुमान।', href:'/inflation-calculator/'},
       {id:'inr-to-words', cat:'currency', en:'INR to Words', hi:'रुपये से शब्द', desc:'Convert rupees and paise to English or Hindi words.', descHi:'रुपये और पैसे अंग्रेज़ी या हिंदी शब्दों में बदलें।', href:'/inr-to-words/'},
       {id:'words-to-inr', cat:'currency', en:'Words to INR', hi:'शब्दों से रुपये', desc:'Convert Indian currency words into numbers.', descHi:'मुद्रा के शब्दों को अंकों में बदलें।', href:'/words-to-inr/'},
       {id:'currency-converter', cat:'currency', en:'Currency Converter', hi:'मुद्रा कन्वर्टर', desc:'Convert USD, INR, EUR, GBP, AED and more using reference exchange rates.', descHi:'USD, INR, EUR, GBP, AED सहित विदेशी मुद्रा की दर से गणना।', href:'/currency-converter/'}
@@ -913,11 +920,11 @@
 
     function openTool(id, scrollToWs, preserved) {
       var tool = findTool(id);
-      if (tool.href) { window.location.assign(tool.href); return; }
+      if (tool.href) { window.location.assign(localeHref(tool.href)); return; }
       activeId = tool.id;
       var pageLink = document.getElementById('ich-standalone-link');
       pageLink.hidden = !tool.pageHref;
-      if (tool.pageHref) pageLink.href = tool.pageHref;
+      if (tool.pageHref) pageLink.href = localeHref(tool.pageHref);
       pageLink.textContent = curLang === 'hi' ? 'पूरा पेज खोलें' : 'Open full page';
       var cat = catById(tool.cat);
       var ws = document.getElementById('ich-workspace');
@@ -1033,7 +1040,7 @@
           (function (tool) {
             var li = document.createElement('li');
             var btn = document.createElement('a');
-            btn.href = tool.href || tool.pageHref || '#' + tool.id;
+            btn.href = localeHref(tool.href || tool.pageHref || '#' + tool.id);
             btn.id = tool.id;
             btn.className = 'ich-tool-btn' + (tool.id === activeId ? ' active' : '');
             btn.setAttribute('data-tid', tool.id);
@@ -1139,7 +1146,7 @@
 
     var startHash = (window.location.hash || '').replace('#', '').toLowerCase();
     if (startHash === 'inflation') {
-      window.location.replace('/inflation-calculator/');
+      window.location.replace(localeHref('/inflation-calculator/'));
       return;
     }
     if (startHash) {
@@ -1147,7 +1154,7 @@
       activeId = found.id;
     }
     var initLang = 'en';
-    try { initLang = localStorage.getItem('indidesk_lang') || document.documentElement.getAttribute('data-indidesk-lang') || 'en'; } catch (e) {}
+    try { initLang = document.documentElement.getAttribute('lang')?.startsWith('hi')?'hi':(localStorage.getItem('indidesk_lang')||'en'); } catch (e) {}
     applyLang(initLang);
 
     window.addEventListener('indidesk:langchange', function (e) {
@@ -1156,7 +1163,7 @@
     window.addEventListener('hashchange', function () {
       var h = (window.location.hash || '').replace('#', '').toLowerCase();
       if (h === 'inflation') {
-        window.location.replace('/inflation-calculator/');
+        window.location.replace(localeHref('/inflation-calculator/'));
         return;
       }
       if (h) openTool(h, true);

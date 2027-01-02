@@ -1,5 +1,6 @@
 """Verify guides and safe sharing in a real browser without contacting production."""
 import functools
+import os
 import http.server
 from pathlib import Path
 import threading
@@ -15,7 +16,7 @@ BASE = f"http://127.0.0.1:{server.server_port}"
 paths = ["/calculators/days-between/", "/calculators/percentage/", "/calculators/nps/", "/emi-calculator/", "/inr-to-words/", "/words-to-inr/"]
 try:
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None,args=["--no-sandbox"])
         for width in [320, 390, 1440]:
             context = browser.new_context(viewport={"width": width, "height": 900})
             context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE + "/") else r.abort())

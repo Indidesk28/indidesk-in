@@ -36,5 +36,5 @@
   $('currency-clear').addEventListener('click',()=>{input.value='';convert();input.focus();});
   $('currency-print').addEventListener('click',()=>window.print());
   let start='en';try{start=localStorage.getItem('indidesk_lang')||'en';}catch(e){}
-  apply(start);
+  apply(document.querySelector?.('link[hreflang="hi-IN"]') ? (location.pathname.startsWith('/hi/')?'hi':'en') : start);
 })();
