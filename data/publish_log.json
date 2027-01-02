@@ -1394,5 +1394,14 @@
     "publishedAt": "2027-01-02T08:46:23.280843+05:30",
     "isNews": true,
     "queueAgent": "antigravity"
+  },
+  {
+    "date": "2027-01-02",
+    "timestampIst": "2027-01-02T18:27:48.962369+05:30",
+    "status": "published",
+    "slug": "kuno-cheetah-five-cubs-veera-population-68-january-2027",
+    "category": "India",
+    "postRole": "owner-approved",
+    "ownerRequest": "58589d75-13a7-446c-b6cc-6b39d9425cf4"
   }
 ]
