@@ -107,7 +107,7 @@ def build_publish_envelope(draft: dict, image_bytes: bytes, root: Path, now: dt.
     check = q.load_module("promo_quality", root / "scripts/check_future_draft.py").check_draft
     cfg = q.read_json(root / ".github/publisher-queue-config.json")
     if cfg.get("humanApprovalRequired"):
-        # Preparing a draft is not publication; the owner workflow independently checks the real daily quota.
+        # Preparing a draft is not publication; the owner workflow independently checks the configured publication policy.
         cfg={**cfg,"dailyLimit":10**6,"agentLimits":{agent:10**6}}
     with tempfile.TemporaryDirectory() as td:
         fake = Path(td)
