@@ -1195,16 +1195,18 @@
       if (Notification.permission === 'default') {
         var readyAt = Date.now() + 15000;
         var pending = false;
+        function analyticsChoiceComplete() {
+          var consent = document.getElementById('id-analytics-consent');
+          return consent && consent.hidden && /^(granted|denied)$/.test(consent.getAttribute('data-indidesk-analytics-choice') || '');
+        }
         function maybeShowPrompt() {
           if (pending || box || Notification.permission !== 'default') return;
-          var consent = document.getElementById('id-analytics-consent');
-          if (!consent || !consent.hidden) return;
+          if (!analyticsChoiceComplete()) return;
           var delay = Math.max(0, readyAt - Date.now());
           pending = true;
           setTimeout(function () {
             pending = false;
-            var panel = document.getElementById('id-analytics-consent');
-            if (panel && panel.hidden && document.visibilityState === 'visible') showPrompt();
+            if (analyticsChoiceComplete() && document.visibilityState === 'visible') showPrompt();
           }, delay);
         }
         setTimeout(maybeShowPrompt, 15000);
