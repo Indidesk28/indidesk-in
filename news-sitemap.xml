@@ -452,17 +452,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://indidesk.in/article/isro-2027-launch-plan-14-missions-nsil-private-sector/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T21:16:39.244921+05:30</news:publication_date>
-      <news:title>ISRO Proposes 14 Launches in 2027; NSIL, Private Plans Add Seven</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://indidesk.in/hi/article/trump-press-conference-iran-campaign-could-last-days-january-2-2027/</loc>
     <news:news>
       <news:publication>
@@ -911,17 +900,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T21:21:28.626935+05:30</news:publication_date>
       <news:title>विश्व ब्लिट्ज शतरंज 2026: कार्लसन का दसवां खिताब, भारत को पदक नहीं</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://indidesk.in/hi/article/isro-2027-launch-plan-14-missions-nsil-private-sector/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>IndiDesk.in</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T21:16:39.244921+05:30</news:publication_date>
-      <news:title>इसरो ने 2027 में 14 प्रक्षेपण प्रस्तावित किए, एनएसआईएल व निजी क्षेत्र के सात और</news:title>
     </news:news>
   </url>
 </urlset>
