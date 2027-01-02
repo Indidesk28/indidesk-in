@@ -56,6 +56,9 @@ class BilingualSEO(unittest.TestCase):
     def test_home_org_and_approval_config(self):
         self.assertTrue(any(x.get('@type')=='Organization' and x.get('name')=='IndiDesk.in' for x in schemas(doc('/'))))
         cfg=json.loads((ROOT/'.github/publisher-queue-config.json').read_text())
-        self.assertFalse(cfg['enabled']); self.assertEqual(cfg['dailyLimit'],3)
+        self.assertFalse(cfg['enabled']); self.assertIsNone(cfg['dailyLimit'])
+        self.assertEqual(cfg['publicationMode'],'owner-manual-only')
+        newsroom=json.loads((ROOT/'data/newsroom_config.json').read_text())
+        self.assertIsNone(newsroom['schedule']['maxDailyPosts'])
         self.assertTrue(cfg['humanApprovalRequired'])
         self.assertTrue(all(n==0 for n in cfg['agentLimits'].values()))

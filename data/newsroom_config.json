@@ -14,7 +14,7 @@
     "mode": "owner-approved-draft-review",
     "timezone": "Asia/Kolkata",
     "maxPostsPerSlot": 1,
-    "maxDailyPosts": 3,
+    "maxDailyPosts": null,
     "minimumGapMinutes": 0,
     "skipIfNoMajorNewStory": true,
     "allowImmediateBreakingOutsideSlots": false,
@@ -42,7 +42,7 @@
       }
     ],
     "dailyReportIst": "23:45",
-    "note": "Review windows only; no automatic publication or quota filling. Each exact request SHA must be approved and manually dispatched by the repository owner. All article categories share a maximum of three publications per IST day."
+    "note": "Review windows only; no automatic publication or quota filling. Each exact request SHA must be approved and manually dispatched by the repository owner. There is no numerical daily publication cap; every article still requires individual owner approval."
   },
   "topics": [
     "Jobs & Recruitment (Government & Private)",

@@ -114,6 +114,43 @@ class QueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "quota"):
             self.apply_req(r, existing)
 
+    def test_unlimited_owner_publication_preserves_approval_and_duplicates(self):
+        self.cfg.update(enabled=False, humanApprovalRequired=True,
+                        publicationMode="owner-manual-only", dailyLimit=None)
+        self.cfg["agentLimits"] = {agent: 0 for agent in self.cfg["agentLimits"]}
+        q.write_json(self.root / ".github/publisher-queue-config.json", self.cfg)
+        old = [{"slug":f"existing-{i}", "date":"2026-12-29"} for i in range(40)]
+        q.write_json(self.source, old)
+        r = self.req()
+        for lang in ("en", "hi"):
+            r["post"]["body"][lang] = r["post"]["body"][lang].replace(
+                "</p>", '<a href="https://www.rbi.org.in/">Second source</a></p>', 1)
+        request = self.root / "request.json"
+        def save():
+            q.write_json(request, r)
+        r["post"]["editorialApproved"] = False
+        save()
+        with self.assertRaisesRegex(ValueError, "Unapproved"):
+            self.apply(request, r["id"], self.root, self.now, owner_approved=True)
+        r["post"]["editorialApproved"] = True
+        save()
+        self.cfg["humanApprovalRequired"] = False
+        q.write_json(self.root / ".github/publisher-queue-config.json", self.cfg)
+        with self.assertRaisesRegex(ValueError, "Human approval"):
+            self.apply(request, r["id"], self.root, self.now, owner_approved=True)
+        self.cfg.update(humanApprovalRequired=True, dailyLimit=3)
+        q.write_json(self.root / ".github/publisher-queue-config.json", self.cfg)
+        with self.assertRaisesRegex(ValueError, "quota"):
+            self.apply(request, r["id"], self.root, self.now, owner_approved=True)
+        self.cfg["dailyLimit"] = None
+        q.write_json(self.root / ".github/publisher-queue-config.json", self.cfg)
+        self.assertEqual(q.read_json(self.source), old)
+        p = self.apply(request, r["id"], self.root, self.now, owner_approved=True)
+        self.assertEqual(q.read_json(self.source), [p, *old])
+        self.assertIsNone(self.apply(request, r["id"], self.root, self.now, owner_approved=True))
+        with self.assertRaisesRegex(RuntimeError, "disabled"):
+            q.run(self.root, True)
+
     def test_per_agent_limit(self):
         r = self.req()
         self.cfg["agentLimits"]["antigravity"] = 1

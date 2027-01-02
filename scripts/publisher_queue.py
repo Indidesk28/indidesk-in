@@ -230,7 +230,7 @@ def quota(log, posts, cfg, agent, now):
     # Count all known published posts, including legacy paths, toward the daily cap.
     slugs = {e.get("slug") for e in published if e.get("slug")}
     slugs.update(p["slug"] for p in posts if p.get("date") == day)
-    return (len(slugs) < cfg["dailyLimit"]
+    return ((cfg["dailyLimit"] is None or len(slugs) < cfg["dailyLimit"])
             and sum(e.get("queueAgent") == agent for e in published) < cfg["agentLimits"].get(agent, 0))
 
 def check_duplicate(req, posts, log):

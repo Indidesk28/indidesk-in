@@ -78,18 +78,11 @@ def count_daily_publications(root, posts, now):
 
 def require_owner_policy(root, post, old, now):
     cfg=json.loads((root/".github/publisher-queue-config.json").read_text(encoding="utf-8"))
-    assert_ok(cfg.get("humanApprovalRequired") is True and cfg.get("publicationMode")=="owner-manual-only" and cfg.get("dailyLimit")==3,"Human approval policy not configured")
-    # One-off owner-authorized exception for four reviewed January 2 articles.
-    # Expired automatically outside this IST calendar date; no agent or schedule changes.
-    day=now.astimezone(dt.timezone(dt.timedelta(hours=5,minutes=30))).date().isoformat()
-    jan2_slugs={
-        "kuno-cheetah-five-cubs-veera-population-68-january-2027",
-        "india-tv-radio-broadcasting-authorisation-rules-2026-january-2027",
-        "world-girmitiya-games-2027-kolkata-january-3-5-sports-schedule",
-        "madhya-pradesh-nari-shakti-varsh-2027-jabalpur-women-empowerment",
-    }
-    effective_limit=29 if day=="2027-01-02" and post.get("slug") in jan2_slugs else cfg["dailyLimit"]
-    assert_ok(count_daily_publications(root,old,now)<effective_limit,f"Site-wide daily quota reached ({effective_limit} publications IST)")
+    assert_ok(cfg.get("humanApprovalRequired") is True and cfg.get("publicationMode")=="owner-manual-only","Human approval policy not configured")
+    limit=cfg.get("dailyLimit")
+    assert_ok("dailyLimit" in cfg and (limit is None or (type(limit) is int and limit>0)),"Invalid daily publication limit")
+    if limit is not None:
+        assert_ok(count_daily_publications(root,old,now)<limit,f"Site-wide daily quota reached ({limit} publications IST)")
     for lang in ("en","hi"):
         parser=BodyCheck(post["adminRequestId"]);parser.feed(post["body"][lang]);parser.close()
         assert_ok(len(parser.external_urls)>=2,"At least two distinct cited HTTPS external sources per language required")
