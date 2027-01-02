@@ -32,7 +32,7 @@ jobs:
           node-version: "22"
 
       - name: Install Python dependencies
-        run: pip install --no-cache-dir pillow
+        run: pip install --no-cache-dir pillow lxml
 
       - name: Rebuild static site
         run: python3 scripts/build_site.py
@@ -47,6 +47,27 @@ jobs:
 
       - name: Run site, SEO, link, thumbnail, and JS validator
         run: python3 scripts/validate_site.py --json-out /tmp/validate_report.json
+
+      - name: Run Python and Node regression suites
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          for f in tests/*.test.cjs tests/*_test.cjs; do node "$f" || exit 1; done
+          python3 tests/calculator_sitemap_test.py
+          node scripts/generate_calculator_pages.cjs --check
+          node scripts/upgrade_root_calculators.cjs --check
+
+      - name: Install browser integration test dependencies
+        if: github.event_name == 'pull_request'
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Run browser regression tests on preview branch
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 tests/calculator-browser-smoke.py
+          python3 tests/calculator-seo-browser.py
+          python3 tests/currency-converter-browser.py
 
       - name: Generate daily automation report
         run: python3 scripts/daily_report.py --validation-json /tmp/validate_report.json

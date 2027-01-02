@@ -34,6 +34,7 @@ class BodyCheck(HTMLParser):
         self.request_id = request_id
         self.stack = []
         self.external = False
+        self.external_urls = set()
         self.marker = 0
 
     def handle_starttag(self, tag, attrs):
@@ -44,6 +45,9 @@ class BodyCheck(HTMLParser):
         if tag == "a":
             assert_ok(set(fields) == {"href"} and safe_url(fields["href"]), "Unsafe article link")
             self.external |= fields["href"].startswith("https://")
+            u=urlsplit(fields["href"])
+            if u.scheme=="https" and u.hostname not in ("indidesk.in","www.indidesk.in"):
+                self.external_urls.add(u._replace(fragment="").geturl())
         elif tag == "span":
             assert_ok(fields == {"data-admin-request": self.request_id, "hidden": None}, "Invalid publication marker")
             self.marker += 1
@@ -64,7 +68,23 @@ def plain(v, limit=300):
     assert_ok(isinstance(v,str) and 0<len(v)<=limit and not re.search(r"[<>\x00-\x08\x0b\x0c\x0e-\x1f]",v),"Invalid plain text")
     return v
 
-def apply(request_path, request_id, root=ROOT, now=None):
+def count_daily_publications(root, posts, now):
+    day=now.astimezone(dt.timezone(dt.timedelta(hours=5,minutes=30))).date().isoformat()
+    slugs={p["slug"] for p in posts if p.get("date")==day}
+    ledger=root/"data/publish_log.json"
+    if ledger.exists():
+        slugs.update(e["slug"] for e in json.loads(ledger.read_text(encoding="utf-8")) if e.get("date")==day and e.get("status")=="published" and e.get("slug"))
+    return len(slugs)
+
+def require_owner_policy(root, post, old, now):
+    cfg=json.loads((root/".github/publisher-queue-config.json").read_text(encoding="utf-8"))
+    assert_ok(cfg.get("humanApprovalRequired") is True and cfg.get("publicationMode")=="owner-manual-only" and cfg.get("dailyLimit")==3,"Human approval policy not configured")
+    assert_ok(count_daily_publications(root,old,now)<cfg["dailyLimit"],"Site-wide daily quota reached (3 publications IST)")
+    for lang in ("en","hi"):
+        parser=BodyCheck(post["adminRequestId"]);parser.feed(post["body"][lang]);parser.close()
+        assert_ok(len(parser.external_urls)>=2,"At least two distinct cited HTTPS external sources per language required")
+
+def apply(request_path, request_id, root=ROOT, now=None, owner_approved=False):
     assert_ok(UUID.fullmatch(request_id), "Invalid request ID")
     request=json.loads(Path(request_path).read_text(encoding="utf-8"))
     assert_ok(request.get("id")==request_id, "Request ID mismatch")
@@ -76,6 +96,8 @@ def apply(request_path, request_id, root=ROOT, now=None):
     old=json.loads(source.read_text(encoding="utf-8"))
     if any(p.get("adminRequestId")==request_id for p in old):
         return None
+    if owner_approved:
+        require_owner_policy(root,post,old,now or dt.datetime.now(dt.timezone.utc))
     assert_ok(not any(p.get("slug")==slug for p in old),"Duplicate slug")
     assert_ok(not (root/"article"/slug).exists(),"Existing article path would be overwritten")
     assert_ok(post.get("category") in CATEGORIES and isinstance(post.get("isNews"),bool),"Invalid category/type")
@@ -121,7 +143,9 @@ def apply(request_path, request_id, root=ROOT, now=None):
     return post
 
 if __name__=="__main__":
-    post=apply(sys.argv[1],sys.argv[2])
+    if "--owner-approved" not in sys.argv[4:]:
+        raise SystemExit("Use the owner-approved manual workflow; direct CLI publishing is disabled.")
+    post=apply(sys.argv[1],sys.argv[2],owner_approved=True)
     if post is None:
         print("Request already published; nothing to do.")
         sys.exit(10)

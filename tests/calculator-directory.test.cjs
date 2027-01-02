@@ -20,11 +20,11 @@ const events={},win={IndiDeskLegacy:require('../assets/calculator-legacy.js'),In
 const context={document,window:win,localStorage:{getItem(){return 'en';}},history:{replaceState(a,b,c){win.location.hash=c;}},navigator:{},console,setTimeout,Date};
 vm.runInNewContext(script.replace('    var startHash =','    window.__test = {TOOLS,CATS,openTool,readVals,renderDirectory,applyLang};\n    var startHash ='),context);
 const h=win.__test;
-test(()=>assert.equal(h.TOOLS.length,256));test(()=>assert.equal(h.CATS.length,17));test(()=>assert.equal(new Set(h.TOOLS.map(t=>t.id)).size,256));
+test(()=>assert.equal(h.TOOLS.length,258));test(()=>assert.equal(h.CATS.length,17));test(()=>assert.equal(new Set(h.TOOLS.map(t=>t.id)).size,258));
 const legacy=fs.readFileSync(path.join(__dirname,'../docs/calculator-upgrade-inventory.md'),'utf8').match(/^- [a-z][a-z0-9-]*$/gm).map(s=>s.slice(2));
 test(()=>assert.equal(legacy.length,109));test(()=>assert.ok(legacy.every(id=>h.TOOLS.some(t=>t.id===id))));
-test(()=>assert.equal(root.querySelectorAll('.ich-tool-btn').length,256));
-test(()=>assert.equal(ids.get('ich-search-status').textContent,'256 calculators · 17 categories'));
+test(()=>assert.equal(root.querySelectorAll('.ich-tool-btn').length,258));
+test(()=>assert.equal(ids.get('ich-search-status').textContent,'258 calculators · 17 categories'));
 let exceptions=[],empty=[];
 for(const tool of h.TOOLS.filter(t=>!t.href)){
   try{h.openTool(tool.id,false);const res=ids.get('ich-res-val').textContent;if(!res||res==='—'||String(res).includes('NaN')||String(res).includes('Infinity'))empty.push([tool.id,res]);}catch(e){exceptions.push([tool.id,String(e)]);}
@@ -36,7 +36,7 @@ test(()=>{h.applyLang('hi');assert.equal(ids.get('ich-res-lbl').textContent,'प
 test(()=>{document.getElementById('ich-f-l').value='';document.getElementById('ich-f-l').listeners.input();assert.equal(ids.get('ich-res-val').textContent,'—');});
 test(()=>{ids.get('ich-reset-tool').listeners.click();assert.equal(ids.get('ich-res-val').textContent,'40 m²');});
 test(()=>{h.applyLang('en');h.openTool('days-between',false);document.getElementById('ich-f-a').value='2024-01-01';document.getElementById('ich-f-b').value='2025-01-01';document.getElementById('ich-f-b').listeners.input();assert.equal(ids.get('ich-res-val').textContent,'366 days');assert.deepEqual(ids.get('ich-stats').children.map(row=>row.children.map(x=>x.textContent)),[['Total weeks','52 weeks, 2 days'],['Calendar months','12 months, 0 days'],['Calendar years','1 year, 0 months, 0 days']]);h.applyLang('hi');assert.equal(ids.get('ich-res-val').textContent,'366 दिन');});
-test(()=>{let s=ids.get('ich-search');s.value='वर्गमूल';s.listeners.input.call(s);let links=root.querySelectorAll('.ich-tool-btn');assert.ok(links.some(x=>x.attrs['data-tid']==='square-root'));assert.ok(links.length<256);});
+test(()=>{let s=ids.get('ich-search');s.value='वर्गमूल';s.listeners.input.call(s);let links=root.querySelectorAll('.ich-tool-btn');assert.ok(links.some(x=>x.attrs['data-tid']==='square-root'));assert.ok(links.length<258);});
 test(()=>{h.openTool('inr-to-words',false);assert.equal(win.location.assigned,'/inr-to-words/');});
 test(()=>{h.openTool('words-to-inr',false);assert.equal(win.location.assigned,'/words-to-inr/');});
 test(()=>{win.location.hash='#inflation';events.hashchange();assert.equal(win.location.replaced,'/inflation-calculator/');});

@@ -7,7 +7,10 @@
   },
   "assets": {
     "directory": ".",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
-  "previews": {}
+  "previews": {},
+  "main": "edge/worker.mjs"
 }

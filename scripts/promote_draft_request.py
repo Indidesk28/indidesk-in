@@ -106,6 +106,9 @@ def build_publish_envelope(draft: dict, image_bytes: bytes, root: Path, now: dt.
     apply = q.load_module("promo_admin", root / ".github/admin-apply-request.py").apply
     check = q.load_module("promo_quality", root / "scripts/check_future_draft.py").check_draft
     cfg = q.read_json(root / ".github/publisher-queue-config.json")
+    if cfg.get("humanApprovalRequired"):
+        # Preparing a draft is not publication; the owner workflow independently checks the real daily quota.
+        cfg={**cfg,"dailyLimit":10**6,"agentLimits":{agent:10**6}}
     with tempfile.TemporaryDirectory() as td:
         fake = Path(td)
         (fake / "data").mkdir()
@@ -146,6 +149,8 @@ def cmd_list(root: Path) -> int:
 
 
 def cmd_promote(root: Path, agent: str, request_id: str, image_path: Path, output_path: Path | None, push: bool) -> int:
+    if push and q.read_json(root/".github/publisher-queue-config.json").get("humanApprovalRequired"):
+        raise ValueError("Direct promotion disabled; stage a local reviewed admin request for owner approval")
     ref = f"refs/heads/draft-request/{agent}/{request_id}"
     if not DRAFT_REF.fullmatch(ref):
         raise ValueError("Invalid draft agent or UUID")

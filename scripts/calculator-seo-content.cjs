@@ -2,6 +2,7 @@
  * engines, not financial or regulatory advice. Keep these in sync with the engines.
  * Scenarios are calculated at build time from the same validated tool definition. */
 'use strict';
+const priorityReferences=require('./calculator-priority-references.cjs');
 const formulas = new Map();
 function add(ids,en,hi){for(const id of ids.split(' '))formulas.set(id,[en,hi]);}
 add('sip monthly-investment epf-retirement savings-goal','With monthly contribution M, monthly rate r = annual percentage / 1200 and n months, future value = M × ((1+r)^n − 1) / r × (1+r). At zero rate, it is M × n. Contributions are made at the beginning of each month.','मासिक योगदान M, मासिक दर r = वार्षिक प्रतिशत / 1200 और n महीने होने पर भविष्य मूल्य = M × ((1+r)^n − 1) / r × (1+r)। शून्य दर पर M × n। योगदान माह की शुरुआत में माना जाता है।');
@@ -151,7 +152,7 @@ function guide(tool,defaults=Object.fromEntries(tool.fields.map(f=>[f.k,f.v]))){
    return n+(range.length?' ('+range.join(', ')+')':'');
   }).join('; ');
   const altQA=alt?'<h3>'+esc(h?'यदि '+label(alt.f,lang)+' को '+display(alt.f,alt.v,lang)+' करें तो क्या होगा?':'What if '+label(alt.f,lang)+' changes to '+display(alt.f,alt.v,lang)+'?')+'</h3><p>'+esc((h?'अन्य मान समान रखने पर नया परिणाम: ':'With the other example inputs unchanged, the new result is ')+(h?alt.hi:alt.en).mainLbl+': '+(h?alt.hi:alt.en).mainVal+'.')+'</p>':'';
-  return '<section lang="'+(h?'hi-IN':'en-IN')+'"><h2>'+esc(h?tool.hi+' — गणना कैसे होती है?':tool.en+' — how it works')+'</h2><p>'+esc(formula[index])+'</p><h3>'+esc(h?'इसे कैसे इस्तेमाल करें?':'How to use the calculator')+'</h3><p>'+esc(use+fields+'. '+(h?'इकाई और समय अवधि ध्यान से चुनें। मान बदलते ही परिणाम अपडेट होता है।':'Use the units and time period indicated by the labels. Change a value to update the result.'))+'</p><h3>'+esc(h?'गणना का उदाहरण':'Calculation example')+'</h3><p>'+esc(answer)+'</p><h2>'+esc(h?'अक्सर पूछे जाने वाले प्रश्न':'Frequently asked questions')+'</h2>'+altQA+'<h3>'+esc(repeated?(h?'कौन से मान दर्ज कर सकते हैं?':'What inputs are accepted?'):(h?'इस गणना की मान्यताएँ क्या हैं?':'What assumptions does this calculation use?'))+'</h3><p>'+esc(repeated?accepts:(limits||desc))+'</p></section>';
+  return '<section lang="'+(h?'hi-IN':'en-IN')+'"><h2>'+esc(h?tool.hi+' — गणना कैसे होती है?':tool.en+' — how it works')+'</h2><p>'+esc(formula[index])+'</p><h3>'+esc(h?'इसे कैसे इस्तेमाल करें?':'How to use the calculator')+'</h3><p>'+esc(use+fields+'. '+(h?'इकाई और समय अवधि ध्यान से चुनें। मान बदलते ही परिणाम अपडेट होता है।':'Use the units and time period indicated by the labels. Change a value to update the result.'))+'</p><h3>'+esc(h?'गणना का उदाहरण':'Calculation example')+'</h3><p>'+esc(answer)+'</p><h2>'+esc(h?'अक्सर पूछे जाने वाले प्रश्न':'Frequently asked questions')+'</h2>'+altQA+'<h3>'+esc(repeated?(h?'कौन से मान दर्ज कर सकते हैं?':'What inputs are accepted?'):(h?'इस गणना की मान्यताएँ क्या हैं?':'What assumptions does this calculation use?'))+'</h3><p>'+esc(repeated?accepts:(limits||desc))+'</p>'+priorityReferences.section(tool.id,lang,esc)+'</section>';
  }
  return '<div class="calculator-guide" data-calculator-guide>'+langSection('en')+langSection('hi')+'</div>';
 }

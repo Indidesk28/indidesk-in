@@ -1,0 +1,84 @@
+{
+  "enabled": true,
+  "timezone": "Asia/Kolkata",
+  "dailyLimit": 36,
+  "batchLimit": 1,
+  "agentLimits": {
+    "chatgpt-1": 6,
+    "chatgpt-2": 6,
+    "chatgpt-3": 6,
+    "chatgpt-4": 6,
+    "chatgpt-5": 6,
+    "antigravity": 6
+  },
+  "connectorImageIngest": true,
+  "agentCategories": {
+    "chatgpt-1": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ],
+    "chatgpt-2": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ],
+    "chatgpt-3": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ],
+    "chatgpt-4": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ],
+    "chatgpt-5": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ],
+    "antigravity": [
+      "News",
+      "India",
+      "Politics",
+      "Finance",
+      "Jobs",
+      "Tech",
+      "Sports",
+      "Entertainment",
+      "Govt Schemes"
+    ]
+  },
+  "minimumGapMinutes": 0
+}

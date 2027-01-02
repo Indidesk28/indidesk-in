@@ -327,8 +327,8 @@ def request_refs(root, request_branch=None):
 
 def run(root, publish=False, request_branch=None):
     cfg = read_json(root / ".github/publisher-queue-config.json")
-    if publish and not cfg["enabled"]:
-        raise RuntimeError("Production queue is disabled; owner activation required")
+    if publish and (not cfg["enabled"] or cfg.get("humanApprovalRequired") is True):
+        raise RuntimeError("Production queue is disabled; use owner-approved manual publication")
     if git(root, "status", "--porcelain"):
         raise RuntimeError("Queue requires a clean checkout")
     base = git(root, "rev-parse", "HEAD")

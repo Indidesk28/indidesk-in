@@ -43,6 +43,8 @@ def slot_rows(newsroom, ledger, inbox, now):
             state = "PREPARATION_WINDOW"
         else:
             state = "UPCOMING"
+        if cfg.get("optional") and state in ("MISSED_NO_COMPLETE_REQUEST","PARTIAL_OVERDUE","PENDING_OVERDUE","AWAITING_SUBMISSION"):
+            state = "OPTIONAL_REVIEW_WINDOW"
         reqs = [e.get("queueRequest") for e in committed if e.get("queueRequest")]
         rows.append({"slot":key, "agent":agent, "state":state,
                      "committedCount":len(committed), "expectedCount":max_per_slot,

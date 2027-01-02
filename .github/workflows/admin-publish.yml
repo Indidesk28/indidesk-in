@@ -7,6 +7,10 @@ on:
         description: Validate without publishing or pushing any changes
         type: boolean
         default: false
+      human_approved:
+        description: I personally reviewed the exact pinned article and its sources
+        type: boolean
+        default: false
       request_id:
         required: false
         type: string
@@ -20,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && !inputs.preflight_only
+    if: github.ref == 'refs/heads/main' && !inputs.preflight_only && inputs.human_approved && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -36,7 +40,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: pip install --no-cache-dir pillow
+      - run: pip install --no-cache-dir pillow lxml
       - name: Fetch pinned owner-approved request and validate
         id: prepare
         env:
@@ -51,7 +55,7 @@ jobs:
           [[ "$(git rev-parse FETCH_HEAD)" == "$REQUEST_SHA" ]]
           git show "FETCH_HEAD:admin-portal/requests/$REQUEST_ID.json" > "$RUNNER_TEMP/admin-request.json"
           status=0
-          python3 .github/admin-apply-request.py "$RUNNER_TEMP/admin-request.json" "$REQUEST_ID" "$RUNNER_TEMP/admin-post.json" || status=$?
+          python3 .github/admin-apply-request.py "$RUNNER_TEMP/admin-request.json" "$REQUEST_ID" "$RUNNER_TEMP/admin-post.json" --owner-approved || status=$?
           if [[ "$status" == "10" ]]; then echo "already=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           [[ "$status" == "0" ]]
           # Existing isolated validator compares against live posts, so temporarily
@@ -73,8 +77,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Never publish a candidate dated for yesterday if a build crosses midnight IST.
+          python3 -c 'import datetime,json,sys; p=json.load(open(sys.argv[1])); assert p["date"]==datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5,minutes=30))).date().isoformat()' "$RUNNER_TEMP/admin-post.json"
           slug="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["slug"])' "$RUNNER_TEMP/admin-post.json")"
-          git add -- data/posts.json "assets/thumbs/$slug.webp" article index.html sitemap.xml news-sitemap.xml feed.xml _redirects jobs finance news politics technology government-schemes india sports entertainment astro health
+          python3 -c 'import json,sys; from pathlib import Path; p=json.load(open(sys.argv[1])); f=Path("data/publish_log.json"); a=json.loads(f.read_text()); a.append(dict(date=p["date"],timestampIst=p["publishedAt"],status="published",slug=p["slug"],category=p["category"],postRole="owner-approved",ownerRequest=p["adminRequestId"])); f.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")' "$RUNNER_TEMP/admin-post.json"
+          git add -- data/posts.json data/publish_log.json "assets/thumbs/$slug.webp" article hi assets/locale-routes.json index.html sitemap.xml news-sitemap.xml feed.xml _redirects jobs finance news politics technology government-schemes india sports entertainment astro health
           git diff --cached --quiet && { echo "No changes to publish"; exit 1; }
           git config user.name 'IndiDesk manual publisher'
           git config user.email 'indidesk28@gmail.com'
@@ -98,7 +105,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: pip install --no-cache-dir pillow
+      - run: pip install --no-cache-dir pillow lxml
       - name: Validate a synthetic request in the disposable checkout
         shell: bash
         run: |

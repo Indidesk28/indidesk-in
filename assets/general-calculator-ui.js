@@ -24,12 +24,13 @@
     render();
   }
   for(const f of tool.fields){$('general-'+f.k).addEventListener('input',render);$('general-'+f.k).addEventListener('change',render);}
-  $('general-en').addEventListener('click',()=>apply('en'));
-  $('general-hi').addEventListener('click',()=>apply('hi'));
+  function choose(l){const alt=document.querySelector?.('link[hreflang="'+l+'-IN"]');if(alt)return;apply(l);}
+  $('general-en').addEventListener('click',()=>choose('en'));
+  $('general-hi').addEventListener('click',()=>choose('hi'));
   window.addEventListener('indidesk:langchange',e=>{if(e.detail?.lang)apply(e.detail.lang);});
   $('general-reset').addEventListener('click',()=>{for(const f of tool.fields)$('general-'+f.k).value=f.v;render();});
   $('general-print').addEventListener('click',()=>window.print());
   copy.addEventListener('click',async()=>{if(!valid)return;try{await navigator.clipboard.writeText(copyText);status.textContent=t('Copied.','कॉपी हो गया।');}catch(e){status.textContent=t('Select the result and copy manually.','परिणाम चुनकर कॉपी करें।');}});
   let start='en';try{start=localStorage.getItem('indidesk_lang')||'en';}catch(e){}
-  apply(start);
+  apply(document.querySelector?.('link[hreflang="hi-IN"]') ? (location.pathname.startsWith('/hi/')?'hi':'en') : start);
 })();

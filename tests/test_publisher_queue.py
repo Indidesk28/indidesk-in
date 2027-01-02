@@ -23,12 +23,12 @@ class QueueTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "data").mkdir()
         (self.root / ".github").mkdir()
-        self.cfg = q.read_json(ROOT / ".github/publisher-queue-config.json")
+        self.cfg = q.read_json(ROOT / "tests/fixtures/legacy-queue-config.json")
         q.write_json(self.root / ".github/publisher-queue-config.json", self.cfg)
         self.source = self.root / "data/posts.json"
         self.old = [{"slug":"existing-story", "date":"2026-12-28", "title":{"en":"An unrelated earlier headline", "hi":"पुराना समाचार"}}]
         q.write_json(self.source, self.old)
-        q.write_json(self.root / "data/newsroom_config.json", q.read_json(ROOT / "data/newsroom_config.json"))
+        q.write_json(self.root / "data/newsroom_config.json", q.read_json(ROOT / "tests/fixtures/legacy-hourly-newsroom.json"))
         self.apply = q.load_module("apply", ROOT / ".github/admin-apply-request.py").apply
         self.check = q.load_module("quality", ROOT / "scripts/check_future_draft.py").check_draft
         self.log = []

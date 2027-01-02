@@ -51,7 +51,7 @@
       hc_sip_n: 'SIP Calculator', hc_sip_s: 'Mutual fund wealth',
       hc_fd_n: 'FD Calculator', hc_fd_s: 'Bank fixed deposit',
       hc_rd_n: 'RD Calculator', hc_rd_s: 'Recurring deposit',
-      hc_ppf_n: 'PPF Calculator', hc_ppf_s: '7.1% tax-free fund',
+      hc_ppf_n: 'PPF Calculator', hc_ppf_s: 'Savings maturity estimate',
       hc_tax_n: 'Income Tax 26-27', hc_tax_s: 'New vs Old Regime',
       hc_sal_n: 'Salary Calculator', hc_sal_s: 'CTC to in-hand pay',
       hc_gst_n: 'GST Calculator', hc_gst_s: 'Add or remove GST',
@@ -166,7 +166,7 @@
       hc_sip_n: 'SIP कैलकुलेटर', hc_sip_s: 'म्यूचुअल फंड रिटर्न',
       hc_fd_n: 'FD कैलकुलेटर', hc_fd_s: 'बैंक फिक्स्ड डिपॉज़िट',
       hc_rd_n: 'RD कैलकुलेटर', hc_rd_s: 'आवर्ती जमा योजना',
-      hc_ppf_n: 'PPF कैलकुलेटर', hc_ppf_s: '7.1% कर-मुक्त बचत',
+      hc_ppf_n: 'PPF कैलकुलेटर', hc_ppf_s: 'बचत परिपक्वता बचत',
       hc_tax_n: 'इनकम टैक्स 26-27', hc_tax_s: 'नया बनाम पुराना स्लैब',
       hc_sal_n: 'सैलरी कैलकुलेटर', hc_sal_s: 'CTC से इन-हैंड वेतन',
       hc_gst_n: 'GST कैलकुलेटर', hc_gst_s: 'GST जोड़ें या हटाएँ',
@@ -291,7 +291,7 @@
 
   var headerMount = document.getElementById('site-header-mount');
   var footerMount = document.getElementById('site-footer-mount');
-  var isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+  var isHome = window.location.pathname === '/' || window.location.pathname === '/index.html' || window.location.pathname === '/hi/';
 
   if (headerMount) {
     headerMount.innerHTML =
@@ -457,14 +457,21 @@
   setInterval(function () { formatLiveDate(curLang); }, 60000);
 
   var postsCache = null;
+  var localeAlternates = {};
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (link) {
+    var lang = link.getAttribute('hreflang');
+    if (lang === 'en-IN' || lang === 'hi-IN') localeAlternates[lang.slice(0,2)] = new URL(link.href).pathname;
+  });
+  var routeLang = localeAlternates.en && localeAlternates.hi ? (location.pathname.startsWith('/hi/') ? 'hi' : 'en') : null;
   var curLang = 'en';
   try { curLang = localStorage.getItem('indidesk_lang') || 'en'; } catch (e) {}
+  if (routeLang) curLang = routeLang;
 
   function applyLang(lang) {
     curLang = lang === 'hi' ? 'hi' : 'en';
     var t = dict[curLang];
     document.documentElement.setAttribute('data-indidesk-lang', curLang);
-    document.documentElement.setAttribute('lang', curLang);
+    document.documentElement.setAttribute('lang', curLang + '-IN');
     try { localStorage.setItem('indidesk_lang', curLang); } catch (e) {}
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
@@ -507,7 +514,7 @@
   ];
 
   function artUrl(slug) {
-    return '/article/' + encodeURIComponent(slug) + '/';
+    return (curLang === 'hi' && routeLang ? '/hi' : '') + '/article/' + encodeURIComponent(slug) + '/';
   }
 
   function makeCard(p) {
@@ -664,11 +671,11 @@
 
     /* Static / Dynamic Article Reader Page */
     var artRoot = document.getElementById('id-article-view');
-    if (artRoot) {
+    if (artRoot && !routeLang) {
       var ap = new URLSearchParams(window.location.search);
       var slug = artRoot.getAttribute('data-article-slug') || ap.get('slug') || '';
       var post = posts.find(function (p) { return p.slug === slug; }) || posts[0];
-      document.title = post.title[curLang] + ' – IndiDesk.in';
+      if (!routeLang) document.title = post.title[curLang] + ' – IndiDesk.in';
       document.getElementById('id-art-bc-cat').textContent = catLabel(post.category);
       document.getElementById('id-art-bc-cat').href = categoryHref(post.category);
       document.getElementById('id-art-bc-title').textContent = post.title[curLang];
@@ -687,7 +694,7 @@
       if (!artRoot.dataset.origEn && bodyEl) {
         artRoot.dataset.origEn = bodyEl.innerHTML;
       }
-      if (curLang === 'en' && artRoot.dataset.origEn && artRoot.getAttribute('data-article-slug')) {
+      if ((routeLang || 'en') === curLang && artRoot.dataset.origEn && artRoot.getAttribute('data-article-slug')) {
         bodyEl.innerHTML = artRoot.dataset.origEn;
         if (tocBox) tocBox.style.display = '';
       } else {
@@ -751,9 +758,33 @@
   }
 
   /* Bind lang buttons & drawer */
+  // Preserve in-progress calculator values across intentional language navigation.
+  // Values stay in this tab's sessionStorage and are removed immediately after restoration.
+  var transferKey = 'indidesk_lang_transfer';
+  function switchLocale(to) {
+    var values={};
+    document.querySelectorAll('#seo-calc-mount input[id],#seo-calc-mount select[id],#fx-tool input[id],#fx-tool select[id],#currency-input,.general-fields input[id],.general-fields select[id],#indidesk-calcs input[id],#indidesk-calcs select[id]').forEach(function(el){ values[el.id]=el.value; });
+    try { sessionStorage.setItem(transferKey, JSON.stringify({path:localeAlternates[to],values:values})); } catch(e) {}
+    location.assign(localeAlternates[to] + location.hash);
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    try {
+      var transfer=JSON.parse(sessionStorage.getItem(transferKey)||'null');
+      sessionStorage.removeItem(transferKey);
+      if(transfer && transfer.path===location.pathname) Object.keys(transfer.values).forEach(function(id){
+        var el=document.getElementById(id);if(el){el.value=transfer.values[id];el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+      });
+    } catch(e) {}
+  });
   document.addEventListener('click', function (e) {
     var lb = e.target.closest('[data-lang-btn]');
-    if (lb) applyLang(lb.getAttribute('data-lang-btn'));
+    if (lb) {
+      var requested = lb.getAttribute('data-lang-btn');
+      if (routeLang && localeAlternates[requested]) {
+        e.preventDefault(); if(requested !== routeLang) switchLocale(requested); return;
+      }
+      applyLang(requested);
+    }
   });
   var openBtn = document.getElementById('id-menu-open');
   var mobSearch = document.getElementById('id-mob-search');
@@ -787,6 +818,25 @@
   }
 
   applyLang(curLang);
+  if (routeLang) {
+    document.querySelectorAll('#site-header-mount [data-lang-btn]').forEach(function (button) {
+      var lang = button.getAttribute('data-lang-btn'), anchor = document.createElement('a');
+      anchor.className = button.className; anchor.textContent = button.textContent;
+      anchor.href = localeAlternates[lang]; anchor.setAttribute('data-lang-btn',lang); anchor.hreflang = lang + '-IN';
+      if (lang === routeLang) anchor.setAttribute('aria-current','page');
+      button.replaceWith(anchor);
+    });
+    if (routeLang === 'hi') {
+      fetch('/assets/locale-routes.json').then(function(r){return r.json();}).then(function(paths){
+        var known = new Set(paths);
+        document.querySelectorAll('#site-header-mount a[href],#site-footer-mount a[href]').forEach(function(a){
+          var u = new URL(a.href,location.href);
+          var slug = u.pathname.replace(/^\/|\/$/g,'');
+          if (u.origin===location.origin && known.has(slug) && !u.hash && !a.hreflang) a.href='/hi'+u.pathname+u.search+u.hash;
+        });
+      }).catch(function(){});
+    }
+  }
 
   /* Fetch only the data this page needs. The full publishing source remains
      available for legacy readers or a temporarily incomplete deployment. */

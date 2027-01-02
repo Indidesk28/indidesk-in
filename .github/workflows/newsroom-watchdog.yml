@@ -1,8 +1,7 @@
 name: IndiDesk newsroom watchdog
 on:
-  # Check 30 min after every hourly slot (06:30–23:30 IST) + verified end-of-day audit (23:45 IST).
+  # Optional end-of-day review only. No missing-article quota or auto-publish.
   schedule:
-    - cron: '0 1-18 * * *'
     - cron: '15 18 * * *'
   workflow_dispatch:
   pull_request:
@@ -24,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --no-cache-dir pillow
+      - run: pip install --no-cache-dir pillow lxml
       - run: python3 -m unittest discover -s tests -p test_newsroom_watchdog.py
   watch:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -40,7 +39,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --no-cache-dir pillow
+      - run: pip install --no-cache-dir pillow lxml
       - name: Check all slot records
         env:
           EVENT: ${{ github.event_name }}

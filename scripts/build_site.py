@@ -161,7 +161,7 @@ TOP_10_CALCS = [
     ("SIP Calculator", "Mutual fund wealth", "/sip-calculator/", "hc_sip"),
     ("FD Calculator", "Bank fixed deposit", "/fd-calculator/", "hc_fd"),
     ("RD Calculator", "Recurring deposit", "/rd-calculator/", "hc_rd"),
-    ("PPF Calculator", "7.1% tax-free fund", "/ppf-calculator/", "hc_ppf"),
+    ("PPF Calculator", "Savings maturity estimate", "/ppf-calculator/", "hc_ppf"),
     ("Income Tax 26-27", "New vs Old Regime", "/income-tax-calculator/", "hc_tax"),
     ("Salary Calculator", "CTC to in-hand pay", "/in-hand-salary-calculator/", "hc_sal"),
     ("GST Calculator", "Add or remove GST", "/gst-calculator/", "hc_gst"),
@@ -735,7 +735,7 @@ def build_article_pages(posts: list[dict]) -> None:
             "publisher": {
                 "@type": "Organization",
                 "@id": f"{SITE_URL}/#organization",
-                "name": "IndiDesk",
+                "name": "IndiDesk.in",
                 "url": f"{SITE_URL}/",
                 "logo": {
                     "@type": "ImageObject",
@@ -967,7 +967,12 @@ def build_legacy_article_index(posts: list[dict]) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>All Articles – IndiDesk.in</title>
   <meta name="description" content="Browse all verified India news, finance explainers, job verification guides, and government scheme articles on IndiDesk.in."/>
-  <meta name="robots" content="noindex,follow"/>
+  <meta name="robots" content="index,follow,max-image-preview:large"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="All Articles – IndiDesk.in"/>
+  <meta property="og:description" content="Browse the news and guides archive."/>
+  <meta property="og:image" content="{SITE_URL}/assets/indidesk-og.jpg"/>
+  <meta property="og:url" content="{SITE_URL}/article/"/>
   <meta name="theme-color" content="#101D35"/>
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
@@ -1095,8 +1100,8 @@ def build_homepage(posts: list[dict]) -> None:
         "@context": "https://schema.org",
         "@type": "WebSite",
         "@id": f"{SITE_URL}/#website",
-        "name": "IndiDesk",
-        "alternateName": "IndiDesk.in",
+        "name": "IndiDesk.in",
+        "alternateName": "IndiDesk",
         "url": f"{SITE_URL}/",
         "inLanguage": ["en-IN", "hi-IN"],
         "publisher": {"@id": f"{SITE_URL}/#organization"},
@@ -1110,8 +1115,8 @@ def build_homepage(posts: list[dict]) -> None:
         "@context": "https://schema.org",
         "@type": "Organization",
         "@id": f"{SITE_URL}/#organization",
-        "name": "IndiDesk",
-        "alternateName": "IndiDesk.in",
+        "name": "IndiDesk.in",
+        "alternateName": "IndiDesk",
         "url": f"{SITE_URL}/",
         "logo": {
             "@type": "ImageObject",
@@ -1145,7 +1150,7 @@ def build_homepage(posts: list[dict]) -> None:
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>IndiDesk.in – Indian News, Finance, Calculators, Jobs &amp; Govt Schemes</title>
-  <meta name="description" content="IndiDesk.in offers verified Indian news, finance guides, 257 free calculators, official govt job portals, and scheme updates in English and Hindi."/>
+  <meta name="description" content="IndiDesk.in offers verified Indian news, finance guides, {len(CALC_SLUGS)} free calculators, official govt job portals, and scheme updates in English and Hindi."/>
   <meta name="robots" content="index,follow,max-image-preview:large"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="IndiDesk.in"/>
@@ -1389,7 +1394,7 @@ def file_lastmod(
     return fallback
 
 
-def build_sitemap(posts: list[dict]) -> None:
+def build_sitemap(posts: list[dict], variants=()) -> None:
     latest_date = max(p["date"] for p in posts) if posts else "2026-12-27"
     _, git_dates, dirty_paths = _load_git_file_dates()
     existing_lastmods = _load_existing_sitemap_lastmods()
@@ -1400,6 +1405,7 @@ def build_sitemap(posts: list[dict]) -> None:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
         f'  <url><loc>{SITE_URL}/</loc><lastmod>{latest_date}</lastmod><priority>1.0</priority></url>',
         f'  <url><loc>{calc_hub_url}</loc><lastmod>{calc_hub_lm}</lastmod><priority>0.95</priority></url>',
+        f'  <url><loc>{SITE_URL}/article/</loc><lastmod>{latest_date}</lastmod></url>',
     ]
     for c in CALC_SLUGS:
         url = f"{SITE_URL}/{c}/"
@@ -1434,12 +1440,21 @@ def build_sitemap(posts: list[dict]) -> None:
         url = f"{SITE_URL}/{t}/"
         lm = file_lastmod(os.path.join(t, "index.html"), latest_date, git_dates, dirty_paths, existing_lastmods, url)
         lines.append(f'  <url><loc>{url}</loc><lastmod>{lm}</lastmod><priority>{prio}</priority></url>')
+    en_xml = ET.fromstring("\n".join(lines + ["</urlset>"]))
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    dates = {u.findtext("sm:loc", namespaces=ns): u.findtext("sm:lastmod", namespaces=ns) for u in en_xml.findall("sm:url", ns)}
+    for slug in sorted(variants):
+        en = SITE_URL + "/" + (slug + "/" if slug else "")
+        if en not in dates:
+            continue
+        hi = SITE_URL + "/hi/" + (slug + "/" if slug else "")
+        lines.append(f'  <url><loc>{hi}</loc><lastmod>{dates[en] or latest_date}</lastmod></url>')
     lines.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
 
-def build_news_sitemap(posts: list[dict]) -> None:
+def build_news_sitemap(posts: list[dict], variants=()) -> None:
     """Google News sitemap listing eligible recent news articles (last 48 hours)."""
     cutoff_utc = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=48)
     news_cats = ("News", "India", "Politics", "Finance", "Sports")
@@ -1472,6 +1487,13 @@ def build_news_sitemap(posts: list[dict]) -> None:
             "    </news:news>",
             "  </url>",
         ])
+    for p in news_posts:
+        if "article/" + p["slug"] not in variants:
+            continue
+        lines.extend(["  <url>", f"    <loc>{SITE_URL}/hi/article/{p['slug']}/</loc>", "    <news:news>",
+                      "      <news:publication>", "        <news:name>IndiDesk.in</news:name>", "        <news:language>hi</news:language>",
+                      "      </news:publication>", f"      <news:publication_date>{p.get('publishedAt') or (p['date'] + 'T00:00:00+05:30')}</news:publication_date>",
+                      f"      <news:title>{html.escape(p['title']['hi'])}</news:title>", "    </news:news>", "  </url>"])
     lines.append("</urlset>")
     with open(os.path.join(ROOT, "news-sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
@@ -1525,7 +1547,7 @@ def build_jobs_page(posts: list[dict]) -> None:
         f.write(updated)
 
 
-def build_redirects(posts: list[dict]) -> None:
+def build_redirects(posts: list[dict], variants=()) -> None:
     """Emit exact-match 301 redirects from slashless URLs to canonical trailing-slash URLs.
 
     Cloudflare Workers Static Assets auto-trailing-slash defaults to 307 (temporary).
@@ -1540,6 +1562,7 @@ def build_redirects(posts: list[dict]) -> None:
     import build_astro_suite
     paths.extend(build_astro_suite.ASTRO_TOOL_SLUGS)
     paths.extend(t for t, _ in TRUST_SLUGS)
+    paths.extend("hi/" + slug if slug else "hi" for slug in sorted(variants))
     seen: set[str] = set()
     lines = [
         "# Generated by scripts/build_site.py — do not edit manually.",
@@ -1572,10 +1595,14 @@ def main() -> None:
     build_astro_page(posts)
     build_astro_suite.build_all_astro_tools()
     build_health_page(posts)
-    build_sitemap(posts)
-    build_news_sitemap(posts)
+    import build_localized
+    # The source module object works when directly executed and imported.
+    import sys
+    variants = build_localized.build(ROOT, posts, CALC_SLUGS, sys.modules[__name__])
+    build_sitemap(posts, variants)
+    build_news_sitemap(posts, variants)
     build_feed(posts)
-    build_redirects(posts)
+    build_redirects(posts, variants)
     print(f"Built {len(posts)} static articles (with 16:9 WebP hero, attribution & E-E-A-T graph), 11 bilingual trust pages, v4 homepage, Jobs hub auto-list, category SEO pages, Astro suite (7 tools), sitemap.xml, news-sitemap.xml, feed.xml, and _redirects.")
 
 

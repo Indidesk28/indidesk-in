@@ -1,0 +1,384 @@
+{
+  "site": "https://indidesk.in",
+  "brand": "IndiDesk.in",
+  "existingPostsProtection": {
+    "neverDelete": true,
+    "neverOverwrite": true,
+    "neverReplace": true,
+    "neverChangePublishedSlugs": true,
+    "neverUnpublishWithoutAuthorization": true,
+    "alwaysCreateSeparateNewPosts": true,
+    "updateOnlyWhenExplicitlyAuthorized": true
+  },
+  "schedule": {
+    "mode": "six-agent-hourly-pair-publication",
+    "timezone": "Asia/Kolkata",
+    "maxPostsPerSlot": 2,
+    "slotOverrides": [
+      {
+        "agent": "chatgpt-4",
+        "targetSlotIst": "2027-01-01T15:00:00+05:30",
+        "maxPostsPerSlot": 4
+      }
+    ],
+    "maxDailyPosts": 36,
+    "minimumGapMinutes": 0,
+    "prepareMinutesBeforeSlot": 25,
+    "skipIfNoMajorNewStory": true,
+    "allowImmediateBreakingOutsideSlots": false,
+    "dailySlots": [
+      {
+        "timeIst": "06:00",
+        "prepareAtIst": "05:35",
+        "label": "06:00 IST",
+        "cron": "0 6 * * *",
+        "category": "Breaking News + Finance",
+        "agent": "chatgpt-1"
+      },
+      {
+        "timeIst": "07:00",
+        "prepareAtIst": "06:35",
+        "label": "07:00 IST",
+        "cron": "0 7 * * *",
+        "category": "Breaking News + Jobs",
+        "agent": "chatgpt-2"
+      },
+      {
+        "timeIst": "08:00",
+        "prepareAtIst": "07:35",
+        "label": "08:00 IST",
+        "cron": "0 8 * * *",
+        "category": "Breaking News + Govt Schemes",
+        "agent": "chatgpt-3"
+      },
+      {
+        "timeIst": "09:00",
+        "prepareAtIst": "08:35",
+        "label": "09:00 IST",
+        "cron": "0 9 * * *",
+        "category": "Breaking News + Finance",
+        "agent": "chatgpt-4"
+      },
+      {
+        "timeIst": "10:00",
+        "prepareAtIst": "09:35",
+        "label": "10:00 IST",
+        "cron": "0 10 * * *",
+        "category": "Breaking News + India",
+        "agent": "chatgpt-5"
+      },
+      {
+        "timeIst": "11:00",
+        "prepareAtIst": "10:35",
+        "label": "11:00 IST",
+        "cron": "0 11 * * *",
+        "category": "Breaking News + Jobs",
+        "agent": "antigravity"
+      },
+      {
+        "timeIst": "12:00",
+        "prepareAtIst": "11:35",
+        "label": "12:00 IST",
+        "cron": "0 12 * * *",
+        "category": "Breaking News + Politics",
+        "agent": "chatgpt-1"
+      },
+      {
+        "timeIst": "13:00",
+        "prepareAtIst": "12:35",
+        "label": "13:00 IST",
+        "cron": "0 13 * * *",
+        "category": "Breaking News + Finance",
+        "agent": "chatgpt-2"
+      },
+      {
+        "timeIst": "14:00",
+        "prepareAtIst": "13:35",
+        "label": "14:00 IST",
+        "cron": "0 14 * * *",
+        "category": "Breaking News + Tech",
+        "agent": "chatgpt-3"
+      },
+      {
+        "timeIst": "15:00",
+        "prepareAtIst": "14:35",
+        "label": "15:00 IST",
+        "cron": "0 15 * * *",
+        "category": "Breaking News + Govt Schemes",
+        "agent": "chatgpt-4"
+      },
+      {
+        "timeIst": "16:00",
+        "prepareAtIst": "15:35",
+        "label": "16:00 IST",
+        "cron": "0 16 * * *",
+        "category": "Breaking News + Sports",
+        "agent": "chatgpt-5"
+      },
+      {
+        "timeIst": "17:00",
+        "prepareAtIst": "16:35",
+        "label": "17:00 IST",
+        "cron": "0 17 * * *",
+        "category": "Breaking News + Finance",
+        "agent": "antigravity"
+      },
+      {
+        "timeIst": "18:00",
+        "prepareAtIst": "17:35",
+        "label": "18:00 IST",
+        "cron": "0 18 * * *",
+        "category": "Breaking News + Jobs",
+        "agent": "chatgpt-1"
+      },
+      {
+        "timeIst": "19:00",
+        "prepareAtIst": "18:35",
+        "label": "19:00 IST",
+        "cron": "0 19 * * *",
+        "category": "Breaking News + Govt Schemes",
+        "agent": "chatgpt-2"
+      },
+      {
+        "timeIst": "20:00",
+        "prepareAtIst": "19:35",
+        "label": "20:00 IST",
+        "cron": "0 20 * * *",
+        "category": "Breaking News + Finance",
+        "agent": "chatgpt-3"
+      },
+      {
+        "timeIst": "21:00",
+        "prepareAtIst": "20:35",
+        "label": "21:00 IST",
+        "cron": "0 21 * * *",
+        "category": "Breaking News + Jobs",
+        "agent": "chatgpt-4"
+      },
+      {
+        "timeIst": "22:00",
+        "prepareAtIst": "21:35",
+        "label": "22:00 IST",
+        "cron": "0 22 * * *",
+        "category": "Breaking News + Entertainment",
+        "agent": "chatgpt-5"
+      },
+      {
+        "timeIst": "23:00",
+        "prepareAtIst": "22:35",
+        "label": "23:00 IST",
+        "cron": "0 23 * * *",
+        "category": "Breaking News + India",
+        "agent": "antigravity"
+      }
+    ],
+    "dailyReportIst": "23:45",
+    "note": "Six-agent hourly pair publication (06:00-23:00 IST, 18 turns x 2 posts = 36/day, 6 per agent): each turn publishes 1 latest Breaking News (300-450w EN + HI) plus 1 deeper Content-Focus article (500-650w EN + HI, 3+ internal links) under the same hourly targetSlotIst. Content-Focus posts may be pre-queued via publishAfter; GitHub Actions drains both back-to-back within a 60-min recovery window. Watchdog checks 30 min after every hourly slot plus a verified 23:45 IST audit.",
+    "slotIdentityRequiredFromIst": "2027-01-01"
+  },
+  "topics": [
+    "Jobs & Recruitment (Government & Private)",
+    "Politics, Elections & Parliament",
+    "Finance, Banking & Government Schemes",
+    "Sports & Technology",
+    "Breaking News & Political Analysis",
+    "Major News, Explainers & National Updates",
+    "Entertainment, Movies & Trending Stories",
+    "All 36 Indian states and Union Territories",
+    "International affairs affecting India"
+  ],
+  "statesAndUTs": [
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chhattisgarh",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal",
+    "Andaman and Nicobar Islands",
+    "Chandigarh",
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Delhi",
+    "Jammu and Kashmir",
+    "Ladakh",
+    "Lakshadweep",
+    "Puducherry"
+  ],
+  "governmentJobsMonitor": {
+    "bodies": [
+      "UPSC",
+      "SSC",
+      "Railway Recruitment (RRB)",
+      "Banking (IBPS/SBI/RBI)",
+      "Defence",
+      "Police",
+      "PSUs",
+      "State Governments",
+      "Teaching Jobs",
+      "Universities and Public Institutions",
+      "Private-sector & IT corporate hiring",
+      "Private banks & manufacturing",
+      "Fresher vacancies, walk-in interviews, internships & WFH jobs"
+    ],
+    "requiredFields": [
+      "organization",
+      "postName",
+      "vacancies",
+      "qualification",
+      "ageLimit",
+      "salary",
+      "applicationFee",
+      "startDate",
+      "lastDate",
+      "selectionProcedure",
+      "officialNotificationPdf",
+      "officialApplicationLink"
+    ],
+    "officialOnlyRule": "Never invent missing recruitment information. Verify dates, vacancies, eligibility, salary, and fees against official notifications or official company careers pages before publishing."
+  },
+  "governmentSchemesMonitor": {
+    "scope": [
+      "Central Government Schemes",
+      "State Government Schemes"
+    ],
+    "requiredFields": [
+      "objectives",
+      "eligibility",
+      "benefits",
+      "requiredDocuments",
+      "applicationProcess",
+      "importantDates",
+      "officialWebsite"
+    ],
+    "officialOnlyRule": "Never invent scheme benefits, payout amounts, dates, or eligibility rules."
+  },
+  "trustedSources": {
+    "primaryOfficial": [
+      "pib.gov.in",
+      "rbi.org.in",
+      "incometax.gov.in",
+      "sansad.in",
+      "eci.gov.in",
+      "upsc.gov.in",
+      "ssc.gov.in",
+      "rrbapply.gov.in",
+      "ibps.in",
+      "sbi.co.in",
+      "ncs.gov.in",
+      "employmentnews.gov.in",
+      "myscheme.gov.in",
+      "pmkisan.gov.in",
+      "nsiindia.gov.in",
+      "bcci.tv",
+      "icc-cricket.com"
+    ],
+    "majorEditorial": [
+      "timesofindia.indiatimes.com",
+      "thehindu.com",
+      "indianexpress.com",
+      "hindustantimes.com",
+      "ndtv.com",
+      "news18.com",
+      "indiatoday.in",
+      "economictimes.indiatimes.com",
+      "moneycontrol.com",
+      "business-standard.com",
+      "livemint.com",
+      "tribuneindia.com",
+      "reuters.com",
+      "apnews.com",
+      "ptinews.com",
+      "aninews.in",
+      "espncricinfo.com",
+      "cricbuzz.com",
+      "sportstar.thehindu.com",
+      "gadgets360.com",
+      "techcrunch.com",
+      "theverge.com",
+      "bollywoodhungama.com",
+      "variety.com",
+      "deadline.com"
+    ]
+  },
+  "manualApprovalRequiredFor": [
+    "Sensitive political allegations",
+    "Controversial claims",
+    "Communal or religious issues",
+    "Serious criminal accusations",
+    "Unverified breaking news",
+    "Conflicting financial information",
+    "Unverified viral social media claims"
+  ],
+  "seoRules": {
+    "titleMaxChars": 70,
+    "metaDescriptionRange": [
+      120,
+      165
+    ],
+    "minWordCountEn": 220,
+    "minIndependentSources": 2,
+    "requireBilingualHi": true,
+    "originalContentRule": "Research and verify news from reliable sources, then write articles independently in IndiDesk's own editorial style. Never copy articles from other publishers.",
+    "inlineSourceAttributionRule": "Do not add bulky, separate source-credit sections. Integrate relevant source links and attribution naturally within the article body.",
+    "thumbnail": {
+      "format": "WEBP",
+      "width": 1200,
+      "height": 675,
+      "maxBytes": 150000,
+      "preferUnderBytes": 120000,
+      "noTextOverlays": true,
+      "preferAiGeneratedEditorialIllustrations": true,
+      "requireAiGeneratedIllustrationCaption": true,
+      "useLicensedPhotosWhenNecessary": true,
+      "neverPresentAiIllustrationsAsAuthenticPhotos": true,
+      "neverGenerateFakePortraitsOfRealPeople": true,
+      "requireCreditAndSourceForLicensedPhotos": true,
+      "compactCreditStyle": "Keep licensed-photo captions concise and discreet (e.g. 'Photo: PMO India · GODL-India'), retaining the mandatory source/licence attribution link without verbose text.",
+      "noLowResUpscaling": true
+    }
+  },
+  "publisher": {
+    "brand": "IndiDesk",
+    "owner": "Mr. Nayak",
+    "founder": "Mr. Nayak",
+    "editorInChief": "Mr. Nayak",
+    "articleByline": "Team IndiDesk",
+    "location": "India",
+    "contactEmail": "indidesk28@gmail.com",
+    "editorialEmail": "indidesk28@gmail.com",
+    "languages": [
+      "en",
+      "hi"
+    ],
+    "ownership": "Independent",
+    "funding": "Self-funded",
+    "currentRevenue": "None",
+    "politicalAffiliation": "None",
+    "manualEditorialReviewRequired": true
+  },
+  "deduplication": {
+    "titleSimilarityThreshold": 0.72,
+    "lookbackDays": 14
+  }
+}

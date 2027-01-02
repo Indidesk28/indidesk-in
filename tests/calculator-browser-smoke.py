@@ -34,7 +34,7 @@ def language(page, lang, width):
     if width < 768:
         page.locator("#id-menu-open").click()
         page.locator(f"#mobile-drawer [data-lang-btn={lang}]").click()
-        page.locator("#id-menu-close").click()
+        if page.locator("#mobile-drawer").get_attribute("aria-hidden")=="false": page.locator("#id-menu-close").click()
     else:
         page.locator(f".lang-switcher [data-lang-btn={lang}]").click()
 
@@ -44,7 +44,7 @@ def verify(page, label):
 
 try:
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None,args=["--no-sandbox"])
         for width, height in [(1440, 900), (390, 844), (320, 700)]:
             ctx = browser.new_context(viewport={"width": width, "height": height}, is_mobile=width<768, has_touch=width<768, device_scale_factor=1)
             ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE + "/") else r.abort())
@@ -53,7 +53,7 @@ try:
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             visit(page, "/calculators/")
-            expect(page.locator("#ich-directory .ich-tool-btn")).to_have_count(257)
+            expect(page.locator("#ich-directory .ich-tool-btn")).to_have_count(258)
             fit(page)
             screenshot(page, width, "directory")
             page.locator("#ich-search").fill("rectangle area")

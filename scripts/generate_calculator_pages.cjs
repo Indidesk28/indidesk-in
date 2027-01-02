@@ -52,7 +52,7 @@ ${tr('h2','Related calculators','संबंधित कैलकुलेट�
 }
 function write(rel,content){
  const p=path.join(root,rel);
- if(check){if(!fs.existsSync(p)||fs.readFileSync(p,'utf8')!==content)throw Error('Stale file '+rel);}
+ if(check){if(!fs.existsSync(p)||fs.readFileSync(p,'utf8').replace(/<!-- locale-links:start -->[\s\S]*?<!-- locale-links:end -->\n?/g,'')!==content)throw Error('Stale file '+rel);}
  else{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,content);}
 }
 for(const tool of tools)write('calculators/'+tool.id+'/index.html',render(tool));

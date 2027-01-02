@@ -84,7 +84,8 @@ function refresh(slug,tool){
  .replace(/(<meta name="description" content=")[^"]*(")/,'$1'+esc(desc)+'$2')
  .replace(/(<meta property="og:description" content=")[^"]*(")/,'$1'+esc(desc)+'$2');
  const style='<link rel="stylesheet" href="/assets/calculator-seo.css">';
- s=s.replace('</head>',style+'\n</head>');
+ const headEnd=s.includes('<!-- locale-links:start -->')?'<!-- locale-links:start -->':'</head>';
+ s=s.replace(headEnd,style+'\n'+headEnd);
  const shareHtml='<!-- calculator-share:start -->'+share(url)+'<!-- calculator-share:end -->';
  let g;
  if(tool){
@@ -103,7 +104,7 @@ function refresh(slug,tool){
   if(!s.includes(rel))throw Error('Missing converter related link');
   s=s.replace(rel,'<!-- calculator-seo:start -->'+g+'<!-- calculator-seo:end -->\n'+rel);
   const app={'@context':'https://schema.org','@type':'WebApplication',name:titles[id].split(' – ')[0],url,description:desc,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',inLanguage:['en-IN','hi-IN'],offers:{'@type':'Offer',price:'0',priceCurrency:'INR'}};
-  s=s.replace('</head>','<!-- calculator-schema:start --><script type="application/ld+json">'+JSON.stringify(app)+'</script><!-- calculator-schema:end -->\n</head>');
+  s=s.replace(headEnd,'<!-- calculator-schema:start --><script type="application/ld+json">'+JSON.stringify(app)+'</script><!-- calculator-schema:end -->\n'+headEnd);
  }
  s=s.replace('</body>','<script src="/assets/calculator-share.js" defer></script>\n</body>');
  // Remove blank lines introduced by replacing our own managed blocks.
