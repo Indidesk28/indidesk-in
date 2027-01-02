@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/india-tv-radio-broadcasting-authorisation-rules-2026-january-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T18:28:40.916399+05:30</news:publication_date>
+      <news:title>India notifies new TV and radio broadcasting rules</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/kuno-cheetah-five-cubs-veera-population-68-january-2027/</loc>
     <news:news>
       <news:publication>
@@ -460,6 +471,17 @@
       </news:publication>
       <news:publication_date>2026-12-31T18:39:23.854265+05:30</news:publication_date>
       <news:title>Puducherry ADB Loan: India Signs $139.55 Million Deal for Water and Sanitation</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://indidesk.in/hi/article/india-tv-radio-broadcasting-authorisation-rules-2026-january-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T18:28:40.916399+05:30</news:publication_date>
+      <news:title>टीवी और रेडियो प्रसारण के नए नियम: लाइसेंस की जगह प्राधिकरण व्यवस्था</news:title>
     </news:news>
   </url>
   <url>
