@@ -94,9 +94,11 @@
     '<p><span id="id-analytics-status" aria-live="polite"></span> · <a href="/privacy-policy/" id="id-analytics-privacy"></a></p></div>' +
     '<div class="id-analytics-actions"><button type="button" id="id-analytics-accept"></button>' +
     '<button type="button" id="id-analytics-decline"></button></div></div>';
-  var header = document.getElementById('site-header-mount');
-  if (header && header.parentNode) header.parentNode.insertBefore(panel, header.nextSibling);
-  else document.body.insertBefore(panel, document.body.firstChild);
+  // No automatic prompt: visitors may open these optional controls from the footer.
+  panel.hidden = true;
+  var footerMount = document.getElementById('site-footer-mount') || document.querySelector('footer');
+  if (footerMount && footerMount.parentNode) footerMount.parentNode.insertBefore(panel, footerMount);
+  else document.body.appendChild(panel);
   var settings = document.createElement('button');
   settings.type = 'button';
   settings.className = 'id-analytics-settings';
@@ -107,6 +109,7 @@
   function syncCopy() {
     var lang = document.documentElement.getAttribute('data-indidesk-lang') || document.documentElement.lang;
     var strings = copy[lang === 'hi' ? 'hi' : 'en'];
+    panel.setAttribute('data-indidesk-analytics-choice', saved || 'unset');
     panel.querySelector('#id-analytics-title').textContent = strings.title;
     panel.querySelector('#id-analytics-message').textContent = strings.message;
     panel.querySelector('#id-analytics-privacy').textContent = strings.privacy;
@@ -142,7 +145,7 @@
       saved = null;
       stopAnalytics();
       syncCopy();
-      panel.hidden = false;
+      panel.hidden = true;
     }
   });
   syncCopy();
