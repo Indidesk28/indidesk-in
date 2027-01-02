@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://indidesk.in/article/world-girmitiya-games-2027-kolkata-january-3-5-sports-schedule/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T18:29:43.577092+05:30</news:publication_date>
+      <news:title>First World Girmitiya Games begin in Kolkata on January 3</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://indidesk.in/article/india-tv-radio-broadcasting-authorisation-rules-2026-january-2027/</loc>
     <news:news>
       <news:publication>
@@ -471,6 +482,17 @@
       </news:publication>
       <news:publication_date>2026-12-31T18:39:23.854265+05:30</news:publication_date>
       <news:title>Puducherry ADB Loan: India Signs $139.55 Million Deal for Water and Sanitation</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://indidesk.in/hi/article/world-girmitiya-games-2027-kolkata-january-3-5-sports-schedule/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>IndiDesk.in</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T18:29:43.577092+05:30</news:publication_date>
+      <news:title>कोलकाता में 3 जनवरी से पहली विश्व गिरमिटिया खेल प्रतियोगिता</news:title>
     </news:news>
   </url>
   <url>
