@@ -88,7 +88,16 @@ def require_owner_policy(root, post, old, now):
         "world-girmitiya-games-2027-kolkata-january-3-5-sports-schedule",
         "madhya-pradesh-nari-shakti-varsh-2027-jabalpur-women-empowerment",
     }
-    effective_limit=29 if day=="2027-01-02" and post.get("slug") in jan2_slugs else cfg["dailyLimit"]
+    # Additional one-off owner-approved Health articles for January 2 IST only.
+    jan2_health_slugs={
+        "odisha-mayurbhanj-hinduja-hospital-tribal-healthcare-mou-2027",
+        "pgimer-ferozepur-opd-five-specialties-punjab-2027",
+        "india-dghs-draft-hospital-minimum-standards-public-comments-january-2027",
+    }
+    if day=="2027-01-02" and post.get("slug") in jan2_health_slugs:
+        effective_limit=32
+    else:
+        effective_limit=29 if day=="2027-01-02" and post.get("slug") in jan2_slugs else cfg["dailyLimit"]
     assert_ok(count_daily_publications(root,old,now)<effective_limit,f"Site-wide daily quota reached ({effective_limit} publications IST)")
     for lang in ("en","hi"):
         parser=BodyCheck(post["adminRequestId"]);parser.feed(post["body"][lang]);parser.close()
