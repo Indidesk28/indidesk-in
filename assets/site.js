@@ -24,11 +24,11 @@
       nav_tools: 'Tools',
       /* Dropdown items */
       dd_latest_news: 'Latest News', dd_india_nat: 'India & National', dd_all_articles: 'All Articles Archive',
-      dd_rbi_upi: 'RBI ₹100/Day UPI Rule', dd_inc_tax: 'Income Tax FY 26-27', dd_ssr_q3: 'Small Savings Rates Q3',
+      dd_rbi_upi: 'RBI ₹100/Day UPI Rule', dd_inc_tax: 'Income Tax FY 26-27', dd_ssr_q3: 'Small Savings Rates (Jan–Mar 2027) ↗',
       dd_sip_stepup: 'SIP & Step-Up Guide', dd_hl_prepay: 'Home Loan Prepayment',
       dd_all_portals: 'All Official Portals', dd_ssc: 'SSC Recruitment', dd_upsc: 'UPSC Recruitment',
       dd_rrb: 'Railway (RRB) Jobs', dd_bank: 'Banking (IBPS / SBI)', dd_odisha: 'Odisha Govt Jobs',
-      dd_all_schemes: 'All Schemes', dd_pmk: 'PM-KISAN Guide', dd_ssr: 'Small Savings Rates',
+      dd_all_schemes: 'All Schemes', dd_pmk: 'PM-KISAN Guide', dd_ssr: 'Small Savings Rates (Jan–Mar 2027) ↗',
       dd_myscheme: 'myScheme & UMANG', dd_nsp: 'Scholarships (NSP) ↗',
       dd_admit: 'Admit Cards', dd_results: 'Exam Results & Keys', dd_nsp_short: 'Scholarships (NSP)',
       dd_age: 'Exam Age Calculator',
@@ -61,7 +61,7 @@
       gj_ssc: 'SSC Recruitment (ssc.gov.in)', gj_upsc: 'UPSC Civil Services & NDA',
       gj_rrb: 'Railway Jobs (RRB Apply)', gj_bank: 'Banking (IBPS & SBI Careers)',
       gj_odisha: 'Odisha Govt Jobs (OPSC/OSSC/OSSSC)', gj_verify: 'How to Verify Job Notices Safely',
-      gs_pmk: 'PM-KISAN Eligibility & e-KYC', gs_ssr: 'Small Savings Rates (Q3 FY 26-27)',
+      gs_pmk: 'PM-KISAN Eligibility & e-KYC', gs_ssr: 'Small Savings Rates (Jan–Mar 2027) ↗',
       gs_myscheme: 'myScheme, UMANG & DigiLocker', gs_ssy: 'Sukanya Samriddhi (8.2%)',
       gs_scss: 'SCSS Senior Citizens (8.2%)', gs_nsc: 'NSC 5-Year Scheme (7.7%)',
       /* Homepage Education cards */
@@ -139,11 +139,11 @@
       nav_tools: 'टूल्स',
       /* Dropdown items */
       dd_latest_news: 'ताज़ा ख़बरें', dd_india_nat: 'भारत और राष्ट्रीय', dd_all_articles: 'सभी लेख संग्रह',
-      dd_rbi_upi: 'RBI ₹100/दिन UPI नियम', dd_inc_tax: 'इनकम टैक्स FY 26-27', dd_ssr_q3: 'लघु बचत ब्याज दरें Q3',
+      dd_rbi_upi: 'RBI ₹100/दिन UPI नियम', dd_inc_tax: 'इनकम टैक्स FY 26-27', dd_ssr_q3: 'लघु बचत दरें (जनवरी–मार्च 2027) ↗',
       dd_sip_stepup: 'SIP और स्टेप-अप गाइड', dd_hl_prepay: 'होम लोन प्रीपेमेंट',
       dd_all_portals: 'सभी आधिकारिक पोर्टल', dd_ssc: 'SSC भर्ती', dd_upsc: 'UPSC भर्ती',
       dd_rrb: 'रेलवे (RRB) नौकरियाँ', dd_bank: 'बैंकिंग (IBPS / SBI)', dd_odisha: 'ओडिशा सरकारी नौकरियाँ',
-      dd_all_schemes: 'सभी योजनाएँ', dd_pmk: 'पीएम-किसान गाइड', dd_ssr: 'लघु बचत ब्याज दरें',
+      dd_all_schemes: 'सभी योजनाएँ', dd_pmk: 'पीएम-किसान गाइड', dd_ssr: 'लघु बचत दरें (जनवरी–मार्च 2027) ↗',
       dd_myscheme: 'myScheme और UMANG', dd_nsp: 'छात्रवृत्ति (NSP) ↗',
       dd_admit: 'एडमिट कार्ड', dd_results: 'परीक्षा परिणाम और उत्तर कुंजी', dd_nsp_short: 'छात्रवृत्ति (NSP)',
       dd_age: 'परीक्षा आयु कैलकुलेटर',
@@ -176,7 +176,7 @@
       gj_ssc: 'SSC भर्ती (ssc.gov.in)', gj_upsc: 'UPSC सिविल सेवा और NDA',
       gj_rrb: 'रेलवे नौकरियाँ (RRB Apply)', gj_bank: 'बैंकिंग (IBPS और SBI करियर)',
       gj_odisha: 'ओडिशा सरकारी नौकरियाँ (OPSC/OSSC/OSSSC)', gj_verify: 'सरकारी नौकरी सूचना की जाँच कैसे करें',
-      gs_pmk: 'पीएम-किसान पात्रता और e-KYC', gs_ssr: 'लघु बचत ब्याज दरें (Q3 FY 26-27)',
+      gs_pmk: 'पीएम-किसान पात्रता और e-KYC', gs_ssr: 'लघु बचत दरें (जनवरी–मार्च 2027) ↗',
       gs_myscheme: 'myScheme, UMANG और DigiLocker', gs_ssy: 'सुकन्या समृद्धि (8.2%)',
       gs_scss: 'SCSS वरिष्ठ नागरिक (8.2%)', gs_nsc: 'NSC 5-वर्षीय योजना (7.7%)',
       /* Homepage Education cards */
@@ -252,7 +252,55 @@
     'Sports': 'खेल',
     'Entertainment': 'मनोरंजन',
     'Astro': 'ज्योतिष',
-    'Health': 'स्वास्थ्य'
+    'Health': 'स्वास्थ्य',
+    "Calculators": "कैलकुलेटर",
+    "Agriculture": "कृषि",
+    "Banking": "बैंकिंग",
+    "Defence": "रक्षा",
+    "Disaster Relief": "आपदा राहत",
+    "Economy": "अर्थव्यवस्था",
+    "Employment": "रोज़गार",
+    "Exams": "परीक्षाएँ",
+    "Fixed Deposit": "सावधि जमा",
+    "Football": "फुटबॉल",
+    "Government Assets": "सरकारी संपत्तियाँ",
+    "Infrastructure": "बुनियादी ढाँचा",
+    "International Relations": "अंतरराष्ट्रीय संबंध",
+    "Insurance": "बीमा",
+    "Medical Education": "चिकित्सा शिक्षा",
+    "Parliament": "संसद",
+    "Pension": "पेंशन",
+    "Post Office": "डाकघर",
+    "Railways": "रेलवे",
+    "Recruitment": "भर्ती",
+    "Results": "परिणाम",
+    "Science": "विज्ञान",
+    "Social Welfare": "सामाजिक कल्याण",
+    "Space": "अंतरिक्ष",
+    "Stock Market": "शेयर बाज़ार",
+    "Tax": "कर",
+    "Television": "टेलीविज़न",
+    "Transport": "परिवहन",
+    "Weather": "मौसम",
+    "West Asia": "पश्चिम एशिया",
+    "Women": "महिलाएँ",
+    "World": "विश्व",
+    "Bollywood": "बॉलीवुड",
+    "Cinema": "सिनेमा",
+    "Cricket": "क्रिकेट",
+    "Gadgets": "गैजेट",
+    "Smartphones": "स्मार्टफ़ोन",
+    "Water Conservation": "जल संरक्षण",
+    "Water Resources": "जल संसाधन",
+    "Aadhaar": "आधार",
+    "Odisha": "ओडिशा",
+    "Maharashtra": "महाराष्ट्र",
+    "Uttar Pradesh": "उत्तर प्रदेश",
+    "Delhi": "दिल्ली",
+    "Iran": "ईरान",
+    "Karnataka": "कर्नाटक",
+    "World Blitz Championship": "विश्व ब्लिट्ज़ चैंपियनशिप",
+    "World Rapid Championship": "विश्व रैपिड चैंपियनशिप"
   };
 
   var categoryRoutes = {
@@ -321,11 +369,11 @@
           '<div class="nav-item"><a href="/news/"><span data-i18n="nav_news">News</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/news/" data-i18n="dd_latest_news">Latest News</a><a href="/india/" data-i18n="dd_india_nat">India &amp; National</a><a href="/politics/" data-i18n="nav_politics">Politics</a><a href="/technology/" data-i18n="nav_tech_full">Technology</a><a href="/sports/" data-i18n="nav_sports">Sports</a><a href="/entertainment/" data-i18n="nav_ent">Entertainment</a><a href="/article/" data-i18n="dd_all_articles">All Articles Archive</a></div></div>' +
           '<div class="nav-item"><a href="/finance/"><span data-i18n="nav_fin_short">Finance</span><span class="nav-caret">▾</span></a>' +
-            '<div class="nav-dd-menu"><a href="/finance/" data-i18n="nav_fin">Business &amp; Finance</a><a href="/article/rbi-100-daily-compensation-failed-upi-payments/" data-i18n="dd_rbi_upi">RBI ₹100/Day UPI Rule</a><a href="/article/income-tax-fy-2026-27-new-vs-old-regime/" data-i18n="dd_inc_tax">Income Tax FY 26-27</a><a href="/article/small-savings-rates-q3-fy-2026-27/" data-i18n="dd_ssr_q3">Small Savings Rates Q3</a><a href="/article/step-up-sip-vs-regular-sip-guide/" data-i18n="dd_sip_stepup">SIP &amp; Step-Up Guide</a><a href="/article/how-to-reduce-home-loan-interest-prepayment/" data-i18n="dd_hl_prepay">Home Loan Prepayment</a></div></div>' +
+            '<div class="nav-dd-menu"><a href="/finance/" data-i18n="nav_fin">Business &amp; Finance</a><a href="/article/rbi-100-daily-compensation-failed-upi-payments/" data-i18n="dd_rbi_upi">RBI ₹100/Day UPI Rule</a><a href="/article/income-tax-fy-2026-27-new-vs-old-regime/" data-i18n="dd_inc_tax">Income Tax FY 26-27</a><a href="https://dea.gov.in/budget-division/revision-interest-rates-small-savings-schemes-q4-2026-27" data-i18n="dd_ssr_q3">Small Savings Rates (Jan–Mar 2027) ↗</a><a href="/article/step-up-sip-vs-regular-sip-guide/" data-i18n="dd_sip_stepup">SIP &amp; Step-Up Guide</a><a href="/article/how-to-reduce-home-loan-interest-prepayment/" data-i18n="dd_hl_prepay">Home Loan Prepayment</a></div></div>' +
           '<div class="nav-item"><a href="/jobs/"><span data-i18n="nav_jobs">Jobs</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/jobs/" data-i18n="dd_all_portals">All Official Portals</a><a href="/jobs/#ssc" data-i18n="dd_ssc">SSC Recruitment</a><a href="/jobs/#upsc" data-i18n="dd_upsc">UPSC Recruitment</a><a href="/jobs/#railway" data-i18n="dd_rrb">Railway (RRB) Jobs</a><a href="/jobs/#banking" data-i18n="dd_bank">Banking (IBPS / SBI)</a><a href="/jobs/#odisha" data-i18n="dd_odisha">Odisha Govt Jobs</a><a href="/jobs/#admit-cards" data-i18n="dd_admit">Admit Cards</a><a href="/jobs/#results" data-i18n="dd_results">Exam Results &amp; Keys</a><a href="/jobs/#scholarships" data-i18n="dd_nsp_short">Scholarships (NSP)</a><a href="/age-calculator/" data-i18n="dd_age">Exam Age Calculator</a></div></div>' +
           '<div class="nav-item"><a href="/government-schemes/"><span data-i18n="nav_sch">Schemes</span><span class="nav-caret">▾</span></a>' +
-            '<div class="nav-dd-menu"><a href="/government-schemes/" data-i18n="dd_all_schemes">All Schemes</a><a href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/" data-i18n="dd_pmk">PM-KISAN Guide</a><a href="/article/small-savings-rates-q3-fy-2026-27/" data-i18n="dd_ssr">Small Savings Rates</a><a href="/article/india-public-digital-platforms-citizens/" data-i18n="dd_myscheme">myScheme &amp; UMANG</a><a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="dd_nsp">Scholarships (NSP) ↗</a></div></div>' +
+            '<div class="nav-dd-menu"><a href="/government-schemes/" data-i18n="dd_all_schemes">All Schemes</a><a href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/" data-i18n="dd_pmk">PM-KISAN Guide</a><a href="https://dea.gov.in/budget-division/revision-interest-rates-small-savings-schemes-q4-2026-27" data-i18n="dd_ssr">Small Savings Rates (Jan–Mar 2027) ↗</a><a href="/article/india-public-digital-platforms-citizens/" data-i18n="dd_myscheme">myScheme &amp; UMANG</a><a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="dd_nsp">Scholarships (NSP) ↗</a></div></div>' +
           '<div class="nav-item"><a href="/health/" class="nav-health"><span data-i18n="nav_health">Health</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/health/">Health Hub &amp; Calculators</a><a href="/health/#bmi">BMI Calculator</a><a href="/health/#calorie">Calorie &amp; BMR</a><a href="/health/#ibw">Ideal Body Weight</a><a href="/health/#water">Daily Water Intake</a><a href="/health/#heart-rate">Target Heart Rate</a></div></div>' +
           '<div class="nav-item"><a href="/astro/" class="nav-astro"><span data-i18n="nav_astro">Astro</span><span class="nav-caret">▾</span></a>' +
@@ -485,6 +533,10 @@
       b.classList.toggle('active', b.getAttribute('data-lang-btn') === curLang);
     });
     formatLiveDate(curLang);
+    document.querySelectorAll('[data-i18n="gs_ssr"]').forEach(function (el) {
+      var link = el.closest('a');
+      if (link) link.href = 'https://dea.gov.in/budget-division/revision-interest-rates-small-savings-schemes-q4-2026-27';
+    });
     if (postsCache) renderPostsUI(postsCache);
     try { window.dispatchEvent(new CustomEvent('indidesk:langchange', { detail: { lang: curLang } })); } catch (e) {}
   }
@@ -554,12 +606,132 @@
     }
   }
 
+  // Editorial policy shared with scripts/build_site.py. A calculator guide
+  // is not breaking/current-affairs news even when tagged India or Finance.
+  function isCalculatorGuide(post) {
+    return (post.labels || []).some(function (label) {
+      return String(label).toLowerCase() === 'calculators';
+    });
+  }
+
+  function matchesDesk(post, label) {
+    if (!label) return true;
+    if ((label === 'India' || label === 'News' || label === 'Politics') && isCalculatorGuide(post)) return false;
+    return (post.labels || []).indexOf(label) >= 0 || post.category === label;
+  }
+
+  function editorialSelection(posts) {
+    var news = posts.filter(function (p) { return !isCalculatorGuide(p); });
+    if (!news.length) return {lead: null, headlines: [], latest: posts.slice(0, 6)};
+    var newest = news[0].date;
+    var priority = ['News', 'India', 'Politics'];
+    // Give today's national/current-affairs reporting the lead; retain
+    // chronological order elsewhere and never promote yesterday's news over today's.
+    var lead = news.find(function (p) { return p.date === newest && priority.indexOf(p.category) >= 0; }) || news[0];
+    var remaining = news.filter(function (p) { return p.slug !== lead.slug; });
+    var national = remaining.filter(function(p){return p.date === newest && priority.indexOf(p.category) >= 0;}).slice(0,2);
+    var headlineIds = new Set(national.map(function(p){return p.slug;}));
+    var headlines = national.concat(remaining.filter(function(p){return !headlineIds.has(p.slug);})).slice(0,5);
+    var used = new Set([lead.slug].concat(headlines.map(function (p) { return p.slug; })));
+    return {lead: lead, headlines: headlines, latest: posts.filter(function (p) { return !used.has(p.slug); }).slice(0, 6)};
+  }
+
+  var generalTopicLabels = new Set(['news', 'india', 'politics', 'finance', 'business', 'tech', 'technology', 'jobs', 'govt schemes', 'sports', 'entertainment', 'health', 'astro', 'world', 'calculators', 'education', '2027']);
+  function relatedPosts(post, posts, limit) {
+    var specific = new Set((post.labels || []).map(function (v) { return String(v).toLowerCase(); }).filter(function (v) { return !generalTopicLabels.has(v); }));
+    var guide = isCalculatorGuide(post);
+    return posts.map(function (p, idx) {
+      if (p.slug === post.slug || (guide && !isCalculatorGuide(p))) return null;
+      var sameGuide = isCalculatorGuide(p) === guide;
+      var overlap = (p.labels || []).map(function (v) { return String(v).toLowerCase(); }).filter(function (v) { return specific.has(v); }).length;
+      // A guide is related to another guide or to a genuinely matching topic.
+      // The generic India/news category alone is not sufficient relevance.
+      var score = overlap * 10 + (sameGuide && guide ? 25 : 0) +
+        (sameGuide && p.category === post.category && ['News', 'India'].indexOf(post.category) < 0 ? 2 : 0);
+      if (!sameGuide && !overlap) score = 0;
+      return score ? {post:p, score:score, idx:idx} : null;
+    }).filter(Boolean).sort(function (a,b) { return b.score - a.score || a.idx - b.idx; }).slice(0, limit || 3).map(function (x) { return x.post; });
+  }
+
+  function cleanDuplicateFaqs(body) {
+    if (!body) return;
+    function normalize(text) { return String(text || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+    var generated = Array.from(body.querySelectorAll('details.seo-faq'));
+    if (!generated.length) return;
+    // Compare only the original prose, not other generated FAQ entries.
+    var prose = Array.from(body.querySelectorAll('p,h2,h3,h4,h5,li,dt,dd')).filter(function (el) {
+      return !el.closest('details.seo-faq');
+    }).map(function (el) { return normalize(el.textContent); }).join(' ');
+    var heading = generated[0].previousElementSibling;
+    generated.forEach(function (el) {
+      var q = normalize(el.querySelector('summary') && el.querySelector('summary').textContent);
+      var a = normalize(el.querySelector('p') && el.querySelector('p').textContent);
+      if (q && a && prose.indexOf(q) >= 0 && prose.indexOf(a) >= 0) el.remove();
+    });
+    if (heading && /^H[2-6]$/.test(heading.tagName) && /frequently asked questions/i.test(heading.textContent) &&
+        (!heading.nextElementSibling || !heading.nextElementSibling.matches('details.seo-faq'))) heading.remove();
+  }
+
+  function renderRelated(post, posts) {
+    var grid = document.getElementById('id-related-grid');
+    if (!grid) return;
+    grid.replaceChildren();
+    relatedPosts(post, posts, 3).forEach(function (p) {
+      var a = document.createElement('a');
+      a.className = 'related-item';
+      a.dataset.slug = p.slug;
+      a.href = artUrl(p.slug);
+      a.textContent = p.title[curLang];
+      grid.appendChild(a);
+    });
+    var box = grid.closest('.related-box');
+    if (box) box.hidden = !grid.children.length;
+  }
+
+  function adjustStaticArticle(posts) {
+    var root = document.getElementById('id-article-view');
+    if (!root) return;
+    cleanDuplicateFaqs(document.getElementById('id-art-body'));
+    var post = posts.find(function(p){ return p.slug === root.getAttribute('data-article-slug'); });
+    if (!post || !post.labels) return;
+    renderRelated(post, posts);
+    if (curLang === 'hi') {
+      ['id-art-date','id-art-updated'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el && el.getAttribute('datetime')) el.textContent = formatDate(el.getAttribute('datetime').slice(0,10), 'hi');
+      });
+      document.querySelectorAll('#id-art-labels a').forEach(function(el){ el.textContent = catLabel(el.textContent.trim()); });
+    }
+  }
+
+  function adjustHindiHub(posts, editorial) {
+    if (routeLang !== 'hi') return;
+    var route = location.pathname;
+    if (['/hi/','/hi/news/','/hi/india/','/hi/politics/'].indexOf(route) < 0) return;
+    var grid = document.querySelector('main .posts-grid');
+    if (!grid || grid.id) return;
+    var cards = new Map();
+    Array.from(grid.children).forEach(function(card) {
+      var a = card.querySelector('a[href*="/article/"]');
+      if (a) cards.set(new URL(a.href, location.href).pathname.split('/').filter(Boolean).pop(), card);
+    });
+    if (!cards.size) return;
+    var order = route === '/hi/' && editorial.lead
+      ? [editorial.lead].concat(editorial.headlines, posts.filter(function(p){return p.slug !== editorial.lead.slug && !editorial.headlines.some(function(h){return h.slug === p.slug;});}))
+      : posts.filter(function(p){return matchesDesk(p, route === '/hi/news/' ? 'News' : route === '/hi/politics/' ? 'Politics' : 'India');});
+    grid.replaceChildren();
+    order.forEach(function(p){ if (cards.has(p.slug)) grid.appendChild(cards.get(p.slug)); });
+  }
+
   function renderPostsUI(posts) {
-    renderTicker(posts);
+    var editorial = editorialSelection(posts);
+    renderTicker(isHome && editorial.lead ? [editorial.lead].concat(editorial.headlines) : posts);
+    adjustHindiHub(posts, editorial);
+    adjustStaticArticle(posts);
 
     var leadBox = document.getElementById('id-lead-container');
-    if (leadBox && posts.length) {
-      var first = posts[0];
+    if (leadBox && (editorial.lead || posts[0])) {
+      var first = editorial.lead || posts[0];
       var fThumb = first.thumb || '/assets/indidesk-og.jpg';
       var fAlt = first.thumbAlt || (first.title[curLang] + ' — IndiDesk.in');
       leadBox.innerHTML =
@@ -578,7 +750,7 @@
     var hlList = document.getElementById('id-top-headlines');
     if (hlList) {
       if (hlList.classList.contains('numbered-headlines')) {
-        hlList.innerHTML = posts.slice(1, 6).map(function (p, idx) {
+        hlList.innerHTML = editorial.headlines.map(function (p, idx) {
           var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
           return '<li><span class="hl-num">' + num + '</span>' +
             '<div class="hl-content">' +
@@ -588,7 +760,7 @@
             '</div></li>';
         }).join('');
       } else {
-        hlList.innerHTML = posts.slice(1, 6).map(function (p) {
+        hlList.innerHTML = editorial.headlines.map(function (p) {
           return '<li><a href="' + artUrl(p.slug) + '">' + p.title[curLang] + '</a></li>';
         }).join('');
       }
@@ -597,7 +769,7 @@
     function fillEdCard(id, label, colorCls, emptyEn, emptyHi) {
       var box = document.getElementById(id);
       if (!box) return;
-      var items = posts.filter(function (p) { return p.labels.indexOf(label) >= 0 || p.category === label; });
+      var items = posts.filter(function (p) { return matchesDesk(p, label); });
       if (!items.length) {
         box.innerHTML = '<p class="ed-mini-empty">' + (curLang === 'hi' ? emptyHi : emptyEn) + '</p>';
         return;
@@ -620,7 +792,7 @@
     fillEdCard('ed-cat-tech', 'Tech', 'indigo', 'Digital safety, public tech platforms, and UPI explainers appear here.', 'डिजिटल सुरक्षा और सार्वजनिक टेक गाइड यहाँ दिखाई देंगे।');
 
     var latestGrid = document.getElementById('id-latest-grid');
-    if (latestGrid) latestGrid.innerHTML = (posts.length >= 11 ? posts.slice(5, 11) : posts.slice(0, 6)).map(makeCard).join('');
+    if (latestGrid) latestGrid.innerHTML = editorial.latest.map(makeCard).join('');
 
     var jobsList = posts.filter(function (p) { return p.category === 'Jobs' || (p.labels && p.labels.indexOf('Jobs') >= 0); });
     var homeJobsGrid = document.getElementById('id-home-jobs-grid');
@@ -642,7 +814,7 @@
       if (breadcrumb) breadcrumb.textContent = catLabel(lbl);
       var titleEl = document.getElementById('id-cat-heading');
       var filtered = posts.filter(function (p) {
-        var okL = !lbl || p.labels.indexOf(lbl) >= 0 || p.category === lbl;
+        var okL = matchesDesk(p, lbl);
         var okQ = !q || (p.title.en + ' ' + p.title.hi + ' ' + p.excerpt.en + ' ' + p.excerpt.hi + ' ' + p.labels.join(' ')).toLowerCase().indexOf(q) >= 0;
         return okL && okQ;
       });
@@ -740,20 +912,8 @@
       if (tg) tg.href = 'https://t.me/share/url?url=' + sUrl + '&text=' + sTitle;
       if (tw) tw.href = 'https://twitter.com/intent/tweet?url=' + sUrl + '&text=' + sTitle;
 
-      var relGrid = document.getElementById('id-related-grid');
-      if (relGrid) {
-        var existingLinks = relGrid.querySelectorAll('a.related-item[data-slug]');
-        if (existingLinks.length) {
-          existingLinks.forEach(function (a) {
-            var x = posts.find(function (p) { return p.slug === a.getAttribute('data-slug'); });
-            if (x) a.textContent = x.title[curLang];
-          });
-        } else {
-          relGrid.innerHTML = posts.filter(function (x) { return x.slug !== post.slug; }).slice(0, 3).map(function (x) {
-            return '<a class="related-item" data-slug="' + x.slug + '" href="' + artUrl(x.slug) + '">' + x.title[curLang] + '</a>';
-          }).join('');
-        }
-      }
+      cleanDuplicateFaqs(bodyEl);
+      renderRelated(post, posts);
     }
   }
 
@@ -817,6 +977,7 @@
     });
   }
 
+  cleanDuplicateFaqs(document.getElementById('id-art-body'));
   applyLang(curLang);
   if (routeLang) {
     document.querySelectorAll('#site-header-mount [data-lang-btn]').forEach(function (button) {
@@ -859,7 +1020,7 @@
       var slug = article.getAttribute('data-article-slug');
       if (!slug) return fetchJSON('/data/posts.json').then(requireIndex);
       return Promise.all([
-        fetchJSON('/article/ticker-index.json').then(requireIndex),
+        fetchJSON('/article/posts-index.json').then(requireIndex),
         fetchJSON('/article/' + encodeURIComponent(slug) + '/post-data.json')
       ]).then(function (results) {
         var index = results[0], detail = results[1];
@@ -870,7 +1031,7 @@
         return index.map(function (p) { return p.slug === slug ? detail : p; });
       });
     }
-    if (listing) return fetchJSON('/article/posts-index.json').then(requireIndex);
+    if (listing || (routeLang === 'hi' && ['/hi/','/hi/news/','/hi/india/','/hi/politics/'].indexOf(location.pathname) >= 0)) return fetchJSON('/article/posts-index.json').then(requireIndex);
     return fetchJSON('/article/ticker-index.json').then(requireIndex);
   }
 
@@ -1032,7 +1193,28 @@
       }
 
       if (Notification.permission === 'default') {
-        setTimeout(showPrompt, 2500);
+        var readyAt = Date.now() + 15000;
+        var pending = false;
+        function maybeShowPrompt() {
+          if (pending || box || Notification.permission !== 'default') return;
+          var consent = document.getElementById('id-analytics-consent');
+          if (!consent || !consent.hidden) return;
+          var delay = Math.max(0, readyAt - Date.now());
+          pending = true;
+          setTimeout(function () {
+            pending = false;
+            var panel = document.getElementById('id-analytics-consent');
+            if (panel && panel.hidden && document.visibilityState === 'visible') showPrompt();
+          }, delay);
+        }
+        setTimeout(maybeShowPrompt, 15000);
+        document.addEventListener('click', function (event) {
+          if (event.target.closest && event.target.closest('#id-analytics-accept, #id-analytics-decline')) {
+            // Choice is processed in analytics.js before this deferred check.
+            setTimeout(maybeShowPrompt, 0);
+          }
+        });
+        document.addEventListener('visibilitychange', maybeShowPrompt);
       }
     } catch (e) {}
   });

@@ -187,8 +187,31 @@ CATEGORY_PAGES = {
 }
 
 
+def is_calculator_guide(post: dict) -> bool:
+    return any(str(label).casefold() == "calculators" for label in post.get("labels", []))
+
+
 def category_posts(posts: list[dict], label: str) -> list[dict]:
-    return [p for p in posts if label in p["labels"] or p["category"] == label]
+    """Keep calculator guides out of current-affairs desks."""
+    return [p for p in posts
+            if (label in p.get("labels", []) or p["category"] == label)
+            and not (label in ("India", "News", "Politics") and is_calculator_guide(p))]
+
+
+def editorial_selection(posts: list[dict]) -> tuple[dict | None, list[dict], list[dict]]:
+    news = [p for p in posts if not is_calculator_guide(p)]
+    if not news:
+        return None, [], posts[:6]
+    lead = next((p for p in news if p["date"] == news[0]["date"]
+                 and p["category"] in ("News", "India", "Politics")), news[0])
+    remaining = [p for p in news if p["slug"] != lead["slug"]]
+    national = [p for p in remaining if p["date"] == news[0]["date"]
+                and p["category"] in ("News", "India", "Politics")][:2]
+    headline_ids = {p["slug"] for p in national}
+    headlines = (national + [p for p in remaining if p["slug"] not in headline_ids])[:5]
+    used = {lead["slug"], *(p["slug"] for p in headlines)}
+    return lead, headlines, [p for p in posts if p["slug"] not in used][:6]
+
 
 
 def category_href(label: str) -> str:
@@ -654,17 +677,41 @@ def make_post_card(p: dict, eager: bool = False) -> str:
     )
 
 
+GENERAL_TOPIC_LABELS = frozenset({
+    "news", "india", "politics", "finance", "business", "tech", "technology",
+    "jobs", "govt schemes", "sports", "entertainment", "health", "astro", "world",
+    "calculators", "education", "2027"
+})
+
+
 def pick_related(post: dict, posts: list[dict], limit: int = 3) -> list[dict]:
-    cur_labels = set(post["labels"])
+    specific = {str(v).casefold() for v in post.get("labels", [])} - GENERAL_TOPIC_LABELS
+    guide = is_calculator_guide(post)
     scored = []
-    for idx, x in enumerate(posts):
-        if x["slug"] == post["slug"]:
+    for idx, item in enumerate(posts):
+        if item["slug"] == post["slug"] or (guide and not is_calculator_guide(item)):
             continue
-        overlap = len(cur_labels.intersection(x["labels"]))
-        same_cat = 1 if x["category"] == post["category"] else 0
-        scored.append((overlap * 2 + same_cat, -idx, x))
+        same_guide = is_calculator_guide(item) == guide
+        overlap = len(specific.intersection(str(v).casefold() for v in item.get("labels", [])))
+        score = overlap * 10 + (25 if same_guide and guide else 0)
+        if same_guide and item["category"] == post["category"] and post["category"] not in ("News", "India"):
+            score += 2
+        if not same_guide and not overlap:
+            score = 0
+        if score:
+            scored.append((score, -idx, item))
     scored.sort(key=lambda t: (t[0], t[1]), reverse=True)
     return [t[2] for t in scored[:limit]]
+
+
+def normalized_prose(value: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", value)).casefold().split())
+
+
+def faq_already_in_body(body: str, question: str, answer: str) -> bool:
+    content = normalized_prose(body)
+    q, a = normalized_prose(question), normalized_prose(answer)
+    return bool(q and a and q in content and a in content)
 
 
 def build_article_pages(posts: list[dict]) -> None:
@@ -799,17 +846,19 @@ def build_article_pages(posts: list[dict]) -> None:
                 a_txt = str(item.get("a", "")).strip()
                 if not q_txt or not a_txt:
                     continue
-                faq_items.append(
-                    f'<details class="seo-faq"><summary>{html.escape(q_txt)}</summary>'
-                    f'<p>{html.escape(a_txt)}</p></details>'
-                )
+                if not faq_already_in_body(raw_body_en, q_txt, a_txt):
+                    faq_items.append(
+                        f'<details class="seo-faq"><summary>{html.escape(q_txt)}</summary>'
+                        f'<p>{html.escape(a_txt)}</p></details>'
+                    )
                 faq_entities.append({
                     "@type": "Question",
                     "name": q_txt,
                     "acceptedAnswer": {"@type": "Answer", "text": a_txt},
                 })
             if faq_entities:
-                faq_html = '<h2>Frequently Asked Questions</h2>' + "".join(faq_items)
+                if faq_items:
+                    faq_html = '<h2>Frequently Asked Questions</h2>' + "".join(faq_items)
                 faq_ld = {
                     "@context": "https://schema.org",
                     "@type": "FAQPage",
@@ -1047,7 +1096,8 @@ def build_ed_cat_card(title: str, title_key: str, color_cls: str, view_all_href:
 
 
 def build_homepage(posts: list[dict]) -> None:
-    first = posts[0]
+    lead, headline_posts, latest_cards_posts = editorial_selection(posts)
+    first = lead or posts[0]
     f_thumb, f_alt = get_thumb(first)
     lead_html = (
         f'<a class="lead-media-card" href="/article/{first["slug"]}/">'
@@ -1071,11 +1121,10 @@ def build_homepage(posts: list[dict]) -> None:
         f'<span>{fmt_date_en(p["date"])}</span><span>· {html.escape(p["readTime"])}</span></div>'
         f'<a class="hl-title" href="/article/{p["slug"]}/">{html.escape(p["title"]["en"])}</a>'
         f'</div></li>'
-        for i, p in enumerate(posts[1:6], start=1)
+        for i, p in enumerate(headline_posts, start=1)
     )
 
     # Keep 6 crisp cards showing diverse guides/news cleanly (3x2 grid with zero top overlap)
-    latest_cards_posts = posts[5:11] if len(posts) >= 11 else posts[:6]
     latest_html = "".join(make_post_card(p) for p in latest_cards_posts)
 
     calc_tiles_html = "".join(
@@ -1087,7 +1136,7 @@ def build_homepage(posts: list[dict]) -> None:
     )
 
     def by_label(label: str) -> list[dict]:
-        return [p for p in posts if label in p["labels"] or p["category"] == label]
+        return category_posts(posts, label)
 
     cat_grid_html = "".join([
         build_ed_cat_card("India & National News", "desk_india", "crimson", "/india/", "ed-cat-india", by_label("India"), "Verified India reports appear here."),
@@ -1246,7 +1295,7 @@ def build_homepage(posts: list[dict]) -> None:
         </div>
         <div class="jobs-scheme-grid">
           <a class="js-link-card teal" href="/article/pm-kisan-samman-nidhi-eligibility-status-guide/"><span data-i18n="gs_pmk">PM-KISAN Eligibility &amp; e-KYC</span><span>→</span></a>
-          <a class="js-link-card teal" href="/article/small-savings-rates-q3-fy-2026-27/"><span data-i18n="gs_ssr">Small Savings Rates (Q3 FY 26-27)</span><span>→</span></a>
+          <a class="js-link-card teal" href="https://dea.gov.in/budget-division/revision-interest-rates-small-savings-schemes-q4-2026-27"><span data-i18n="gs_ssr">Small Savings Rates (Jan–Mar 2027) ↗</span><span>→</span></a>
           <a class="js-link-card teal" href="/article/india-public-digital-platforms-citizens/"><span data-i18n="gs_myscheme">myScheme, UMANG &amp; DigiLocker</span><span>→</span></a>
           <a class="js-link-card teal" href="/ssy-calculator/"><span data-i18n="gs_ssy">Sukanya Samriddhi (8.2%)</span><span>→</span></a>
           <a class="js-link-card teal" href="/scss-calculator/"><span data-i18n="gs_scss">SCSS Senior Citizens (8.2%)</span><span>→</span></a>
@@ -1460,6 +1509,8 @@ def build_news_sitemap(posts: list[dict], variants=()) -> None:
     news_cats = ("News", "India", "Politics", "Finance", "Sports")
     news_posts = []
     for p in posts:
+        if is_calculator_guide(p):
+            continue
         if not (p.get("isNews") is True or (p.get("isNews") is not False and p["category"] in news_cats)):
             continue
         pub_raw = p.get("publishedAt") or (p["date"] + "T00:00:00+05:30")
