@@ -1,5 +1,5 @@
 /* Shared validation and safe rendering; no raw HTML is accepted. */
-export const CATEGORIES = ['News','India','Politics','Finance','Tech','Jobs','Govt Schemes','Sports','Entertainment'];
+export const CATEGORIES = ['News','India','Politics','Finance','Tech','Jobs','Govt Schemes','Sports','Entertainment','Astro'];
 export const SITE = 'https://indidesk.in';
 export const slugify = s => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100).replace(/-$/,'');
 export const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
