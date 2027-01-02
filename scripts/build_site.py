@@ -181,6 +181,7 @@ CATEGORY_PAGES = {
     "India": ("india", "India & National News", "Browse national news, public policy updates and India-focused reporting from IndiDesk."),
     "Sports": ("sports", "Sports News", "Browse sports news, match reports and updates from IndiDesk."),
     "Entertainment": ("entertainment", "Entertainment News", "Browse entertainment, cinema and film news from IndiDesk."),
+    "Astro": ("astro", "Astrology & Horoscope (Rashifal)", "Explore bilingual zodiac sign profiles, daily and weekly rashifal themes, and astrology guides from IndiDesk."),
 }
 
 
@@ -267,6 +268,128 @@ def build_category_pages(posts: list[dict]) -> None:
             f.write(page)
 
 
+def build_astro_page(posts: list[dict]) -> None:
+    """Build the dedicated bilingual /astro/ hub with 12 zodiac signs and Astro articles."""
+    with open(os.path.join(ROOT, "category", "index.html"), encoding="utf-8") as f:
+        template = f.read()
+    matching = category_posts(posts, "Astro")
+    canonical = f"{SITE_URL}/astro/"
+    _, title_label, description = CATEGORY_PAGES["Astro"]
+    title_text = f"{title_label} – IndiDesk.in"
+    breadcrumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Astro", "item": canonical},
+        ],
+    }
+    collection = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": title_text,
+        "description": description,
+        "url": canonical,
+        "inLanguage": "en-IN",
+    }
+    metadata = (
+        f'<meta property="og:type" content="website"/>\n  '
+        f'<meta property="og:title" content="{html.escape(title_text)}"/>\n  '
+        f'<meta property="og:description" content="{html.escape(description)}"/>\n  '
+        f'<meta property="og:url" content="{canonical}"/>\n  '
+        f'<meta property="og:image" content="{SITE_URL}/assets/indidesk-og.jpg"/>\n  '
+        f'<meta name="twitter:card" content="summary_large_image"/>\n  '
+        f'<meta name="robots" content="index,follow,max-image-preview:large"/>\n  '
+        f'<script type="application/ld+json">{json.dumps(collection, ensure_ascii=False)}</script>\n  '
+        f'<script type="application/ld+json">{json.dumps(breadcrumb, ensure_ascii=False)}</script>'
+    )
+    signs_ssr = [
+        ("aries", "♈", "Aries", "21 Mar – 19 Apr", "Fire"),
+        ("taurus", "♉", "Taurus", "20 Apr – 20 May", "Earth"),
+        ("gemini", "♊", "Gemini", "21 May – 20 Jun", "Air"),
+        ("cancer", "♋", "Cancer", "21 Jun – 22 Jul", "Water"),
+        ("leo", "♌", "Leo", "23 Jul – 22 Aug", "Fire"),
+        ("virgo", "♍", "Virgo", "23 Aug – 22 Sep", "Earth"),
+        ("libra", "♎", "Libra", "23 Sep – 22 Oct", "Air"),
+        ("scorpio", "♏", "Scorpio", "23 Oct – 21 Nov", "Water"),
+        ("sagittarius", "♐", "Sagittarius", "22 Nov – 21 Dec", "Fire"),
+        ("capricorn", "♑", "Capricorn", "22 Dec – 19 Jan", "Earth"),
+        ("aquarius", "♒", "Aquarius", "20 Jan – 18 Feb", "Air"),
+        ("pisces", "♓", "Pisces", "19 Feb – 20 Mar", "Water"),
+    ]
+    grid_html = "".join(
+        f'<button type="button" class="astro-sign-card{" active" if i == 0 else ""}" data-astro-sign="{sid}">'
+        f'<span class="astro-symbol" aria-hidden="true">{sym}</span>'
+        f'<span class="astro-sign-name">{name}</span>'
+        f'<span class="astro-sign-dates">{dates}</span>'
+        f'<span class="astro-sign-elem">{elem}</span>'
+        f'</button>'
+        for i, (sid, sym, name, dates, elem) in enumerate(signs_ssr)
+    )
+    cards = "".join(make_post_card(p) for p in matching)
+    if not cards:
+        cards = (
+            '<div class="empty-state" style="grid-column:1/-1;">'
+            '<p id="astro-empty-msg">No Astro articles published yet. Explore the 12 zodiac signs above or check back soon.</p>'
+            '<a href="/">Back to Home</a></div>'
+        )
+    astro_main = (
+        '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/" data-i18n="nav_home">Home</a><span>›</span><span>Astro</span></nav>'
+        '<section class="astro-hero">'
+        '<h1 id="astro-heading">Astrology &amp; Horoscope (Rashifal)</h1>'
+        '<p id="astro-sub">Traditional zodiac profiles and general daily, weekly, and monthly themes in English and Hindi.</p>'
+        '</section>'
+        '<div class="astro-tabs" role="group" aria-label="Rashifal period">'
+        '<button type="button" class="astro-tab-btn active" data-astro-period="daily" aria-pressed="true">Daily</button>'
+        '<button type="button" class="astro-tab-btn" data-astro-period="weekly" aria-pressed="false">Weekly</button>'
+        '<button type="button" class="astro-tab-btn" data-astro-period="monthly" aria-pressed="false">Monthly</button>'
+        '</div>'
+        f'<div class="astro-grid" id="astro-grid">{grid_html}</div>'
+        '<section class="astro-detail" id="astro-detail" aria-live="polite">'
+        '<div class="astro-detail-head"><span class="astro-detail-symbol" aria-hidden="true">♈</span>'
+        '<div><h2>Aries — Daily</h2><p class="astro-detail-dates">21 Mar – 19 Apr</p></div></div>'
+        '<p class="astro-detail-text">Focus energy on one clear priority rather than rushing multiple tasks. Calm communication helps keep workplace discussions constructive.</p>'
+        '<div class="astro-meta-grid">'
+        '<div><span>Element</span><strong>Fire</strong></div>'
+        '<div><span>Ruling Planet</span><strong>Mars (Mangal)</strong></div>'
+        '<div><span>Theme Colour</span><strong>Coral Red</strong></div>'
+        '<div><span>Lucky Number</span><strong>9</strong></div>'
+        '</div></section>'
+        '<div class="col-head" style="margin-bottom:14px;">'
+        '<h2 id="astro-articles-heading" style="margin:0;font-size:19px;">Astro &amp; Rashifal Guides</h2>'
+        '<span class="col-more" data-i18n="updated_daily">Updated regularly</span>'
+        '</div>'
+        f'<div class="posts-grid" id="id-cat-results" data-category="Astro">{cards}</div>'
+        '<aside class="astro-disclaimer">'
+        '<strong id="astro-disc-title">Informational &amp; Cultural Note</strong>'
+        '<span id="astro-disc-body">Astrology and rashifal themes on IndiDesk.in are provided purely for traditional, cultural, and general entertainment reading. They are not scientific predictions and should not be treated as financial, medical, legal, or career advice.</span>'
+        '</aside>'
+    )
+    page = template.replace(
+        "<title>Browse Sections &amp; Search – IndiDesk.in</title>",
+        f"<title>{html.escape(title_text)}</title>",
+    ).replace(
+        '<meta name="description" content="Browse India news, business &amp; finance guides, tech updates, job vacancies, and govt schemes on IndiDesk.in."/>',
+        f'<meta name="description" content="{html.escape(description)}"/>',
+    ).replace(
+        '<meta name="robots" content="noindex,follow"/>', metadata,
+    ).replace(
+        f'<link rel="canonical" href="{SITE_URL}/category/"/>',
+        f'<link rel="canonical" href="{canonical}"/>',
+    ).replace(
+        '<div class="col-head" style="margin-bottom:16px;">\n            <h1 id="id-cat-heading">Latest Updates</h1>\n            <span class="col-more" data-i18n="updated_daily">Updated regularly</span>\n          </div>\n          <div class="posts-grid" id="id-cat-results"></div>',
+        astro_main,
+    ).replace(
+        "</body>",
+        '  <script src="/assets/astro.js" defer></script>\n</body>',
+    )
+    assert 'id="astro-grid"' in page and 'id="astro-heading"' in page, "Failed to inject Astro hub into category template"
+    out_dir = os.path.join(ROOT, "astro")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def cat_class(cat: str) -> str:
     return {
         "Finance": "c-fin",
@@ -274,6 +397,7 @@ def cat_class(cat: str) -> str:
         "Technology": "c-tech",
         "Jobs": "c-job",
         "Govt Schemes": "c-sch",
+        "Astro": "c-astro",
     }.get(cat, "")
 
 
@@ -1146,9 +1270,9 @@ def build_sitemap(posts: list[dict]) -> None:
         ])
     for label, (slug, _, _) in CATEGORY_PAGES.items():
         matching = category_posts(posts, label)
-        if matching:
+        if matching or slug == "astro":
             # Membership and article updates determine the section's lastmod.
-            lm = max(p.get("updated", p["date"]) for p in matching)
+            lm = max(p.get("updated", p["date"]) for p in matching) if matching else latest_date
             lines.append(f'  <url><loc>{SITE_URL}/{slug}/</loc><lastmod>{lm}</lastmod><priority>0.8</priority></url>')
     for t, prio in TRUST_SLUGS:
         url = f"{SITE_URL}/{t}/"
@@ -1284,6 +1408,7 @@ def main() -> None:
     build_homepage(posts)
     build_jobs_page(posts)
     build_category_pages(posts)
+    build_astro_page(posts)
     build_sitemap(posts)
     build_news_sitemap(posts)
     build_feed(posts)

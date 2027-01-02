@@ -19,6 +19,7 @@
       nav_edu: 'Education', nav_edu_full: 'Education & Results',
       nav_calc: 'Calculators', nav_calc_109: 'Calculators',
       nav_sports: 'Sports', nav_ent: 'Entertainment',
+      nav_astro: 'Astro', nav_astro_full: 'Astro & Rashifal',
       /* Dropdown items */
       dd_latest_news: 'Latest News', dd_india_nat: 'India & National', dd_all_articles: 'All Articles Archive',
       dd_rbi_upi: 'RBI ₹100/Day UPI Rule', dd_inc_tax: 'Income Tax FY 26-27', dd_ssr_q3: 'Small Savings Rates Q3',
@@ -131,6 +132,7 @@
       nav_edu: 'शिक्षा', nav_edu_full: 'शिक्षा और परिणाम',
       nav_calc: 'कैलकुलेटर', nav_calc_109: 'कैलकुलेटर',
       nav_sports: 'खेल', nav_ent: 'मनोरंजन',
+      nav_astro: 'ज्योतिष', nav_astro_full: 'ज्योतिष और राशिफल',
       /* Dropdown items */
       dd_latest_news: 'ताज़ा ख़बरें', dd_india_nat: 'भारत और राष्ट्रीय', dd_all_articles: 'सभी लेख संग्रह',
       dd_rbi_upi: 'RBI ₹100/दिन UPI नियम', dd_inc_tax: 'इनकम टैक्स FY 26-27', dd_ssr_q3: 'लघु बचत ब्याज दरें Q3',
@@ -244,14 +246,15 @@
     'Govt Schemes': 'सरकारी योजनाएँ',
     'Education': 'शिक्षा',
     'Sports': 'खेल',
-    'Entertainment': 'मनोरंजन'
+    'Entertainment': 'मनोरंजन',
+    'Astro': 'ज्योतिष'
   };
 
   var categoryRoutes = {
     'Finance': '/finance/', 'News': '/news/', 'Politics': '/politics/',
     'Tech': '/technology/', 'Govt Schemes': '/government-schemes/',
     'India': '/india/', 'Sports': '/sports/', 'Entertainment': '/entertainment/',
-    'Jobs': '/jobs/'
+    'Astro': '/astro/', 'Jobs': '/jobs/'
   };
 
   function categoryHref(label) {
@@ -323,6 +326,7 @@
           '<a href="/technology/" data-i18n="nav_tech_full">Technology</a>' +
           '<div class="nav-item"><a href="/jobs/#admit-cards"><span data-i18n="nav_edu">Education</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/jobs/#admit-cards" data-i18n="dd_admit">Admit Cards</a><a href="/jobs/#results" data-i18n="dd_results">Exam Results &amp; Keys</a><a href="/jobs/#scholarships" data-i18n="dd_nsp_short">Scholarships (NSP)</a><a href="/age-calculator/" data-i18n="dd_age">Exam Age Calculator</a></div></div>' +
+          '<a href="/astro/" class="nav-astro" data-i18n="nav_astro">Astro</a>' +
           '<div class="nav-item"><a href="/calculators/" class="nav-calc"><span data-i18n="nav_calc">Calculators</span><span class="nav-caret">▾</span></a>' +
             '<div class="nav-dd-menu"><a href="/calculators/" data-i18n="dd_all_109">All Calculators</a><a href="/emi-calculator/" data-i18n="dd_emi">EMI Calculator</a><a href="/sip-calculator/" data-i18n="dd_sip">SIP Calculator</a><a href="/fd-calculator/" data-i18n="dd_fd">FD Calculator</a><a href="/rd-calculator/" data-i18n="dd_rd">RD Calculator</a><a href="/ppf-calculator/" data-i18n="dd_ppf">PPF Calculator</a><a href="/income-tax-calculator/" data-i18n="dd_inc_tax">Income Tax FY 26-27</a><a href="/in-hand-salary-calculator/" data-i18n="dd_sal">Salary Calculator</a><a href="/gst-calculator/" data-i18n="dd_gst">GST Calculator</a><a href="/compound-interest-calculator/" data-i18n="dd_ci">Compound Interest</a><a href="/inflation-calculator/" data-i18n="dd_inf">Inflation Calculator</a></div></div>' +
         '</nav>' +
@@ -345,7 +349,7 @@
             '<a href="/" data-i18n="nav_home">Home</a><a href="/news/" data-i18n="nav_news">News</a><a href="/india/" data-i18n="nav_india">India</a>' +
             '<a href="/politics/" data-i18n="nav_politics_full">Politics &amp; Elections</a><a href="/finance/" data-i18n="nav_fin">Business &amp; Finance</a><a href="/technology/" data-i18n="nav_tech_full">Technology</a>' +
             '<a href="/jobs/" data-i18n="nav_jobs_full">Government Jobs</a><a href="/government-schemes/" data-i18n="nav_sch_full">Government Schemes</a><a href="/jobs/#admit-cards" data-i18n="nav_edu_full">Education &amp; Results</a>' +
-            '<a href="/calculators/" data-i18n="nav_calc_109">Calculators</a><a href="/sports/" data-i18n="nav_sports">Sports</a><a href="/entertainment/" data-i18n="nav_ent">Entertainment</a>' +
+            '<a href="/calculators/" data-i18n="nav_calc_109">Calculators</a><a href="/sports/" data-i18n="nav_sports">Sports</a><a href="/entertainment/" data-i18n="nav_ent">Entertainment</a><a href="/astro/" data-i18n="nav_astro_full">Astro &amp; Rashifal</a>' +
           '</nav>' +
           '<div class="drawer-label" data-i18n="lang_title">Language</div>' +
           '<div class="drawer-lang-row"><button class="lang-btn active" data-lang-btn="en" type="button">English</button><button class="lang-btn" data-lang-btn="hi" type="button">हिंदी</button></div>' +
@@ -393,6 +397,7 @@
           '<li><a href="/technology/" data-i18n="nav_tech_full">Technology</a></li><li><a href="/jobs/" data-i18n="nav_jobs_full">Government Jobs</a></li>' +
           '<li><a href="/government-schemes/" data-i18n="nav_sch_full">Government Schemes</a></li><li><a href="/jobs/#admit-cards" data-i18n="nav_edu_full">Education &amp; Results</a></li>' +
           '<li><a href="/sports/" data-i18n="nav_sports">Sports</a></li><li><a href="/entertainment/" data-i18n="nav_ent">Entertainment</a></li>' +
+          '<li><a href="/astro/" data-i18n="nav_astro_full">Astro &amp; Rashifal</a></li>' +
         '</ul></div>' +
         '<div class="footer-col"><h4 data-i18n="nav_calc">Calculators</h4><ul class="footer-links">' +
           '<li><a href="/emi-calculator/" data-i18n="calc_emi">EMI Calculator</a></li><li><a href="/sip-calculator/" data-i18n="calc_sip">SIP Calculator</a></li>' +

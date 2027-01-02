@@ -847,3 +847,90 @@ html:not([data-indidesk-lang="hi"]) [data-lang-block="hi"] { display: none; }
 .id-analytics-actions button:hover { background: #e5edf6; }
 .id-analytics-actions button:focus-visible, .id-analytics-settings:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
 .id-analytics-settings { color: inherit; font: inherit; text-decoration: underline; background: none; border: none; padding: 2px 0; cursor: pointer; }
+
+/* Astro & Rashifal hub (/astro/) & category accent */
+.primary-nav a.nav-astro { color: #DDD6FE; }
+.primary-nav a.nav-astro:hover, .primary-nav a.nav-astro.active { border-bottom-color: #8B5CF6; color: #F5F3FF; }
+.post-card-bar.c-astro { background: #6D28D9; }
+.label-tag.c-astro { background: #F5F3FF; color: #6D28D9; }
+.hl-cat.c-astro { color: #6D28D9; }
+.astro-hero {
+  background: linear-gradient(135deg, #101D35 0%, #2E1065 100%);
+  color: #F8FAFC;
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+.astro-hero h1 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 24px; line-height: 1.25; color: #FFFFFF; }
+.astro-hero p { margin: 0; font-size: 14px; line-height: 1.5; color: #E2E8F0; }
+.astro-tabs { display: inline-flex; gap: 6px; margin-bottom: 14px; background: #F1F5F9; padding: 4px; border-radius: 8px; }
+.astro-tab-btn {
+  border: none;
+  background: transparent;
+  color: #334155;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.astro-tab-btn.active { background: #FFFFFF; color: #4C1D95; box-shadow: 0 1px 3px rgba(15,23,42,0.12); }
+.astro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+@media (min-width: 640px) { .astro-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .astro-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.astro-sign-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 13px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #0F172A;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.astro-sign-card:hover { border-color: #8B5CF6; box-shadow: 0 4px 12px rgba(109,40,217,0.08); }
+.astro-sign-card.active { border-color: #6D28D9; background: #F5F3FF; box-shadow: 0 0 0 1px #6D28D9; }
+.astro-symbol { font-size: 20px; line-height: 1; color: #6D28D9; margin-bottom: 2px; }
+.astro-sign-name { font-size: 14px; font-weight: 700; color: #0F172A; }
+.astro-sign-dates { font-size: 12px; color: #475569; }
+.astro-sign-elem { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #6D28D9; margin-top: 2px; }
+.astro-detail {
+  background: #FFFFFF;
+  border: 1px solid #DDD6FE;
+  border-left: 4px solid #6D28D9;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.astro-detail-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.astro-detail-symbol { font-size: 32px; line-height: 1; color: #6D28D9; }
+.astro-detail-head h2 { margin: 0; font-family: var(--font-serif); font-size: 19px; color: #0F172A; }
+.astro-detail-dates { margin: 2px 0 0; font-size: 12.5px; color: #475569; }
+.astro-detail-text { margin: 0 0 14px; font-size: 14.5px; line-height: 1.65; color: #1E293B; }
+.astro-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 640px) { .astro-meta-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.astro-meta-grid > div { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px; }
+.astro-meta-grid span { display: block; font-size: 11px; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em; }
+.astro-meta-grid strong { display: block; font-size: 13px; color: #0F172A; margin-top: 2px; }
+.astro-disclaimer {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #78350F;
+}
+.astro-disclaimer strong { display: block; margin-bottom: 3px; color: #92400E; }
